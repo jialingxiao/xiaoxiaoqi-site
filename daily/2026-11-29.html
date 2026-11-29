@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年11月29日</span>
+        <span>|</span>
+        <span>第223期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/Z_cLPh2-HVM/" alt="达拉索拉西布在瑞金海南医院开出国内首例用药" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">全球首款广谱RAS抑制剂国内首例用药：胰腺癌中位生存期从6个月到13个月</h2>
+    <p class="headline-summary">
+        11 月 27 日，上海交通大学医学院附属瑞金医院海南医院内，来自中国香港的黄先生服下胰腺癌靶向药达拉索拉西布（Daraxonrasib），成为国内首位用上这款治疗「癌王」新药的患者。胰腺癌素有「癌王」之称，恶性程度高、早期隐匿性强，多数患者确诊时已进展至中晚期，加之有效治疗手段有限，患者整体生存率低、疾病复发率高，是全球肿瘤领域公认的治疗难点。达拉索拉西布适用于治疗转移性胰腺腺癌的成年患者，这些患者既往至少接受过一次系统性治疗，或者不适合接受多药联合系统性治疗。用药患者属于腹腔多发转移，化疗后副作用不能耐受，现希望改用副作用更小的靶向药。经评估，患者存在淋巴结、盆腔转移，符合达拉索拉西布的适应症。
+    </p>
+    <p class="headline-summary">
+        成为「首例」并非偶然。瑞金海南医院副院长、普外科主任医师金佳斌长期关注胰腺癌国际前沿方案。今年 8 月 26 日该药获美国 FDA 批准上市，11 月 16 日获欧盟批准，同日获批在瑞金海南医院使用。金佳斌团队第一时间抢抓窗口，快速完成病例评估、用药流程筹备与用药实施，促成了这例中国首例用药。像黄先生这样的患者正在增加——目前已开出十余张处方，五六名患者已缴费、正在等待发货。用药当天，患者暂未出现特殊不良反应；金佳斌说，不良反应通常不会这么快显现，需要后续随访持续观察。
+    </p>
+    <p class="headline-summary">
+        疗效方面，作为<strong>全球首款获批的广谱 RAS 抑制剂</strong>，其国外Ⅲ期临床研究结果显示，药物可使晚期胰腺癌患者的<strong>中位总生存期从 6 至 7 个月提升至 13 个月左右</strong>，部分患者后续甚至可能获得手术机会。但疗效不能急着下结论，金佳斌说可能要半年或者一年以后再来问会更好，还需要时间积累真实世界经验。费用是最牵动人心的一问：这款药目前在海南博鳌乐城国际医疗旅游先行区的<strong>单瓶价格为 13.8 万元</strong>，作为特许药，药品本身暂不能纳入医保报销；不过亚洲人普遍体型偏小、体能耐受度低于欧美人，可根据个体耐受情况将全量逐步调整。进入医院后并非点名用药即可开具处方，医生需结合患者病情、身体状态评估其是否符合特许药使用要求，符合条件后方可开具处方；用药场景必须在乐城，这是特许政策的规定。乐城「带药离园」政策于 2023 年推出并持续升级，最初仅支持口服药，目前皮下注射类药物也可纳入，经医生评估通过后患者最多可带走 3 个月用药量，但须本人亲自取走。不过这款药是个例外——一方面药价高，3 个月的药费对多数患者是笔不小的负担；另一方面用药患者多为晚期，一旦病情快速变化，剩余药量极易浪费，所以目前不会给患者开足 3 个月的药量。
+    </p>
+    <p class="headline-source">
+        来源：央广网 · 瑞金海南医院 · 2026-11-28
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/nGurRbdhM9U/" alt="中国电信星火Xing4.1开源" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">8192张昇腾910C训出285B模型：中国电信把32页技术报告全公开了</h4>
+                    <p class="column-item-summary">11 月 28 日，中国电信开源星火 Xing4.1-Preview，一口气放出模型权重、技术报告和推理代码。规模上：<strong>8192 张昇腾 910C 加昇思 MindSpore 训练</strong>，总参数 2850 亿、单 token 激活 170 亿、上下文窗口一百万 token。产品团队给自己定了两条硬约束——总参数低于 3000 亿、单 token 激活低于 200 亿，理由是现网资源有限、部署成本敏感、客户要的是买得起、跑得动、维护成本可控的模型。能力上，SuperCLUE 2026 年 11 月榜：智能体场景 96.2 分，与腾讯混元 Hy3 并列第三，距榜首只差 0.4 分；代码场景 73.3 分排第三，甩开第四名整整 10 分。模型已在内部 TeleAgent 场景大规模试用，并开放权重与 API，同时提供 MindSpore 和 PyTorch 两种格式，支持 Transformers、SGLang、vLLM。</p>
+                    <p class="column-item-source">来源：量子位 · 2026-11-28 <a href="http://m.toutiao.com/group/7713223666422612520/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/NPuEXf1VQUg/" alt="OpenAI反诉苹果" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">OpenAI反诉苹果：81页文件12项指控，直指iCloud监控离职员工</h4>
+                    <p class="column-item-summary">当地时间 11 月 27 日，OpenAI 正式反诉苹果，向美国加州北区联邦地区法院提交了一份长达 <strong>81 页</strong>的反诉及答辩文件。四个月前苹果率先起诉 OpenAI，指控后者通过招募苹果员工窃取商业机密；如今 OpenAI 把同样的指控抛了回去。此次 OpenAI 联合旗下硬件公司 io Products 以及两名前苹果员工，共提出 <strong>12 项反诉请求</strong>，涉及商业机密侵占、不正当竞争、侵犯隐私等。反诉书开篇引用老鹰乐队的《Hotel California》，把苹果比作一家「你随时可以办理退房，却永远无法真正离开」的旅馆。
+
+核心指控有两条。一是账户绑定：苹果鼓励员工把工作文件存在个人 iCloud、用个人 iMessage 谈工作，部分员工还能拿到免费存储扩容，工作资料于是和个人照片、私人通信混在一起并自动同步到多台设备；员工跳槽到竞争对手时，苹果往往要求当天离开——保留文件可能被指控窃密，删除文件又可能被指控毁证。二是供应链施压：OpenAI 称苹果利用采购影响力要求供应商披露与 OpenAI 合作的项目以及具苹果履历员工的姓名、地点、岗位，再设法把这些员工排除在苹果项目之外；一家为 OpenAI 做表面处理的供应商为避免与苹果业务时间冲突，不得不把 OpenAI 的活调整到夜班，推高了成本。
+
+文件里还详述了一位化名「Employee X」的前员工：2025 年 12 月 2 日入职 OpenAI，先负责摄像头与光学组件质量管理，后扩到外壳、表面处理、检测与制造质量；2026 年 2 月 5 日向自己手机号发送一份 <strong>76 页</strong>的供应商测量与检测规程，5 月 28 日发送 3 个压缩文件，6 月 1 日离职前一天又向新加坡手机号发送 6 个压缩文件，内容涉及未发布设备的三维几何结构、外壳尺寸、工程检测数据；6 月 2 日正式离职，不久后重回苹果。苹果回应说，公司有严格政策禁止员工使用前雇主机密信息，目前没有发现能证实 OpenAI 指控的证据，并认为反诉是在转移外界对苹果原有诉讼的注意力。OpenAI 则表示，迄今已有超过 <strong>400 名苹果员工</strong>加入。</p>
+                    <p class="column-item-source">来源：机器之心 · 2026-11-28 <a href="http://m.toutiao.com/group/7713074523595129344/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/p9KtOT9VHAU/" alt="谷歌Gemini 4基准团队被解雇" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">谷歌解雇Gemini 4基准团队11人：前工程师举报「Prism」可在评估前热交换检查点</h4>
+                    <p class="column-item-summary">11 月 28 日，一位自称 Google DeepMind 伦敦办公室前工程师的人对外披露：谷歌已于 11 月 19 日一次性解雇 Gemini 4 基准测试团队的全部 <strong>11 名工程师</strong>，理由是「未经授权访问评估基础设施」和「意图损害公司声誉」。他同时抛出一套据称保留完整的内部材料——签核链、检查点哈希和部署日志。指控的核心是一个叫「Prism」的内部工具：按他的说法，Prism 能在基准评估运行开始前<strong>数秒</strong>热交换模型检查点，对外展示的分数来自调优后的版本，真实用户通过 API 调用的是另一个。他称 Gemini 4 Neon 的模型卡宣称在 19 项基准中 16 项击败 Claude Opus 5.5，但内部测试版本在这 19 项里输了 11 项；更具体的一条是，API 实际调用的检查点比模型卡对应的版本早 <strong>9 天</strong>。他还提到，Cursor 和 GitHub Copilot 在上线首日就集成了 Neon，用户反馈却弱于上一代 Carbon。</p>
+                    <p class="column-item-source">来源：凤凰网科技 · 2026-11-28 <a href="https://original.ifeng.com/c/8yQ95GAJeJv" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/h446XOLp7bM/" alt="冯骥8000字长文谈后AI时代" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">冯骥8000字长文：智力第一次脱离肉身，人类身后没有更高的高地了</h4>
+                    <p class="column-item-summary">11 月 27 日，游戏科学创始人、《黑神话：悟空》制作人冯骥发出一篇近 <strong>8000 字</strong>的长文，11 月 28 日在科技和文娱两个圈子同时刷屏。他把「后 AI 时代」定义为 AI 已在绝大多数领域超越绝大多数人类智力的时代，开篇就问了一句：数学用 AI 解、游戏用 AI 做，如果有一天没有任何工作需要人了，人该怎么办。他的核心判断是，这轮 AI 革命与过去两百年工业革命有两点根本不同。一是<strong>「迁徙的高地没了」</strong>——过去机器替代的是肌肉与脚力，人可以从农田退进车间、再往更费脑子的高处走；现在算力攻占的就是脑力本身，身后没有更高的高地可以迁。二是<strong>淘汰的时钟在加速</strong>——个体还没完成技能转型，原有赛道的价值就已被改写。他把这称为智力在历史上第一次脱离肉身，从劳动要素变成资本要素，而这正是问题所在：创作工具平权了，分钱的法子没平权。</p>
+                    <p class="column-item-source">来源：澎湃新闻 · 2026-11-28 <a href="https://m.thepaper.cn/newsdetail_forward_34581952" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/URGQCLaTu9A/" alt="中成药集采取消中选资格" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">中成药集采「拉黑」6款药、5家企业：最长禁入4年，质量与供应都是红线</h4>
+                    <p class="column-item-summary">质量不合格、供应跟不上，都将面临被集采「拉黑」。10 月 30 日，全国中成药联合采购办公室连发两份处置公告，<strong>取消 6 款中成药中选资格，并将 5 家相关企业列入违规名单</strong>，暂停参加全国中成药联盟集采的期限分别为 1 年、18 个月和 4 年。质量一侧 3 款：益盛药业的生脉注射液、山西正元盛邦制药的感冒清热颗粒、江西桔王药业的活血止痛片，均因药品生产质量管理不符合要求被取消中选资格，3 家企业被取消 2026 年 10 月 29 日至 2028 年 4 月 28 日的集采参与资格，即 <strong>18 个月</strong>。益盛药业是 A 股上市公司，据其公告：6 月 26 日至 28 日国家药监局核查中心开展有因检查，发现补金片存在严重缺陷 1 项、存在安全隐患；6 月 30 日吉林省药监局暂停生脉注射液、补金片相关生产线；公司已对涉事批次补金片启动三级召回。2025 年度生脉注射液、补金片营收分别占公司营收的 7.65%、0.01%。9 月 21 日公司披露收到解除风险控制措施通知书，生产线将有序复产——但 10 月 30 日集采资格仍被取消。供应一侧 3 款：湖北民康制药的红花注射液、丹参注射液，以及云南云河药业的强力枇杷露，未按集采协议供应约定采购量，经约谈后仍无法满足医疗机构需求。民康制药因受城市规划调整等影响，被认为存在一定不可抗因素，禁入期 <strong>1 年</strong>；云河药业禁入 <strong>4 年</strong>，至 2030 年 10 月 28 日。</p>
+                    <p class="column-item-source">来源：医学界 · 2026-11-28 <a href="http://m.toutiao.com/group/7712749450795418175/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/EVrca5e-EYI/" alt="第十二批国家集采落地" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">第十二批国采11月30日落地：65种药品、521个产品，平均降幅63.44%</h4>
+                    <p class="column-item-summary">11 月 30 日起，第十二批国家组织药品集中带量采购中选结果在多地落地实施，公立医疗机构、军队医疗机构作为采购主体，医保定点社会办医疗机构、医保定点零售药店按定点协议管理要求参照执行。以河北承德为例，本次共落地 <strong>65 种药品、521 个产品中选</strong>，覆盖抗感染、抗肿瘤、抗血栓、风湿免疫、降血糖、降血压、降血脂、消炎镇痛等多个治疗领域，<strong>平均降幅 63.44%，最高降幅 94.47%</strong>。品种上，治疗心衰、高血压的刚需药沙库巴曲缬沙坦钠片（诺华）从每片 3 元降到每片 1.46 元；同时有多款原研药中选，包括 CT 造影对比剂碘普罗胺注射液（拜耳）、治疗眩晕和脑供血不足的甲磺酸倍他司汀片（卫材）、孕激素与保胎调经药地屈孕酮片（雅培），以及吸入用七氟烷等。</p>
+                    <p class="column-item-source">来源：和合承德网 · 新浪财经 · 2026-11-27 <a href="http://finance.sina.cn/2026-11-27/detail-inkacvhq5583692.d.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/YlotuJZ50uw/" alt="瑞金医院病理大模型与标本无人机" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">瑞金医院把病理大模型压到16张卡：19种癌种、205项任务，59项验证37项胜出</h4>
+                    <p class="column-item-summary">据环球网 11 月 27 日报道，依托上海临港智算中心，中国联通为瑞金医院打造了一套基于多元异构、训推一体、云边协同的技术底座，支撑电子病历辅助生成、RuiPath 病理大模型、全生命周期健康管理等训练和推理。以 RuiPath 为例，模型训练与推理使用 <strong>16 张华为昇腾 910B 算力卡</strong>和 AI 使能平台运行，覆盖 <strong>19 种常见癌种、205 项诊断任务</strong>，在 <strong>59 项系统性验证中 37 项表现优于对照模型</strong>。同一条技术底座上还跑着别的专科模型：瑞智超声大模型可完成全身 10 余个部位、100 余类病变的全流程辅助分析；语音电子病历模块把医患问诊过程实时转写并匹配专科模板生成结构化病历。物流侧的配合更直观：医院与联通采用「手术室窗口到病理科窗口」直连转运模式，配合自动飞行控制系统，把术中冰冻病理标本转运时间压缩到 <strong>2 分钟</strong>、效率提升近 10 倍；从 2025 年 9 月 29 日首航至 2026 年 11 月 20 日，累计执飞 217 天，完成 2730 次飞行任务、转运标本 2831 个，保持零差错、零事故。</p>
+                    <p class="column-item-source">来源：环球网 · 2026-11-27 <a href="http://m.toutiao.com/group/7712684110208123433/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/TyP1AAdK2vA/" alt="美年健康All in AI战略" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">美年健康All in AI：AI业务收入3.71亿、同比增71.89%，胰腺AI模型进了296家分院</h4>
+                    <p class="column-item-summary">11 月 28 日，南方都市报报道媒体团走进美年健康深圳南山分院，现场观摩 AI 技术贯穿检前、检中、检后全流程的落地实景。财务数据同时披露：<strong>2025 年 AI 相关业务收入 3.71 亿元，同比增长 71.89%</strong>；<strong>2026 年上半年 AI 业务收入 2.19 亿元，同比增长 55.96%</strong>。落地层面有三条线。一是影像：与阿里达摩院合作的「CT 一扫多查」，一次平扫即可识别胰腺癌、胃癌、肝癌、结直肠癌等多种癌症和慢病，输出病灶自动测算、病灶属性分析、良恶性预测、病灶信息描述和 PDF 报告，还能同步识别肺结节及早期肺癌迹象、量化评估冠心病风险、早期发现骨质疏松；双方合作的 DAMO PANDA 胰腺 AI 模型已在 <strong>296 家分院</strong>上线。二是专病矩阵：脑灵光可解析 100 余个脑区、30 余项风险维度，做认知衰退与卒中风险的超早期评估；颜龄安生物学年龄时钟依托体检多维数据测算生物学年龄。三是服务：AI 数字员工「健康小美」承担预约改约与科普答疑，报道中提到一个 125 轮对话、历时 55 天促成体检的案例。现场明确，所有 AI 输出结果均须经过执业医师复核。</p>
+                    <p class="column-item-source">来源：南方都市报 · 2026-11-28 <a href="http://m.toutiao.com/group/7713221235949208127/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">北京「十五五」药品安全及高质量发展规划明确：未来五年累计新增创新药械 85 个以上，第二类医疗器械首次注册审评平均用时压缩至 30 个工作日以内，生产企业年度飞行检查比例从 10% 左右提高至 20% 以上，每年安排 1.2 万至 1.5 万批次抽检，零售药店连锁化率提高到 90%</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">医保</span>
+            <span class="breaking-news-text">2026 年国家医保药品目录新增 107 个药品，其中 51 个为 1 类创新药，新版目录 2027 年 1 月 1 日正式执行；纳入范围包含 CAR-T、抗体偶联药物、RNA 核酸药物、18 款罕见病新药，覆盖肿瘤、罕见病、慢病等重点领域</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">行业</span>
+            <span class="breaking-news-text">智飞生物控股子公司重庆宸安生物司美格鲁肽注射液体重管理适应症上市申请获受理，受理号 CXSS2600194、CXSS2600195，为治疗用生物制品 3.3 类，III 期显示有效性与安全性和原研诺和盈基本一致</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">行业</span>
+            <span class="breaking-news-text">华北制药奥木替韦单抗注射液等 7 个品种入选 2026 年国家医保目录，该药为国内首个全人源抗狂犬病毒单克隆抗体，也是国内唯一获批可用于 2 岁及以上儿童和成人的狂犬病暴露被动免疫制剂</span>
+            <span class="breaking-news-time">11-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">行业</span>
+            <span class="breaking-news-text">北京华素制药盐酸丁螺环酮片 5mg、10mg 两个规格通过仿制药质量和疗效一致性评价，新增的 10mg 规格同步获批</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">行业</span>
+            <span class="breaking-news-text">葵花药业控股子公司葵花药业集团（衡水）得菲尔头孢托仑匹酯颗粒上市申请获受理，涉及 30mg、50mg 两个规格，受理号 CYHS2602925、CYHS2602926</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">AI 视频创作平台 LibTV 母公司演语科技完成近 2 亿美元融资，投后估值 32 亿美元；该公司 2026 年 6 月刚以 20.5 亿美元估值完成 3 亿美元 B+ 轮，截至 2026 年 5 月年度经常性收入已突破 3 亿美元</span>
+            <span class="breaking-news-time">11-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">奇点国峰（01280.HK）与算筹（深圳）信息科技签署不具约束力谅解备忘录，拟收购其全部股权，90 日内完成尽职审查；标的公司主营全栈 AI 芯片设计、研发及销售</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：13.8 万一支的定价，测的是特许药政策的支付弹性</strong></p>
+        <div class="insights-highlight">
+            达拉索拉西布这例用药真正的看点，不在「国内首例」这四个字，而在它把乐城特许药模式的两端同时暴露了出来。<strong>一端是时间</strong>：8 月 26 日 FDA 批准，11 月 16 日欧盟批准，同日落地瑞金海南医院——从境外上市到境内可用只隔了两个多月。过去这类前沿药进入中国，常规路径是三到五年，特许政策把这部分时间差压掉了。<strong>另一端是支付</strong>：13.8 万元一瓶，作为特许药暂不能纳入医保，患者全自付。金佳斌提到「3 个月的药费对多数患者是笔不小的负担」，所以医院不会开足 3 个月的量——这句话其实说明，即便药进来了，可及人群仍然被价格筛了一遍。
+        </div>
+
+        <p><strong>趋势二：国产算力训国模，最难的不是跑通而是可复现</strong></p>
+        <div class="insights-highlight">
+            Xing4.1-Preview 这次最值钱的不是榜单分数，是那份 32 页技术报告和开放的双格式权重。过去两年国产卡训大模型的消息不少，但大多停在「跑通了」——用了多少卡、训了多大参数、分数多少，至于中间踩了哪些坑、怎么解的，基本不对外。<strong>可复现性才是基础设施成熟的标志</strong>：别人照着你的报告能在自己的集群上重现，这套东西才算真的能用。几个细节值得留意：910C 开箱状态只能做到英伟达同等算力约 60%，团队靠算子融合、并行策略和通信优化把训练效率拉到 93%，集群可用率 96% 以上、故障恢复从 3 小时压到分钟级——这些数字才是工程能力的真实刻度。
+        </div>
+
+        <p><strong>趋势三：中成药监管的三条线，正在合成一张网</strong></p>
+        <div class="insights-highlight">
+            益盛药业这个案例最能说明问题：9 月 21 日吉林省药监局解除风险控制措施、生产线有序复产，10 月 30 日中成药联采办照样取消生脉注射液中选资格、暂停 18 个月。和君咨询史天一的解释是关键——<strong>解除风控针对生产端整改验收，集采禁入依据企业违背申报承诺，两套逻辑并行不悖</strong>。这意味着企业面对的不再是单一监管口，而是药监（GMP 检查、抽检）、集采（中选资格、违规名单）、医保（挂网采购）三条线各自独立运转又相互通报。供应端也被拉进来了：民康制药因供应不足禁入 1 年，云河药业禁入 4 年。对中成药企业来说，「进目录」只是开始，「留在目录」需要的是持续的质量与履约能力。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第223期 · 2026年11月29日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-11-29.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
