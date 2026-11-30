@@ -1,0 +1,67 @@
+name: 吐司日报每日自动更新
+
+on:
+  # 一个月后停掉 Coze 并正式切换时，取消下方两行注释即可启用每天北京时间 07:30 自动执行：
+  # schedule:
+  #   - cron: "30 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "指定日期 YYYY-MM-DD（留空则自动使用当天北京时间）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  daily-publish:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+      IMAGE_API_BASE: ${{ vars.IMAGE_API_BASE || 'https://api.siliconflow.cn/v1' }}
+      IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'black-forest-labs/FLUX.1-schnell' }}
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: automation/requirements.txt
+
+      - name: 安装依赖
+        run: pip install -r automation/requirements.txt
+
+      - name: 采集、撰稿、配图、构建与硬校验
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            python automation/run_daily.py --date "${{ github.event.inputs.date }}"
+          else
+            python automation/run_daily.py
+          fi
+
+      - name: 提交并推送到 GitHub（触发 Vercel 部署）
+        run: |
+          git config user.name "toastdaily-bot"
+          git config user.email "toastdaily-bot@users.noreply.github.com"
+          git add daily/ index.html
+          if git diff --cached --quiet; then
+            echo "没有需要提交的变更"
+          else
+            TODAY=$(date +%Y-%m-%d)
+            if [ -n "${{ github.event.inputs.date }}" ]; then
+              TODAY="${{ github.event.inputs.date }}"
+            fi
+            git commit -m "feat: 吐司日报自动更新 ${TODAY}"
+            git pull --rebase origin main
+            git push origin main
+          fi
