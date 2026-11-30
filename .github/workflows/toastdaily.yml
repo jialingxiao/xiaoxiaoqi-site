@@ -10,6 +10,11 @@ on:
         description: "指定日期 YYYY-MM-DD（留空则自动使用当天北京时间）"
         required: false
         default: ""
+      skip_publish:
+        description: "仅测试采集/撰稿/校验，不修改站点也不提交推送"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -43,13 +48,17 @@ jobs:
 
       - name: 采集、撰稿、配图、构建与硬校验
         run: |
+          ARGS=""
           if [ -n "${{ github.event.inputs.date }}" ]; then
-            python automation/run_daily.py --date "${{ github.event.inputs.date }}"
-          else
-            python automation/run_daily.py
+            ARGS="$ARGS --date ${{ github.event.inputs.date }}"
           fi
+          if [ "${{ github.event.inputs.skip_publish }}" = "true" ]; then
+            ARGS="$ARGS --skip-publish"
+          fi
+          python automation/run_daily.py $ARGS
 
       - name: 提交并推送到 GitHub（触发 Vercel 部署）
+        if: ${{ github.event.inputs.skip_publish != true }}
         run: |
           git config user.name "toastdaily-bot"
           git config user.email "toastdaily-bot@users.noreply.github.com"

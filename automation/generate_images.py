@@ -5,12 +5,35 @@ import argparse
 import base64
 import json
 import os
+import struct
 import time
+import zlib
 
 import requests
 
 KEYS = ["head", "ai1", "ai2", "ai3", "ai4", "med1", "med2", "med3", "med4"]
 REQUIRED_SUFFIX = "no text, no letters, no logos, no watermark"
+
+
+def make_placeholder_png(width: int, height: int, rgb: tuple[int, int, int]) -> bytes:
+    """用标准库生成纯色占位 PNG，供未配置 IMAGE_API_KEY 时测试流程使用。"""
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return (
+            struct.pack(">I", len(data))
+            + tag
+            + data
+            + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+        )
+
+    row = b"\x00" + bytes(rgb) * width
+    raw = row * height
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(raw, level=1))
+        + chunk(b"IEND", b"")
+    )
 
 
 def ensure_prompt(prompt: str) -> str:
@@ -67,7 +90,17 @@ def generate_images(content_path: str, img_dir: str) -> list[str]:
     """根据 content.json 中的 IMAGE_PROMPTS 生成 9 张 PNG 配图。"""
     api_key = os.environ.get("IMAGE_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("缺少环境变量 IMAGE_API_KEY")
+        print("[generate_images] 警告：未配置 IMAGE_API_KEY，使用纯色占位图完成流程测试")
+        os.makedirs(img_dir, exist_ok=True)
+        saved = []
+        for idx, key in enumerate(KEYS):
+            out_path = os.path.join(img_dir, f"{key}.png")
+            w, h = (1344, 768) if key == "head" else (1024, 768)
+            png_bytes = make_placeholder_png(w, h, (26, 26 + idx * 4, 46 + idx * 6))
+            with open(out_path, "wb") as f:
+                f.write(png_bytes)
+            saved.append(out_path)
+        return saved
 
     base_url = os.environ.get("IMAGE_API_BASE", "https://api.siliconflow.cn/v1").strip()
     model = os.environ.get("IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell").strip()
