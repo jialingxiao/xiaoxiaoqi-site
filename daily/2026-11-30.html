@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年11月30日</span>
+        <span>|</span>
+        <span>第224期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/3aoHml-E5Ns/" alt="贝普若韦生钠注射液获批用于慢乙肝功能性治愈" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">全球首个ASO类乙肝功能性治愈药获批：7500万感染者，分层治愈率最高61%</h2>
+    <p class="headline-summary">
+        11 月 26 日，国家药监局通过优先审评审批程序批准 1 类创新药贝普若韦生钠注射液（贝普）上市，联合核苷（酸）类似物用于慢性乙型肝炎病毒感染的功能性治愈。这是<strong>全球首个完成 III 期临床并获批的反义寡核苷酸（ASO）类乙肝药物</strong>，治疗目标不是长期抑制病毒复制，而是让表面抗原和 HBV DNA 双转阴。
+    </p>
+    <p class="headline-summary">
+        我国慢性乙肝病毒感染者约 7500 万，呈现「低新发、高存量」特征。南方医科大学南方医院侯金林牵头的 III 期研究全球入组约 1830 例受试者，中国受试者接近 400 例，占全球队列的重要比重。中国受试者免疫应答更强，表面抗原下降幅度和应答比例整体高于全球平均：<strong>HBsAg 基线 ≤3000 IU/ml 人群中，全球功能性治愈率 19%、中国人群 24%；≤1000 IU/ml 人群全球 26%、中国 35%；基线在 100 至 200 IU/ml 区间的中国患者，功能性治愈率可达 61%</strong>。
+    </p>
+    <p class="headline-summary">
+        适用人群被明确限定：已接受 NAs 治疗至少 6 个月、HBV DNA 载量小于 90 IU/ml、HBsAg 检测值 ≤3000 IU/ml 且无肝硬化的成人患者。失代偿期肝硬化、有严重肝脏衰竭病史者，以及存在严重肾功能或肝功能其他合并损伤的患者、妊娠备孕哺乳期女性，均不建议使用。用药可能出现注射部位局部反应和一过性肝酶升高，全程需在肝病专科医生严密监测下进行，不建议自行购药或居家注射。
+    </p>
+    <p class="headline-summary">
+        更值得关注的是配套条件。侯金林提到，我国 2030 年目标是把乙肝诊断率提高到 80%、新增慢乙肝治疗率提高到 80%，但目前<strong>诊断率不足 30%、治疗率不足 20%</strong>。新药分层治疗依赖表面抗原定量水平，检测不能再只报「阳性或阴性」，而要报出具体数值——HBsAg 定量检测试剂的基层普及程度，会直接决定这款药能覆盖多少人。
+    </p>
+    <p class="headline-source">
+        来源：科技日报 · 京报网 · 2026-11-29
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/cI8SMVyOJbA/" alt="EngineAI发布两个机器人基座模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">EngineAI一口气发两个机器人基座模型，1.5亿美元押生态</h4>
+                    <p class="column-item-summary">11 月 29 日，深圳人形机器人公司 EngineAI 在首届全球开发者大会上发布两个机器人基座模型。Awaken-HI 面向人形机器人的运动操作，用 <strong>5 万小时人体全身运动数据</strong>做预训练，在没见过的新指令组合上成功率达到 90%；EngineAI-BFM 是通用行为基座模型，把高动态全身运动和精细灵巧操作结合，<strong>负重超过 35 公斤仍能稳定行走</strong>，遇到复杂地形可以自主通过。
+
+EngineAI 同时宣布拿出 <strong>1.5 亿美元产业资金</strong>扶持生态伙伴，并将开源人体运动智能体 RSI 和 EngineAI-BFM 的模型权重，向开发者开放运动控制和避障接口。同场还发布了一套智能巡检方案，机器人能自己规划路线、坐电梯、在厂区里巡检，发现异常直接把报告传回云端。
+
+两款模型已经在真实场景里跑起来。苏黎世联邦理工学院的研究团队用 PM01 人形机器人做跨越梯子的运动研究，T800 已经在立讯精密的苏州工厂承担物料取送。创始人兼 CEO 赵同阳在会上说，每个行业背后都有成千上万的客户，需求千差万别，单靠一家公司根本满足不了。</p>
+                    <p class="column-item-source">来源：科技丛林 · 2026-11-29 <a href="https://m.weibo.cn/detail/5370767249244533" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/DrGoqUGuDy4/" alt="Moeru AI开源聊天模型Verre" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">67MB的LoRA就能换掉AI的客服腔，Moeru AI开源Verre</h4>
+                    <p class="column-item-summary">开源组织 Moeru AI 于 11 月 29 日发布 Verre 系列首个预览模型 Verre-26B-A3B-Preview-1129，基于 Thinking Machines Lab 在 11 月 20 日开源的 Inkling 2 Mini 做后训练，要解决的是聊天时的客服腔、说教和免责声明。权重免费下载，沿用底座的 Apache 2.0 许可证，可商用。
+
+改动本身很小。Moeru AI 同时放出的 <strong>LoRA 适配器只有 67MB，只调了注意力层</strong>，存放知识的专家层、视觉模块和 100 万 Token 上下文都没动，相当于同一个脑子换了说话习惯。官方博客放了 10 组同题对比：用户抱怨查了两小时 bug 发现是配置文件少了个逗号，底座先科普逗号有多致命、再问要不要帮忙看文件，Verre 只陪着吐槽；让它写一段腐败警探的黑色独白，底座开头先声明不能提供躲避执法的操作指南，Verre 直接开写。
+
+Moeru AI 的主项目是 Project AIRI，一个开源的 AI 虚拟角色应用，目标是复刻 AI 虚拟主播 Neuro-sama。这套后训练有 AI 参与，博客署名作者是「藍+85CD」和 Gemini 4 Neon，致谢里说 Gemini 4 Neon 参与了后训练流程设计、数据整理和发布。下载有三种：vLLM 用的完整版 20.2GB、llama.cpp 用的 GGUF 量化版（推荐 MXFP4 版 14GB）、以及那个 67MB 的 LoRA。</p>
+                    <p class="column-item-source">来源：宝玉xp · 2026-11-30 <a href="https://m.weibo.cn/detail/5370828694749863" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/phFVcaVoXj8/" alt="MiniMax模型软件逆向能力" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">MiniMax内部模型学会规模化逆向：用Rust重写复杂闭源软件</h4>
+                    <p class="column-item-summary">MiniMax 于 11 月 28 日通过官方技术博客公开了旗下最新内部模型在软件逆向领域的专项评估数据。按其披露，目前内部能力最强的模型已经掌握<strong>规模化逆向工程的落地能力</strong>：无需人工全程介入，就能自主调度多智能体协同作业，针对复杂度较高的闭源软件完成全链路的功能复刻。
+
+这套方案的一个具体方向是用 Rust 重写复杂闭源软件的核心功能。官方称其工程落地规模和自动化执行程度，远超过传统单点辅助工具的水平——换句话说，从「帮人看代码」推进到「自己拆解、自己重写、自己验证」。</p>
+                    <p class="column-item-source">来源：MiniMax技术博客 · 2026-11-28 <a href="https://www.coze.cn/share-article/201795938854327104" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/GfukiZzRJNY/" alt="RSA-2048加密安全传闻" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">马斯克说他也听说了：RSA-2048被攻破的传闻，公开证据仍是零</h4>
+                    <p class="column-item-summary">当地时间 11 月 29 日，马斯克在社交平台 X 上回复一篇讨论「某家前沿 AI 实验室可能已攻破 2048 位 RSA 加密」的帖子，说自己「从好几个人那里听说过这件事」。这条回复四小时阅读量超过 17.8 万。目前<strong>没有任何公开证据、论文或官方演示能证明 RSA-2048 已被攻破</strong>，传闻仍处于高度未证实的猜测阶段。
+
+传闻最可信的来源是得州大学奥斯汀分校计算机科学家斯科特·阿伦森。他 11 月 25 日在博客中写，自己「从多个可靠信源几乎可以确定，AI 实验室手里正握着一个或多个密码学重磅炸弹」，但紧接着那句很少被引用：他对这些炸弹的具体性质<strong>「信心低得多」</strong>，并担心「关于到底做了什么的确切表述可能在传话游戏里被扭曲」。
+
+可以对照的硬数据是：AI 辅助大数分解的公开最高纪录目前为 <strong>896 位</strong>，距离 2048 位还差 1152 位，计算复杂度是指数级差距。MIT 教授 Vinod Vaikuntanathan 等密码学专家直言部分网传说法「完全错误」，同时一批顶尖密码学家已组建评估小组，追踪 AI 在密码分析领域的实际进展。RSA-2048 支撑着 HTTPS、网上银行、软件数字签名和加密通信，真被低成本破解会是几十年来最大的安全事件之一。</p>
+                    <p class="column-item-source">来源：新浪财经 · 2026-11-30 <a href="https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanhcv0118982.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/J7v7SQ2k2P0/" alt="国产CAR-T新增儿童适应症" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">国产CAR-T新增儿童适应症：99.9万元，不到美国同类三分之一</h4>
+                    <p class="column-item-summary">11 月 27 日，国家药监局批准源瑞达（纳基奥仑赛注射液）新增适应症，用于治疗儿童复发或难治性 B 细胞急性淋巴细胞白血病。这是我国全自主创新的<strong>首个 CD19 CAR-T 产品</strong>，2023 年 11 月已获批成人版，此次新增可简单理解为「儿童版」。药品获批当天，患者到各大医疗机构即可申请使用。
+
+儿童患者中，急性淋巴细胞白血病是最常见的血液恶性肿瘤，约占儿童白血病患者的 <strong>80%</strong>。合源生物创始人吕璐璐介绍，儿童适应症对工艺精度要求更高——有的患儿仅 3 公斤，有的能到 30 公斤，要确保按体重给到精准的细胞质量。临床数据显示，源瑞达在成人患者中 50% 以上可治愈，在儿童急淋治疗中这一比例<strong>接近 70%</strong>。
+
+价格是焦点。美国同类型细胞药约 47 万美元（人民币超 300 万元），国内同类型产品普遍在百万级别，源瑞达零售价 <strong>99.9 万元</strong>。目前成人版已纳入商保创新药品目录，合源生物表示新产品获批后会快速推进商业保险、惠民保等覆盖。源瑞达相关产品已在中国澳门获批，并加快布局中东、东南亚等市场。</p>
+                    <p class="column-item-source">来源：津云 · 2026-11-28 <a href="http://m.toutiao.com/group/7713196991773213218/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/ywIH8FZE7rc/" alt="上海定额报销药品范围扩大" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">上海把集采价变成报销上限：定额报销药品从44种扩到约100种</h4>
+                    <p class="column-item-summary">11 月 27 日，上海市医保局、卫健委、药监局三部门联合发布《关于本市做好第十二批国家组织药品集中带量采购有关工作的通知》，明确从 <strong>11 月 30 日起</strong>正式执行第十二批集采中选结果。上海在原有 44 种药品按「定额报销」的基础上，将第十二批集采药品纳入，定额报销药品范围进一步扩大到<strong>约 100 种</strong>。
+
+所谓定额报销，就是以集采中选价格为基准确定医保报销上限。用药价格不高于这一标准，医保按规定报销；超出部分则由患者自付。此前业内曾预测上海大概率会延续「定额报销」，此次三部门文件把<strong>「统一医保支付标准」</strong>直接写进了第十二批集采落地文件。
+
+这个机制的实际效果是给原研药留了进院的口子。举例来说，医院里既有 2 元一盒的集采阿司匹林，也有 20 元一盒的原研阿司匹林，医保按 2 元为上限报销，超出部分自费。医院可以进原研药，患者也有选择权，但差价要自己承担。</p>
+                    <p class="column-item-source">来源：财联社 · 2026-11-28 <a href="http://m.toutiao.com/group/7713180943066677770/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/4u8JFo620HY/" alt="氘玛巴洛沙韦片获批上市" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">浙江今年第9个1类创新药：氘玛巴洛沙韦片获批，12岁及以上流感可用</h4>
+                    <p class="column-item-summary">国家药监局近日批准嘉兴安帝康生物科技有限公司申报的 1 类创新药<strong>氘玛巴洛沙韦片</strong>（商品名先林达）上市，这是浙江今年获批的第 9 个创新药。
+
+氘玛巴洛沙韦片是一款 CAP 依赖型核酸内切酶抑制剂，可阻断病毒自身 mRNA 的转录，使其失去自我复制能力。适用于既往健康的<strong>12 岁及以上青少年和成人单纯性甲型和乙型流感</strong>患者的治疗，不包括存在流感相关并发症高风险的患者。</p>
+                    <p class="column-item-source">来源：浙江发布 · 2026-11-28 <a href="https://m.weibo.cn/detail/5370204881421210" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/jQqQpjBs0QU/" alt="Qure.ai医学影像AI平台" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Qure.ai在RSNA发布新一代协同平台，250多家美国医院已在用</h4>
+                    <p class="column-item-summary">11 月 29 日，Qure.ai 在芝加哥北美放射学年会（RSNA 2026）上发布下一代诊疗协同平台和新的 AI 报告能力。公司称其 AI 平台已在<strong>美国 250 多家医院</strong>部署，并在收购 Dedomena 的医学影像数据及相关战略资产后，把平台能力从病灶检测和分诊，扩展到了跨科室的诊疗协同环节。
+
+同场，ScreenPoint Medical 也宣布扩展其乳腺 AI 生态，推出 TRI5 风险评估和 MammoCloud 两项能力。两家公司的共同方向是：影像 AI 的交付物正在从「一个检测结果」变成「一份可直接进入流程的报告」。</p>
+                    <p class="column-item-source">来源：PR Newswire · TMCnet · 2026-11-29 <a href="https://www.tmcnet.com/usubmit/2026/11/29/10487854.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">2026 年国家医保药品目录新增 107 个药品、调出 34 个临床价值有限或已有更好替代的药品，其中 51 个为 1 类创新药，再创历史新高；商保创新药目录同步新增 12 个药品，2 个原商保目录药品进入基本医保，新版目录 2027 年 1 月 1 日执行</span>
+            <span class="breaking-news-time">11-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">福元医药（601089.SH）收到国家药监局核发的乌帕替尼缓释片《药品注册证书》，规格 15mg，批准生产</span>
+            <span class="breaking-news-time">11-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">Mistral AI 开源 Mistral 3 系列与 Devstral 2，前者为开权重多模态模型系列，含 Ministral 3 三种规模与 Mistral Large 3；后者为开放权重代码模型，提供 123B 与 24B 两个版本</span>
+            <span class="breaking-news-time">11-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">腾讯混元 Hy4 上线 Ollama 平台，774B 参数 MoE 架构，支持 100 万 token 上下文与图文多模态理解，幻觉率降至 5.5%，适配主流智能体框架</span>
+            <span class="breaking-news-time">11-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">商汤发布 SenseNova Loop-9B，采用 Loop 结构与 mHC 技术，4bit 量化后仅 4.9GB，10GB 显存可运行，官方称性能媲美 27B 模型</span>
+            <span class="breaking-news-time">11-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">小米 MiMo-V2.6 全模态模型系列在 Hugging Face 以 MIT 协议开源，集合内已放出 MiMo-V2.6-Pro-RL 等三个权重</span>
+            <span class="breaking-news-time">11-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">蚂蚁百灵开源 Ling-3.0-flash-Fin，为其首个金融增强模型，在 Ling-3.0-flash 基础上做金融语料持续预训练、领域后训练对齐与工具使用优化</span>
+            <span class="breaking-news-time">11-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">行业</span>
+            <span class="breaking-news-text">雷军披露小米研发投入：第三季度 92 亿元，前 9 个月累计 274 亿元，同比增加 17%</span>
+            <span class="breaking-news-time">11-30</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：乙肝新药真正的门槛不在药，在检测</strong></p>
+        <div class="insights-highlight">
+            贝普的分层数据里藏着一个容易被忽略的结构：<strong>61% 的治愈率只属于 HBsAg 在 100 至 200 IU/ml 那一小段人群</strong>，3000 以下是 24%，1000 以下是 35%。也就是说，这款药的商业价值和临床价值，几乎完全取决于能不能把 7500 万存量感染者按表面抗原水平分出层来。而侯金林给出的现状是诊断率不足 30%、治疗率不足 20%，基层检测还停在「阳性或阴性」的报告习惯上。药物上市只是起点，<strong>定量检测试剂下沉到县医院，才是把「7500 万」拆成「可治愈人群」的前提</strong>。对做器械和诊断的企业来说，这是一条被新药带出来的、独立于新药本身的赛道。
+        </div>
+
+        <p><strong>趋势二：上海把集采价定为上限，解开了进院的口子，没解开患者的账</strong></p>
+        <div class="insights-highlight">
+            定额报销这个设计的巧妙之处，是它同时回答了两个一直打架的问题：医院能不能进原研药，患者能不能自己选。以集采中选价为报销上限，超出的部分自付——<strong>医院不再因为「药占比」和「集采约定量」被卡住，患者也拿回了选择权</strong>。但要注意，选择权是和差价风险一起交出去的：2 元的集采阿司匹林和 20 元的原研阿司匹林，中间 18 元的差额全部落到患者身上。对长期用药的慢病患者，这笔账并不轻。政策从 44 种扩到约 100 种，覆盖面在扩大，接下来真正值得盯的是<strong>商保和惠民保会不会跟进补上这块自付缺口</strong>。
+        </div>
+
+        <p><strong>趋势三：RSA-2048 传闻里，最该记住的是阿伦森那句被忽略的话</strong></p>
+        <div class="insights-highlight">
+            整件事的信息结构很有意思：马斯克的一句「我听好几个人说过」传播量远超阿伦森的原始博客，而阿伦森博客里<strong>后面那半句——他对炸弹的具体性质「信心低得多」——几乎没人引用</strong>。这正是密码学传闻最典型的样子：源头谨慎，转述走样，最后变成一个「好像已经确认了」的印象。硬数据是 896 位对 2048 位，中间隔着的不是 1152 位，是指数级复杂度。更值得关注的其实是另一件事：一批顶尖密码学家已经组建评估小组。这意味着<strong>AI 安全讨论正在从「模型会不会失控」漂移到「模型会不会解数学难题」</strong>，而这两件事需要的应对方式完全不同——前者靠对齐，后者只能靠密码学敏捷性，也就是随时能换算法的能力。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第224期 · 2026年11月30日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-11-30.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
