@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月1日</span>
+        <span>|</span>
+        <span>第225期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/umWLLU88oDE/" alt="第十二批国家组织药品集采11月30日在全国集中落地" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">第十二批集采全国落地：65种药平均降63.44%，10款原研药第一次自己走进降价名单</h2>
+    <p class="headline-summary">
+        11 月 30 日，第十二批国家组织药品集中带量采购中选结果在全国 20 多个省份集中落地执行。本批共 65 种药品、765 个品规中选，平均降幅 63.44%。各地落地节奏并不齐：江西 11 月 16 日率先执行，青海、湖北 11 月 20 日，安徽、辽宁 11 月 26 日，福建、重庆 11 月 27 日，北京 11 月 28 日 0 时全面落地，11 月 30 日进入集中执行阶段。品种覆盖抗感染、抗肿瘤、抗血栓、降血糖、降血压、降血脂、风湿免疫、消炎镇痛，以及麻醉、镇痛镇静、抗癫痫和急抢救用药。
+    </p>
+    <p class="headline-summary">
+        降价落到单片单支上更直观。以治疗心力衰竭、高血压的沙库巴曲缬沙坦（商品名诺欣妥）100mg 为例，此次纳入集采的适应症为心衰，集采前每片 3.04 元，集采后每片 1.47 元，降幅约 51.6%。慢性心衰患者常规用法是一天两片、早晚各一片，原来一天 6.07 元，现在一天 2.93 元，一天省 3.14 元，一年省近 1146 元。其他常用药：维生素 B6 注射液每支 0.18 元至 0.37 元，降幅超 80%；比索洛尔氨氯地平片每片 0.097 元至 0.263 元，降幅 60% 至 70%；器官移植患者常用的他克莫司胶囊，降幅 48% 至 53%。
+    </p>
+    <p class="headline-summary">
+        这一批真正不一样的地方在名单里：<strong>10 款原研药（参比制剂）中选</strong>，包括诺华的沙库巴曲缬沙坦、拜耳的造影剂碘普罗胺、卫材的倍他司汀、雅培的地屈孕酮、广州绿十字的复方氨基酸、锦州奥鸿的戊乙奎醚注射剂等。前十一批集采，中选名单里几乎清一色是仿制药，原研药要么在专利期内进不来，要么过了专利期仍靠品牌溢价站在墙外。这次原研主动报低价进场，意味着「以价换量」这笔账在原研那边也算得过来了。
+    </p>
+    <p class="headline-summary">
+        质量约束同步加码。能进国家集采的药品都要先通过质量和疗效一致性评价（或本身就是参比制剂），生产线、供应能力也经过核验。本批专门增加两条硬约束：中选药品在协议期内不得降级变更包装，例如口服片剂不许从每片独立包装改成多片瓶装；境外生产的仿制药，要提供通过我国药监部门检查的证明。挤掉的是流通环节的虚高价格，药品质量标准不降低。
+    </p>
+    <p class="headline-source">
+        来源：长沙医保 · 大同日报 · 第一财经 · 2026-11-30
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/WUGLORnIEr0/" alt="一条肽链同时嵌入两个蛋白结合口袋的科学示意" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">腾讯AI平台ORIDTP登上Nature：每轮只测15条肽，五轮拿到6条双靶点激动剂</h4>
+                    <p class="column-item-summary">11 月 25 日，国际学术期刊《Nature》主刊刊发腾讯生命科学实验室主导的研究论文《De novo design of high-potency dual-target therapeutic peptides with ORIDTP》，研究团队还包括深圳理工大学、成都中医药大学等机构。这是腾讯生命科学实验室首次以第一单位登上《Nature》主刊。
+
+ORIDTP 由三个模块组成：PepDif 基于靶点结构从头批量生成候选多肽序列，PepDRL 用多目标强化学习同步优化两个靶点的结合活性，PepDAF 融合靶点口袋三维信息与多肽构象柔性快速评估亲和力。团队先在 GLP-1R 单靶点上验证，第五轮表现最好的候选物 GA-Single.R5.S2 对 GLP-1R 的 EC50 达到 5.0 pM，优于天然 GLP-1 参考分子的 40.8 pM；随后引入 GCGR 做双靶点，五轮迭代后获得 6 条在两个受体上的 EC50 均优于相应天然参考分子的双激动肽，先导肽 GA-Dual.R5.S3 对 GLP-1R 和 GCGR 的 EC50 分别为 5.6 pM 和 0.83 nM。
+
+动物实验里，GA-Dual.R5.S3 在饮食诱导肥胖小鼠中降低体重和摄食量，在 db/db 糖尿病小鼠中改善血糖控制；剂量为 0.5、1.0、1.5 nmol/kg，而对照的司美格鲁肽和玛仕度肽均为 15 nmol/kg。团队随后把平台迁移到结构和机制都不同的免疫检查点：15 条候选肽中有 8 条可同时阻断 PD-1 与 PD-L1、CTLA-4 与 CD80 的相互作用，命中率约 53%；先导肽 IC-Dual.P3 组的肿瘤体积较同型对照抗体与乱序肽联合对照组<strong>降低 94.2%</strong>。ORIDTP 已作为开源工具发布，并部署至腾讯健康 BioNexus 面向科研社区开放。
+
+研究团队也写明了边界：当前模型主要评估结合与活性，没有充分纳入脂肪酸酰化等生化修饰，GA-Dual.R5.S3 不具备司美格鲁肽式的脂肪酸修饰，人体半衰期可能较短，现有小鼠结果不能被解释为它在临床效果上优于司美格鲁肽。</p>
+                    <p class="column-item-source">来源：机器之心 · 成都中医药大学 · 2026-11-30 <a href="https://www.jiqizhixin.com/articles/2026-11-30-5" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/9r30LxfcEVE/" alt="分层音频波形与视频帧融合的抽象画面" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">字节发布Seed Audio 1.5：单次音频从2分钟拉到6分钟，30语种翻配保留原声细节</h4>
+                    <p class="column-item-summary">11 月 30 日，字节跳动推出新一代音频创作模型 Seed Audio 1.5，面向专业音频创作场景做能力升级。
+
+三项升级：<strong>全模态参考</strong>——新增视频模态参考，可根据画面直接生成匹配的对白、音效与音乐，同时支持单次输入 6 个音频作为参考，文本、音频、视频三种模态可灵活组合，并支持 30 多个语种的视频翻配；<strong>音频要素分轨</strong>——可独立输出人声、音效、环境声等轨道，并按角色或声音类别进一步拆分，减少非目标声音的残留与串扰；<strong>单次最长 6 分钟</strong>——由约 2 分钟提升至 6 分钟，时间戳控制从对白扩展到音乐、音效、环境声等全部音频要素。目前 Seed Audio 1.5 已上线即梦、剪映等平台，API 将于本周上线火山引擎。
+
+值得留意的是产品定位：视频参考和分轨切入的是影视配声与后期制作这两个具体环节，本质是把音频能力嵌进剪映、即梦的生产流，而不是做一个独立的音频工具。优势在生态协同，风险也在同一处——<strong>工具链内嵌的天花板，取决于剪映与即梦的规模，而不是模型自身的独立竞争力</strong>。</p>
+                    <p class="column-item-source">来源：字节跳动 Seed 官方博客 · 2026-11-30 <a href="https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/oToqvl0WAY0/" alt="暗色空间中被一束光切开的黑色几何面具" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">阶跃星辰认领匿名模型HungerG：Step 5早期版，在OpenCode冲到周调用量前三</h4>
+                    <p class="column-item-summary">11 月 30 日，阶跃星辰官方发布预热视频，配文「HungerG, step into the light. Step 5 is coming.」，正式认领近期在海外开发者社区引发广泛关注的匿名模型 HungerG。
+
+董事长印奇随后在社交平台补充：HungerG 命名灵感来自《饥饿游戏》，是 Step 5 的早期测试版本，与 Step 5 Preview 使用相同架构，但更聪明、也更高效。此前 HungerG 在未公开研发团队、模型架构及参数的情况下登陆 OpenCode、Qoder 两大编程平台，冲进 OpenCode 周总调用量前三，在响应速度、推理效率、任务完成耗时等方面展现出优势。
+
+这条路径的效率值得记一笔：<strong>匿名上线 → 真实开发者用脚投票 → 冲进调用榜 → 再认领、再发布</strong>，比开发布会念 benchmark 有说服力。但热度由限免驱动，Step 5 正式上线后能否留住这批开发者，才是真考题。</p>
+                    <p class="column-item-source">来源：36氪 · 澎湃新闻 · 2026-11-30 <a href="https://36kr.com/newsflashes/4091701308357253" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/ts-NT30NiHA/" alt="人形机器人站在长廊尽头的工业场景" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">逐际动力启动X-World全球伙伴计划，与基石资本联合成立生态基金</h4>
+                    <p class="column-item-summary">11 月 30 日，通用人形机器人企业逐际动力创始人张巍宣布启动 X-World 全球伙伴计划，并称已与基石资本联合成立 X-World 生态基金。
+
+同场还发布了 LimX Skill Store 技能商城与 LimX Skill Studio 技能工坊：前者把机器人能力拆成可复用、可交易的技能单元，用户可按需为 Oli、Luna 等机型下载部署作业技能；后者覆盖从零代码到全链路开发工具链，开发者上传示范视频后数分钟即可教会机器人新动作，而过去这个周期约两周。依托已覆盖 30 多个国家、400 余家客户的国际化基础，X-World 计划双向链接海内外场景资源，为伙伴提供资金、技术、渠道多重支撑，攻坚落地「最后一百米」。
+
+张巍同时给了一套衡量机器人商业价值的算法：<strong>RNV = 机器人创造的岗位价值总和（工作时长 × 岗位时薪）− 陪护人力成本（陪护人时 × 人力时薪）</strong>。他认为当前卡点有两个——机器人仍需专人陪护或遥控、能力覆盖有限；跨过去要靠「机器人大脑」，而大脑不是单一模型，是多模型协作的操作系统。这套「技能商城 + 技能工坊」的设计，本质上是在绕开出货量竞赛，改从技能供给这一侧建飞轮。<strong>飞轮的转速取决于伙伴是否愿意为技能付费，而不是基金募资能力</strong>——这一条比融资本身更值得跟踪。</p>
+                    <p class="column-item-source">来源：金融界 · 每日经济新闻 · 2026-11-30 <a href="http://m.toutiao.com/group/7713887422639899151/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/KTGZBH54f4U/" alt="MRI检查室与悬浮的脑部影像全息图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">恒瑞磁共振对比剂HRS-9231上市申请获受理，两项III期达主要终点</h4>
+                    <p class="column-item-summary">恒瑞医药 11 月 30 日披露，公司自主研发的 1 类创新药 HRS-9231 注射液的药品上市许可申请，已拿到国家药监局出具的《受理通知书》。
+
+该产品适用场景覆盖成人患者全身各部位的磁共振成像增强检查，同时可用于血管对比增强磁共振血管成像。支撑本次上市申报的两项 III 期临床研究，全部顺利达成预设的主要研究终点。
+
+对比剂是 MRI 检查绕不开的核心耗材，每一次增强扫描都要消耗。国内这一品类长期由进口原研和少数已过评仿制品种占据，国产 1 类创新对比剂走到申报上市这一步的案例并不多。如果后续顺利获批，对影像科的耗材成本结构和供应稳定性都会有直接影响。</p>
+                    <p class="column-item-source">来源：恒瑞医药公告 · 2026-11-30 <a href="https://www.coze.cn/share-article/201796029239322688" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/_95oz-fDtv0/" alt="脂质纳米颗粒接近肌纤维的显微视角" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">剂泰科技与渤健达成全球首个肌肉靶向LNP合作，成渤健管线唯一LNP递送伙伴</h4>
+                    <p class="column-item-summary">2026 年 11 月 30 日，剂泰科技（7666.HK）宣布与渤健（Biogen，BIIB）达成战略合作，双方将聚焦多个治疗领域的新型肌肉靶向脂质纳米颗粒（LNP）候选产品研究。
+
+这是跨国药企首次围绕肌肉靶向 LNP 达成的研发合作，剂泰科技同时也是渤健管线开发中唯一采用 LNP 递送路线的研发伙伴。合作将依托剂泰科技专有的 LNP 递送技术平台。
+
+肌肉靶向递送一直是核酸药物和基因治疗的老大难：递送效率上不去，剂量就得往上堆，安全窗随之收窄。渤健把这条路线唯一的外部伙伴位置给了国内团队，等于把这块的进度押在了剂泰身上。对国内做 LNP 和递送技术的企业来说，这是一个明确的信号——<strong>跨国药企在递送环节的对外依赖，比在分子设计环节更开放</strong>。</p>
+                    <p class="column-item-source">来源：剂泰科技公告 · 2026-11-30 <a href="https://www.coze.cn/share-article/201796033268138496" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/l7e2JY5Emvk/" alt="夜间药店门口停靠的无人配送车" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">漱玉平民战略入股新石器，L4无人配送车开进医药「仓到店」</h4>
+                    <p class="column-item-summary">11 月 30 日，漱玉平民（SZ301017）官宣战略投资自动驾驶科技公司新石器慧通科技，尝试用 L4 无人配送车打通医药供应链里最难的「仓到店」一段。
+
+按合作安排，新石器无人车将接入漱玉平民济南智慧医药物流中心的调度体系，承接总仓至济南及周边区域门店的日常补货，并逐步向夜间急配、冷链试剂转运等高频刚需场景延伸。其云端调度系统与漱玉平民自研 WMS 平台对接，联动 OMS、TMS、WCS 一体化数字管控平台，实现订单分发、路径规划、在途监控与到店签收全流程留痕，满足药品流通在时效、温控与可追溯方面的合规要求，遵循药品 GSP 管理标准。双方计划跑通「总仓—区域分仓—门店」三级链路后，根据各地路权开放情况逐步向其他区域仓复制。
+
+体量上，新石器今年 10 月完成 E 轮近 4 亿美元融资，创 2026 年国内自动驾驶领域最大单笔融资纪录，累计融资额突破 100 亿元；目前在全球部署超 3 万辆 L4 级无人配送车，覆盖超 20 个国家、超 300 座城市，累计自动驾驶运营里程突破 3 亿公里。漱玉平民在济南的智慧医药物流中心建筑面积近 6 万平方米，日均可服务 1200 余家门店配送，自动化作业率超 80%。
+
+「仓到店」是路权、夜间、冷链三重门槛叠加的环节，比仓内自动化难得多。以「业务 + 资本」双重绑定把无人车推进这一段，是医药场景从试点走向供应链体系化的一次实质推进。但行业底色不容回避：<strong>单点合作能否跳出「卖车亏钱」的循环，取决于单车利用率而非场景数量</strong>。</p>
+                    <p class="column-item-source">来源：新华财经 · 中国经营报 · 2026-11-30 <a href="https://finance.sina.com.cn/jjxw/2026-11-30/doc-inkapcie7972374.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/aWyHbrvj4XU/" alt="白色药片与虚化的手部剪影" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">华润双鹤帕金森病用药甲磺酸沙非胺片获批，原料药同步落地</h4>
+                    <p class="column-item-summary">华润双鹤（600062.SH）11 月 30 日发布公告，其全资子公司华润赛科、商丘双鹤分别收到国家药监局颁发的甲磺酸沙非胺片《药品注册证书》，以及甲磺酸沙非胺原料药《化学原料药上市申请批准通知书》。
+
+本次获批的甲磺酸沙非胺片，适用范围为原发性帕金森病伴症状波动成人患者的联合治疗，该药品视同通过一致性评价。原料药与制剂同步获批，意味着这条产品的成本链条可以自控。
+
+帕金森病伴症状波动的联合治疗，长期以进口原研为主。国产仿制药带原料药一起进场，会直接改变这一细分市场的价格结构——<strong>对长期服药的帕金森患者，这类品种的国产化比新药获批更直接影响月度药费</strong>。</p>
+                    <p class="column-item-source">来源：华润双鹤公告 · 2026-11-30 <a href="https://www.coze.cn/share-article/201796029446615104" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">盟科药业（688373.SH）1 类新药注射用乙磷康替唑胺钠（研发代号 MRX-4）获国家药监局批准上市，为噁唑烷酮类抗菌新药，是公司在已上市产品康替唑胺基础上开发的水溶性前药，旨在优化给药方式、拓宽临床适用场景</span>
+            <span class="breaking-news-time">11-26</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">和记黄埔医药（上海）1 类创新药醋酸索乐匹尼布片（商品名赛威珂）获国家药监局批准上市，用于既往至少接受过一种治疗反应不佳的慢性原发免疫性血小板减少症成人患者，以及既往至少对糖皮质激素治疗反应不佳的温抗体型自身免疫性溶血性贫血成人患者</span>
+            <span class="breaking-news-time">11-23</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">葛兰素史克利奈昔巴特片通过优先审评审批程序获批上市，用于治疗成人原发性胆汁性胆管炎患者的胆汁淤积性瘙痒</span>
+            <span class="breaking-news-time">11-26</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">ST 葫芦娃（605199.SH）收到国家药监局核准签发的沙库巴曲缬沙坦钠片《药品注册证书》，适应症为射血分数降低的慢性心力衰竭成人患者；截至目前国内已批准该品种的生产企业达 46 家</span>
+            <span class="breaking-news-time">11-27</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">研发</span>
+            <span class="breaking-news-text">安科生物（300009.SZ）注射用 AK2405 获国家药监局《药物临床试验批准通知书》，受理号 CXSL2601027，为自主研发的靶向 HER2 抗体偶联药物（ADC），获批针对晚期恶性实体瘤开展临床试验</span>
+            <span class="breaking-news-time">11-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">国家药监局、国家卫健委、国家中医药局联合发布《关于推进药品上市许可持有人深入开展中药注射剂上市后研究和评价工作的公告》，适用于 2019 年修订《药品管理法》实施前已上市的中药注射剂，共十一条，明确持有人主体责任、预期临床安全性和有效性评估要求及监管措施</span>
+            <span class="breaking-news-time">11-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">腾讯正式上线 AI 原生语音助手 Chatterfly，覆盖 macOS、Windows、iOS、Android 四端，核心基础能力为语音转写与润色，采用非流式语音输入模式，通过智能语义识别理解用户意图</span>
+            <span class="breaking-news-time">11-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">研发</span>
+            <span class="breaking-news-text">和誉-B（02256.HK）口服小分子 PD-L1 抑制剂 ABSK043（lumipodlin）联合艾力斯 KRAS G12C 抑制剂枸橼酸戈来雷塞片，用于 KRAS G12C 突变且 PD-L1 阳性非小细胞肺癌一线治疗的 II 期临床研究，完成剂量扩展阶段首例患者给药</span>
+            <span class="breaking-news-time">11-30</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：这一批集采真正的信号，是原研药自己走进来了</strong></p>
+        <div class="insights-highlight">
+            65 种药品、平均降 63.44%，这两个数字和前十一批没有本质区别。真正的变化在名单里：<strong>10 款原研药（参比制剂）中选，诺华、拜耳、卫材、雅培、广州绿十字、锦州奥鸿都在其中</strong>。过去十一批集采，原研药基本站在墙外——专利期内的品种进不来，过专利期的品种靠品牌溢价和医生处方习惯活着，中选名单里清一色是仿制药。这一次原研主动报低价进场，说明「以价换量」的账在原研那边也算得过来了。对医院来说意义更直接：<strong>中选名单里有原研，处方时「要不要给患者换药」的沟通成本会大幅下降</strong>。而对国内仿制药企，竞争对象从「同行」变成了「同行加原研」，价格战的天花板被重新划了一遍。
+        </div>
+
+        <p><strong>趋势二：ORIDTP最值钱的不是94.2%，是「每轮只测15条」</strong></p>
+        <div class="insights-highlight">
+            AI 制药被诟病最多的一句话是「生成一万个分子，实验室做不完」。ORIDTP 给出的答案是把湿实验预算压到<strong>每轮只送测 15 条候选肽</strong>：代谢方向五轮、免疫检查点方向单轮，累计不到 100 条实验，就拿到了 6 条双受体激动肽和 8 条双阻断肽。这个数字比「肿瘤体积降低 94.2%」更有产业意义——<strong>它决定了 AI 制药能不能进中小 Biotech 的预算表</strong>。大药厂可以养几百人的湿实验团队去验证 AI 的产出，中小公司不行。当验证成本降到这个量级，AI 设计才从「大厂的效率工具」变成「小公司的入场券」。当然团队自己也留了边界：模型没有充分纳入脂肪酸酰化这类修饰，先导肽不具备司美格鲁肽式的长半衰期设计，小鼠数据不能读成临床优效。
+        </div>
+
+        <p><strong>趋势三：匿名模型成了新发布范式，但它测的是热度不是留存</strong></p>
+        <div class="insights-highlight">
+            HungerG 在 OpenCode 冲到周调用量前三才被认领，阿里 Qoduck 也是先匿名上线、以黑鸭子形象示人。这条路径的效率确实高：<strong>先拿真实开发者的调用数据说话，再谈参数和架构</strong>，比开发布会念 benchmark 有说服力得多。但它测的东西是有偏的——<strong>限免期间的调用量，测的是「免费」，不是「好用」</strong>。开发者会为了零成本去试一个新模型，试完再决定留不留；周调用量这个指标把「试」和「留」混在了一起。所以印奇那句「这几天看到很多开发者在测 HungerG」，真正的考验在 Step 5 正式定价之后：那批因为免费而来的调用，有多少会留下来付钱。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第225期 · 2026年12月1日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-01.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
