@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月2日</span>
+        <span>|</span>
+        <span>第226期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/TkEowP2lahk/" alt="DeepSeek 12月1日开源 DeepInfer 在华为昇腾平台的生产级推理代码" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">DeepSeek 开源昇腾生产级推理代码，一张卡一小时跑出 118 元</h2>
+    <p class="headline-summary">
+        12 月 1 日晚，DeepSeek 正式开源 DeepInfer 在华为昇腾平台上的生产级推理代码。这套框架本来就是支撑 DeepSeek 线上服务的那一套，本次开源覆盖核心算子、通信与内存管理、推理流程和任务调度四个层面。代码已放到 GitHub，仓库地址是 github.com/deepseek-ai/DeepInfer。
+    </p>
+    <p class="headline-summary">
+        比开源本身更值得看的是它同时公布的线上运行数据。在华为昇腾 950DT-PC16 UBL128 机型上，平均 98K Tokens 的输入长度下，P50 首字时延 277 毫秒，单流输出速度 138 Tokens/s。按闲时 API 价格折算，每张卡每小时对应约 118 元收入——如果 24 小时都能维持这个水平，一张卡一年约 103 万元。
+    </p>
+    <p class="headline-summary">
+        277 毫秒背后有几处具体改动。昇腾 950DT 上做了融合注意力算子，把原本要分步启动、中间结果还得来回读写的几步计算合并进一个算子；V4.1 Flash 是 MoE 模型，DeepInfer 可以调整专家在卡上的分布，这次又用 UDMA 优化了重新分布时的数据搬运；Prefill 的后处理也能和模型计算重叠执行，上一批还在收尾，下一批已经开始算。线上流量的平均输入缓存命中率是 97.2%，近 10 万 Token 的请求里绝大部分前缀可以直接复用。
+    </p>
+    <p class="headline-summary">
+        DeepSeek 的说法是，以昇腾为代表的新一代国产算力，按最高标准提供 AI 推理服务的能力已经在真实业务中得到验证。这句话的分量在「真实业务」四个字——过去两年国产芯片跑大模型的演示不少，但能在生产环境承接大规模用户流量、并且算得出单卡收入的，这是第一次公开。回头看节奏：9 月底开源昇腾注意力算子和通信库，10 月做到昇腾 950 离线推理，12 月 1 日给出生产级代码，三步走完不到三个月。
+    </p>
+    <p class="headline-source">
+        来源：DeepSeek 官方公告 · IT之家 · 量子位 · 2026-12-01
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/lM3iEUVPPU0/" alt="英伟达与 SpaceX 共同设计的 Kyber Galaxy 太空计算平台" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">英伟达一天发了 15 篇公告，把数据中心送上了轨道</h4>
+                    <p class="column-item-summary">12 月 1 日 GTC 华盛顿大会期间，英伟达一口气发布 15 篇新闻稿和博客。最受关注的是两件事：与 SpaceX 共同设计的太空计算平台 Kyber Galaxy，以及与竞争对手 Cerebras 达成的多年战略合作。
+
+Kyber Galaxy 基于 Vera Rubin NVL72 架构，用 NVLink 连接 72 颗 Rubin GPU 和 36 颗 Vera CPU。为适应发射与在轨工况，热管理、机械和电气系统都做了重新设计，最终体积约为地面同规格机架的三分之一，重量约 0.5 吨。它将用于 SpaceX 首代 Starmind AI 卫星，计划 2027 年入轨。英伟达给出的理由双向：地面智能体消耗的 Token 越来越多，卫星采集的数据量也已超过在轨分析能力，轨道数据中心既能为地面补推理算力，又能在更靠近数据源的位置处理地球观测数据。
+
+与 Cerebras 的合作则是把推理拆成两段：英伟达 GB300 NVL72 负责提示词处理（Prefill），Cerebras CS-3 负责 Token 生成（Decode），由英伟达的开源推理框架 Dynamo 协调。双方称这套分离式方案能在同等功率下提高 Token 生成吞吐、降低智能体响应延迟，今年内通过 Cerebras Cloud 提供，2027 年扩展到 Vera Rubin NVL72 与 CS-4、CS-5。消息公布后 Cerebras 股价当日收涨逾 17%。</p>
+                    <p class="column-item-source">来源：澎湃新闻 · 每日经济新闻 · 华尔街见闻 · 2026-12-01 <a href="https://c.m.163.com/news/a/LD4GPH9F0512B07B.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/c_7GtdWOOBI/" alt="人形机器人站在城市天际线前的剪影" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">智元完成新一轮融资，估值站上 600 亿元</h4>
+                    <p class="column-item-summary">12 月 1 日，智元机器人的新一轮融资落地，规模数十亿元，完成后整体估值跨过 600 亿元关口。
+
+这家 2023 年 2 月成立的通用 AI 机器人公司，融资节奏一直很密：到今年 10 月之前已经跑完十轮，高瓴创投、红杉中国、腾讯投资、比亚迪、京东、软通动力等数十家机构和产业方陆续入局。
+
+600 亿元放在人形机器人赛道里是什么位置，可以对照今年国内几家头部公司的估值区间来看——它已经站到第一梯队。投资方结构本身也说明了点东西：既有纯财务投资人，也有比亚迪、京东这类潜在的下游客户。产业资本进场通常意味着对落地场景有具体判断，而不只是押注赛道本身。</p>
+                    <p class="column-item-source">来源：公司公告 · 行业公开信息 · 2026-12-01 <a href="https://www.coze.cn/share-article/201796110626288160" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/6qBEt2l6j8Y/" alt="手术室中的机器人介入臂" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">英伟达把医疗 Isaac 平台开放给 ARPA-H，目标是让专科介入治疗上门</h4>
+                    <p class="column-item-summary">12 月 1 日，英伟达宣布与美国高级健康研究计划局（ARPA-H）合作，为其自主干预与机器人项目提供技术支持。
+
+合作的落点很具体：研发机器人方案，打破空间限制，把专科介入治疗直接送到患者身边。英伟达开放的是医疗 Isaac 平台，搭载牛顿物理引擎，供 ARPA-H 各研发团队在实体试验启动之前完成机器人相关的训练与测试。
+
+这条和常见的「AI 辅助诊断」不是一回事。诊断类 AI 改变的是医生的判断效率，介入机器人改变的是医疗能力的物理可达性——能不能在县医院做一台原本只有三甲医院能做的介入手术，取决于机器人到哪里，而不是模型有多准。ARPA-H 是美国卫生与公众服务部下属的健康研究机构，风格接近 DARPA，立项标准是要有明确的范式改变。</p>
+                    <p class="column-item-source">来源：英伟达 · ARPA-H · 2026-12-01 <a href="https://www.coze.cn/share-article/201796119728564704" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/gz9aWa3hv00/" alt="护士在病床边使用环境拾音设备记录护理信息" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Scripps 让 AI 在病床边听护士说话，记录时间少了 31%</h4>
+                    <p class="column-item-summary">12 月 1 日，Scripps Health 公布其在圣地亚哥县的首个 AI 护理记录试点。
+
+工具叫 Chart with Art，由电子病历公司 Epic 开发。护士在病床边护理时打开手持设备上的应用，用「边做边说」（caring out loud）的方式把操作讲出来——比如调输液泵时把每一步说给患者听——AI 实时把语音整理进电子病历的对应栏目。护士确认后信息即刻入档，之后还能用来生成班次交接的护理计划。
+
+试点 8 月在 Scripps Green 医院启动，8 名护士和 3 名护理助理参与。截至目前生成 1400 多条录音，护士录入患者信息的时间减少 31%，电脑点击次数减少 18000 多次。今年 6 月底，Scripps 已在全部 5 个院区部署另一个 Epic 工具，用 AI 把护士手打的零散记录整理成交接班计划：护士每班开始先给每位患者定最多 5 项优先事项，交班时由 AI 按这些优先事项汇总。
+
+一个参考数据：2026 年 4 月发表在 JAMA 的一项研究显示，5 家医疗中心使用同类环境拾音系统的医生，每天在病历文书上少花最多 16 分钟。</p>
+                    <p class="column-item-source">来源：Scripps Health · JAMA · 2026-12-01 <a href="https://www.scripps.org/news_items/8265-scripps-health-first-in-san-diego-to-pilot-ai-listening-tool-for-nurses" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/oFGREU8yLZ4/" alt="国产左心室辅助装置（人工心脏）" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">河南把人工心脏医保支付标准从 2 万提到 49.9 万，落地首日两台手术</h4>
+                    <p class="column-item-summary">12 月 1 日，河南关于人工心脏（左心室辅助装置）医保支付标准的新规正式落地。同一天，两颗人工心脏分别在郑州市第七人民医院和河南省胸科医院启动。
+
+郑州市第七人民医院的病例是 48 岁洛阳女性，心衰五年，今年反复住院六七次，射血分数只有 25%，远低于终末期心衰 35% 的判定线。植入的是仅重 90 克的国产人工心脏，当天下午 1 点转入 ICU 进入术后观察过渡期。河南省胸科医院那台是 48 岁男性，两年前确诊扩张型心肌病，一次劳累叠加感冒感染推到严重心衰，无法平卧、喘息不止、双下肢严重水肿，规范抗心衰治疗两周多才调整到可手术状态，最终植入国产全磁悬浮人工心脏并同期做了二尖瓣、三尖瓣修复。
+
+河南省医保局给出的数字是：2019 年起人工心脏就已纳入医保支付范围，但受当时基金筹资水平制约，支付标准只有 2 万元；这次提高到 49.9 万元，依据是心室辅助装置国家价格治理的成果。
+
+此前整套手术总费用常在 60 万至 80 万元，仅人工心脏耗材一项就 50 万元左右。就算叠加医院专项救助和厂家慈善补助，患者自付往往还要 40 万元，很多家庭被这道门槛拦住。河南省胸科医院心外科主任葛振伟的估算，是政策落地后患者整体经济负担至少降低三分之一。郑州市第七人民医院的浮志坤还提到，下一步计划把市面上现有的 4 款国产人工心脏全部投入临床，结合不同产品的实际病例做医保预结算，整理出可参考的费用数据。</p>
+                    <p class="column-item-source">来源：河南省人民政府 · 河南日报 · 大象新闻 · 2026-12-01 <a href="https://www.henan.gov.cn/2026/12-02/3453893.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/U_Go1BCg4FI/" alt="雅培 Amulet 360 左心耳封堵器" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">雅培新一代左心耳封堵器获 FDA 批准，96.3% 完全封堵</h4>
+                    <p class="column-item-summary">12 月 1 日，雅培宣布其 Amulet 360 左心耳封堵器获得 FDA 批准，用于降低非瓣膜性房颤患者的卒中风险，为不适合长期口服抗凝药的患者提供一个替代选项。
+
+支撑获批的是 VERITAS 关键研究，覆盖美国、加拿大和欧洲 30 多家医院的 450 多名患者。一年结果今年在 TCT 大会公布并同步发表在 JACC: Cardiovascular Interventions：96.3% 的患者经食道超声评估实现完全封堵，即 0 毫米残余漏；98% 以上的患者一年内未发生缺血性卒中及其他血栓相关并发症，而这个人群在不治疗情况下的年卒中风险本应是 4% 至 5%；99% 以上未出现需要干预的心包积液，98% 以上无心血管相关死亡。
+
+器械设计上是双密封结构：主体（lobe）比上一代更顺应左心耳的解剖形态，外层圆盘作为第二道密封层，两者共同封住左心耳，减少血栓逸出的可能。它是雅培不到一年内在美国电生理领域拿到的第三个里程碑，此前是 TactiFlex Duo 消融导管和 Volt 脉冲场消融系统。Amulet 360 今年早些时候已获 CE 认证，美国首批手术预计未来几周内开展。</p>
+                    <p class="column-item-source">来源：Abbott · VERITAS 研究 · JACC: Cardiovascular Interventions · 2026-12-01 <a href="https://stockhouse.com/news/press-releases/2026/12/01/abbott-receives-fda-approval-for-next-generation-amulet-tm-360-device-to-treat" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/f89Rs4xrRhg/" alt="脂质纳米颗粒递送 mRNA 至肿瘤细胞的微观示意" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">石药 KRAS mRNA 肿瘤疫苗获批临床，用在术后辅助治疗</h4>
+                    <p class="column-item-summary">11 月 30 日，石药集团（01093.HK）公告其 KRAS mRNA 肿瘤疫苗 SYS6085 注射液获国家药监局批准，可在中国开展临床试验。
+
+机制上，这款疫苗注射后表达携带 KRAS 突变的抗原，诱导机体产生靶向 KRAS 突变的特异性 T 细胞，进而特异性杀伤携带该突变的肿瘤细胞。依托石药自己的 mRNA-脂质纳米颗粒（LNP）平台，皮下注射给药。公司称注射后可形成长久免疫记忆，产生的 T 细胞能识别并杀伤突变肿瘤细胞而不攻击正常组织。
+
+本次获批的临床适应症限定为根治术后恶性肿瘤的辅助治疗，也就是用在肿瘤已经切干净、但仍存在复发风险的患者身上。临床前研究显示可诱导针对 KRAS 突变的特异性免疫应答，在肿瘤模型中表现出抗肿瘤活性，安全性良好。
+
+KRAS 是多种癌症中最常见的驱动基因突变之一，过去四十年一直被视为不可成药靶点，直到共价抑制剂出现才被打开缺口。疫苗走的是另一条路：不去抑制突变蛋白，而是让免疫系统认出表达突变蛋白的细胞。石药这条线是继其 mRNA 平台其他管线之后的又一个节点，公司称本次获批为平台产品管线拓展奠定基础。</p>
+                    <p class="column-item-source">来源：石药集团公告 · 港交所 · 2026-11-30 <a href="https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-01/doc-inkaqvsk3082900.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/ua6OKJaWPk0/" alt="政策文件与药房货架的静物" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">12 月 1 日起，一批医药新规同日落地</h4>
+                    <p class="column-item-summary">12 月 1 日是个密集的生效日，至少五地新规同日施行，方向集中在医保个人账户、药品零售和中药配方颗粒三条线上。
+
+四川建立全省统一定点零售药店职工医保个人账户支付清单制度，正面清单内可支付、清单外不予支付，有效期 2 年，要求用智能审核、大数据分析等手段重点查处空刷套刷、串换倒卖药品耗材、伪造处方等行为。重庆同期建立白名单制度，把非医疗用品，以及体育健身、养生保健等生活功能为主、医疗附加值较低的器械耗材等五类纳入不予支付范围。两地做法不同，指向一致：个人账户的钱要花在医疗上。
+
+江西施行《药品零售经营监督管理办法（试行）》，明确从事药品网络零售必须拥有线下实体药店，未设仓库的单体药店不得通过邮寄、物流方式网络售药，且这类药店必须设置不少于 20 平方米的仓库。
+
+山东三部门联合印发中药配方颗粒管理细则：中药配方颗粒不得在医疗机构以外销售，药品经营企业不得经营中药配方颗粒，由生产企业直接配送或委托符合储存运输条件的批发企业配送，公立医疗机构应通过省级药品集中采购平台阳光采购。
+
+江西同日还落地《药品质量受权人管理办法》，要求法定代表人与受权人签订统一格式授权书并永久归档，授权内容不得规避、转移法定职责，不得限制受权人独立放行权限。</p>
+                    <p class="column-item-source">来源：中国医药物资协会 · 各省医保局 · 2026-12-01 <a href="https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqh9778840.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">云顶新耀 Gd-IgA1 检测试剂盒获广东省药监局批准，注册证号粤械注准 20262401211。这是境内首个申报注册的 Gd-IgA1 检测产品，采用化学发光免疫分析法，仅需血清或血浆样本，为原发性 IgA 肾病提供无创辅助诊断方案，填补肾穿刺活检之外的筛查空白。该产品走广东省第二类医疗器械注册审评「零发补」通道，审评时限较承诺时限压缩超 25%。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">青岛造栓塞微球获批上市。产品由中国海洋大学医药学院、青岛海洋生物医药研究院开发，是国内首款基于海洋多糖的可载药血管栓塞微球，适用于富血管型实质型器官恶性肿瘤的栓塞治疗。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">美敦力 Symplicity Spyral+ 肾动脉去交感神经消融导管获 FDA 批准，成为美国首个专为经桡动脉入路设计的 RDN 导管。经腕部入路相比经股动脉穿刺，入路部位并发症更少、患者舒适度更高、恢复更快。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">集采</span>
+            <span class="breaking-news-text">海南发布通知，医用胶类，腔静脉滤器、消融电极类，冠脉扩张球囊类、子宫颈扩张球囊类共 5 类耗材省际联盟集采中选结果将于 12 月 20 日起执行。医用胶类采购周期 3 年，冠脉与子宫颈扩张球囊类执行至 2029 年 6 月 30 日。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">立方制药西诺氨酯原料药上市申请获国家药监局受理。西诺氨酯片适用于成人癫痫患者部分性发作治疗，本次申请属仿制境内已上市药品所用的化学原料药。10 月以来公司已有盐酸米安色林、二巯丙磺钠等原料药相继进入审评。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">企业</span>
+            <span class="breaking-news-text">金城医药全资子公司北京金城泰尔制药的盐酸克林霉素棕榈酸酯补充申请获批，涉及生产工艺变更、注册标准变更、有效期调整为 12 个月、生产场地变更四项。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">企业</span>
+            <span class="breaking-news-text">和黄医药第五款 1 类新药索乐匹尼布获批，成为上海首家获批 5 款原创新药的本土药企。该药是中国首个上市的 SYK 抑制剂，也是全球首个自身免疫性溶血性贫血口服靶向药，一次拿下两个适应症。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">云顶新耀 EVM18003 注射液的新药临床试验申请获 FDA 批准，成为国内首家获准开展线性 mRNA 编码体内 CAR-T 临床研究的企业。</span>
+            <span class="breaking-news-time">12-01</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：DeepSeek 这次真正的信号是那 118 元</strong></p>
+        <div class="insights-highlight">
+            277 毫秒首字、138 Tokens/s 是技术指标，118 元每卡每小时是商业指标。前者说明性能追上了，后者说明这套东西在真实流量下算得过来账。对国内做推理服务的团队，后面这个数字比任何 benchmark 都实用——它是一张可以直接抄的成本表，也是判断国产卡能不能商用最硬的一条标准。<strong>过去两年国产芯片跑大模型的演示不少，但公开承认自己按这个配置收钱、并且给出单卡收入的，这是第一次。</strong>
+        </div>
+
+        <p><strong>趋势二：河南给人工心脏提支付标准，和集采走的是两条路</strong></p>
+        <div class="insights-highlight">
+            225 期讲第十二批集采，65 种药平均降 63.44%；这一条讲的是另一半。集采是把价格打下来，支付标准是把报销抬上去。对左心室辅助装置这类高价、高值、用量小的器械，单纯压价会压死创新——全国一年植入量本来就只有几百台，价格再砍一半，没有企业愿意投下一代。<strong>河南把支付标准从 2 万提到 49.9 万，本质上是承认这类产品不该走以量换价的逻辑，而该走以支付换可及。</strong>这个思路能不能复制到其他高值耗材，值得盯着看。
+        </div>
+
+        <p><strong>趋势三：AI 写护理记录，比 AI 看病落地得快得多</strong></p>
+        <div class="insights-highlight">
+            Scripps 的试点数据：记录时间降 31%，点击减少 1.8 万次。注意它做的是护理文书，不是诊断。这个顺序值得记下来——<strong>医疗 AI 落地最快的从来不是最难的环节，而是最枯燥、最耗人、最不涉及判断的环节。</strong>JAMA 那项研究里医生每天省 16 分钟，省下的也不是诊断时间，是打字时间。真正难的部分（谁负责、错了怎么办、怎么进医保）一个都没碰，所以它才能跑得这么快。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第226期 · 2026年12月2日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-02.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
