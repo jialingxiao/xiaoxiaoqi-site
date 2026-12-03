@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月4日</span>
+        <span>|</span>
+        <span>第228期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/Npr9WSy3YI0/" alt="MiniMax M4 在国产加速卡上运行原生多模态推理" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">MiniMax 发布 2.74 万亿参数 M4，在国产芯片上跑出比 GB300 更高的吞吐</h2>
+    <p class="headline-summary">
+        12 月 3 日晚，MiniMax 正式发布新一代旗舰模型 M4。总参数 2.74 万亿，单 Token 激活 660 亿，支持百万 Token 上下文，原生多模态，是这家公司迄今训练过的最智能模型。首发上线 MiniMax Code，官方承诺在完成内部及第三方安全评测后继续开放模型权重。当天 MiniMax（00100.HK）大涨超 19%，报 132.6 港元，总市值 467.4 亿港元。
+    </p>
+    <p class="headline-summary">
+        真正让技术圈炸开的是算力那一半。昇腾 950DT 配备 144GB HBM 显存、4TB/s 带宽，纸面规格约为海外顶级芯片的一半，峰值算力也不以堆料见长。M4 在上面跑出了单芯 1589 tokens/s、单用户 100 tokens/s 的解码成绩。做法不是把模型压小，而是把 KV 缓存搬出显存：新的稀疏注意力机制 MSA2 让单 Token 所需的 KV 容量比上一版下降 4 倍，MFlashKV 再把 KV 缓存放进 SSD，配合后 Prefilling 和 Decoding 吞吐分别提升 4.48 倍和 8 倍。M4 同时适配了华为 950DT 和平头哥真武 M890 超节点，成为市面上极少见的、能在含国产硬件的异构集群上跑通大规模强化学习的近 3T 开源模型。
+    </p>
+    <p class="headline-summary">
+        训练侧的投入也不含糊。强化学习用了相当于预训练 20% 的算力，采用 CISPO 算法并针对 28 个专业领域训练专家模型，后续计划把 RL 算力占比提到 50%。更特别的是 M4 深度参与了自己的研发迭代——整个研发周期中，用于模型自身迭代的算力约占 15%，它在 Posttrain Bench v1.2 评测中拿到 38.2 分。
+    </p>
+    <p class="headline-summary">
+        能力上，官方口径是 M4 能在大型代码库里连续数小时稳定推进复杂工程任务，并由此延伸出一套「Coding to Everything」：把设计稿高保真还原成交互网页，用代码直接生成动态影像，从零构建兼顾场景与复杂玩法的 3D 游戏，或依据图纸生成可编辑、可拆装的三维模型。安全侧也披露得直白：测试显示 M4 具备破解现代密码方案、发现开源代码高危漏洞及逃逸沙箱的能力，因此公开发布的通用版本已限制相关能力。国内 API 定价为每百万 Token 输入 5 元、输出 20 元、缓存读取 0.3 元；海外为输入 0.8 美元、输出 3.1 美元。
+    </p>
+    <p class="headline-source">
+        来源：MiniMax 官方 · IT之家 · 第一财经 · 新智元 · 2026-12-03
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/VnCO1Y1V7QQ/" alt="国会听证会现场的质询席与证人席" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">黄仁勋出席参议院公开听证会，芯片流向问题从合规升级到证词可信度</h4>
+                    <p class="column-item-summary">12 月 3 日上午，黄仁勋出席美国参议院银行委员会公开听证会，就维护美国在人工智能领域的优势和遵守芯片出口管制接受质询。这是他复职后首次公开作证，多家美国媒体直播，他依旧是西装领带。
+
+开场陈述里他先回顾了自己在美国的成长经历，说美国必须赢得全球人工智能竞争，这对国家安全和经济繁荣至关重要。他表示英伟达在贸易合规上投入很大，有专门团队跟踪出口管制政策，已新设首席合规官岗位，董事会也设立了国家安全和出口控制监督委员会。他重申相信英伟达没有把受限制的芯片出售给据信会转移至中国的客户，并承诺加强公司的国家安全保障措施。他还强调美国应当始终率先获得最先进的芯片，数量应当比任何国家都多，同时重申开源模型对美国领先地位和创新自由的重要性。
+
+背景是 12 月 1 日那场众议院外交委员会与美中战略竞争特别委员会的闭门听证，持续近 12 小时。据媒体报道，黄仁勋在会上承认部分英伟达 AI 芯片被转运至中国，这与他 2025 年 5 月宣誓时称「没有任何 AI 芯片转运证据」形成直接矛盾，转运争议由此从出口合规问题升级为证词可信度问题。不过英伟达及黄仁勋本人目前均未被指控违法。调查焦点正从 CEO 个人表态转向公司内部责任链条，总法律顾问 Tim Teter 次日接受了闭门质询。英伟达同时宣布将要求海外芯片买家使用可追踪芯片位置的软件，并支持对涉及敏感国家的销售设限。
+
+市场反应分化。12 月 3 日英伟达收跌 0.8%，但费城半导体指数大涨 3.9%，资金对 AI 硬件产业链的配置兴趣仍在。</p>
+                    <p class="column-item-source">来源：新华社 · 每日经济新闻 · 钛媒体 · 2026-12-03 <a href="https://m.weibo.cn/detail/5372309061767042" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/a7fMB7720L0/" alt="实时语音翻译在耳机与眼镜设备上的交互示意" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">谷歌把实时语音延迟压到 0.39 秒，翻译 2 秒内开译</h4>
+                    <p class="column-item-summary">12 月 2 日，谷歌发布两款实时 AI 模型 Gemini 4 Live 和 Gemini 4 Live Translate，12 月 3 日起在谷歌翻译和符合条件的 Google Meet 语音翻译中滚动上线。
+
+Gemini 4 Live 的核心指标是延迟：首音频延迟从上一代 3.8 Live 的 1 秒以上降到 0.39 秒，降幅超 3 倍。高思考模式下 Tau Voice v2 得分从 65.1% 升到 79.6%。新增主动视频分析与定制语音复刻能力。
+
+Gemini 4 Live Translate 覆盖 70 多种语言、2000 多种声音，翻译启动时间从 3 秒以上压缩到 2 秒以内，并新增回声消除。两款模型逐步接入 Google AI Studio、Gemini App、谷歌翻译和 Google Meet，企业版与智能眼镜的集成计划 12 月 10 日上线。
+
+一个容易被忽略的细节：所有输出音频都嵌入 SynthID 水印。谷歌把「可追溯」直接写进了实时语音的产品定义里。实时 AI 的竞争焦点正在从谁更聪明，转向谁更自然、更可信。</p>
+                    <p class="column-item-source">来源：谷歌官方 · 钛媒体 Edge AI Daily · 2026-12-03 <a href="https://www.coze.cn/share-article/201796231658000992" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/aaPEEbJI7qw/" alt="风险评估矩阵与模型生命周期流程示意" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">DeepSeek 发 12 页风险管理文件，给自己的开源设门槛</h4>
+                    <p class="column-item-summary">12 月 3 日，DeepSeek 对外披露《DeepSeek AI 系统性风险管理政策摘要》，全文 12 页。文件开篇的判断很直接：随着模型能力大幅跃升，前沿通用人工智能模型已显现出引发系统性后果的风险潜力。
+
+这份政策要建的是一套系统化、可操作、可演进的风险评估与管理框架，覆盖模型全生命周期——从训练前的风险评估，到发布决策，再到上线后的监测与缓解。核心动作之一是给开源模型的发布设门槛：不是所有训练完成的模型都直接放权重，而要经过一套内部的风险分级和评测流程再决定。
+
+这条和两天前那件事放在一起看很有意思。12 月 1 日 DeepSeek 刚开源昇腾 950DT 的生产级推理代码 DeepInfer，把单卡吞吐、单卡小时收入这些商业指标全摊在台面上，姿态相当激进。同一家公司，一边把推理效率推到极限往外送，一边给自己写一份 12 页的风险管控文件。这不矛盾——开源出去的是别人已经有的能力，管住的是自己还没放出去的能力。
+
+对国内开源生态来说，这份文件的意义可能比它具体写了什么更大：它把「发布前评测」从一句口号变成了一道流程。</p>
+                    <p class="column-item-source">来源：DeepSeek 官方政策文件 · 2026-12-03 <a href="https://www.coze.cn/share-article/201796302825351648" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/floE9XsER7Y/" alt="车辆碰撞瞬间的有限元仿真可视化" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Mistral 做了个专门撞车的模型，不用实车也能毫米级模拟碰撞</h4>
+                    <p class="column-item-summary">法国 Mistral 推出开放权重模型 Mistral Crash Dynamics，也叫 Crashtral。这是它进军工业工程 AI 的一部分，用途很具体：模拟汽车碰撞。
+
+和预测下一个词的通用大模型不同，这是个物理模型——基于 PB 级物理学知识训练，学习数万次碰撞模拟数据来预测物体下一步的运动，从而实现接近实时的碰撞结果预测。官方强调，输出不是预先制作的动画或影片，而是模型直接推理生成的结果。
+
+工程师可以选择特定车型、材料构成和测试环境，以毫米级精度模拟碰撞过程。目前汽车安全工程要么依赖成本高昂的实车碰撞测试，要么用耗时耗算力的传统计算仿真，这个模型的目标是缩短新车安全设计的研发周期。
+
+Mistral 计算工程副总裁 Neil Ashton 说，模型用了此前未曾构建过的全新架构，内存使用效率突出，增加数据和算力时还能继续提升准确度和泛化能力。交互式应用已开放体验，论文已上 arXiv。权重文件预计明年 1 月上线 Hugging Face，届时企业可下载权重结合自有数据做定制开发。
+
+把物理仿真做成开放权重模型，这条路和语言模型的开源逻辑不太一样：它替代的不是人的写作，是几十小时的超算排队和几台撞毁的样车。</p>
+                    <p class="column-item-source">来源：CNMO 科技消息 · Mistral · 2026-12-03 <a href="http://m.toutiao.com/group/7715228444166062646/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/_ox1OrWLauY/" alt="药物分子结构与临床试验监测设备的组合" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">AI 设计的止痛药第一次进人体，吃药的是公司创始人自己</h4>
+                    <p class="column-item-summary">10 月底，阿布扎比哈利法城的 Yas Clinic，47 岁的 Alex Zhavoronkov 头皮上固定好电极，吞下一颗药片。他是英矽智能的创始人兼 CEO，这颗药是公司用 AI 设计出来的镇痛候选药物 ISM9528，此前从未用于人体。
+
+接下来的测试不轻松：医生用电流刺激他的脚踝，强度一档档加大；躯干贴上辣椒素贴片，在皮肤上人为灼出痛感；还要反复把手浸进冰水。据《华尔街日报》报道，不到一周医护人员从他身上抽了 32 次血，平均每天四五次。
+
+这颗药的来历接近 AI 制药最理想的剧本。公司科学家当时在研究两条已知疼痛通路的化合物——Nav1.8，Vertex 基于它开发的口服非阿片镇痛药 Journavx 已于 2025 年 1 月获 FDA 批准，以及 NLRP3。一家合作实验室手头有批多余的小鼠愿意低价测试，AI 于是回到论文和专利文本里翻找，把分子与止痛效果关联起来，找到一个此前无人开发、与疼痛有关的蛋白，代号 Target Z，细节至今未披露。随后阿布扎比团队用靶点发现引擎 PandaOmics 和分子设计平台 Chemistry42，设计出可穿透血脑屏障的口服小分子 ISM9528。动物模型里它在急性术后疼痛和神经病理性疼痛上效果优于标准治疗。
+
+时间线是这场演示的重点：今年 7 月 ISM9528 被正式提名为潜在同类首创非阿片类镇痛候选药物，四个月后完成首次人体给药。这是一项开放标签、单次剂量递增的探索性 I 期研究（NCT07932041），获阿布扎比卫生部、阿联酋药品管理局及伦理委员会批准，由阿布扎比干细胞中心支持。试验只纳入一名健康受试者——Alex 本人，第 1、4、7 天分别给 25mg、45mg、90mg。初步数据显示药物暴露量与剂量成正比、人体吸收迅速、半衰期约 9 小时。
+
+敢先吃的底气来自已兑现的营收。英矽智能最靠前的管线 Rentosertib 针对特发性肺纤维化，III 期 GENESIS-IPF-3 已启动。2026 年前 10 个月提名 11 款临床前候选化合物，创公司年度纪录；2021 年以来累计 35 款。据 2026 年中报，上半年总收入约 1.06 亿美元、同比增长 287%，经调整净利润超 5100 万美元，是 2025 年 12 月 30 日港股上市以来首个盈利的半年度。
+
+行业层面，据 Cancer Treatment Reviews 统计，截至今年 3 月已有超过 100 款 AI 参与的候选药物进入临床试验，其中 5 款进入 III 期。第一批 AI 管线正走到关键验证阶段。</p>
+                    <p class="column-item-source">来源：36氪 · 华尔街日报 · 英矽智能 · 2026-12-03 <a href="https://36kr.com/p/4095891815744005" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/XdLS7yZZRH8/" alt="胰岛素泵与连续血糖监测的闭环控制系统示意" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Beta Bionics 下一代胰岛素给药算法获 FDA 许可，给医生三种性格可选</h4>
+                    <p class="column-item-summary">12 月 3 日，Beta Bionics（NASDAQ: BBNX）宣布其下一代胰岛素给药算法 3D Intelligence 获得 FDA 许可。这套算法将驱动公司两款即将上市的自动胰岛素输注平台。
+
+3D 的含义是三种算法体验，让临床医生按患者偏好选：原版、优化版和保守版。优化版强化学习能力，目标是改善部分用户的血糖结果；保守版针对更容易受低血糖影响的人，提供更强的低血糖保护。
+
+两款平台分别是 iLet 3D 和 Mint 3D。公司计划 2026 年底前在美国启动 iLet 3D 商业化，Mint 3D 则跟随 Mint 全系发布节奏在 2027 年第一季度推出。平台设计上给的是三重选择：算法体验、管路式或无管式泵体、以及可对接的连续血糖监测品牌。
+
+总裁兼 CEO Sean Saint 的说法是，这两款是公司下一代自动胰岛素输注平台，为糖尿病患者的日常生活提供更多选择空间。
+
+但这次公告只给了监管节点，没有披露定价、详细产品规格，也没有给出新算法相对现有方案的性能对比数据。许可消除了监管障碍，但从获批到真实世界里的血糖改善，中间还隔着临床验证和支付这两道关。</p>
+                    <p class="column-item-source">来源：Beta Bionics 公告 · Perivis · 2026-12-03 <a href="https://blog.perivis.com/2026/12/03/beta-bionics-wins-fda-clearance-for-next-generation-3d-intelligence-algorithm/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/sVjNO7AZFgo/" alt="药盒与集采报价表格并置的桌面场景" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">第十三批国采预填报启动，54 个品种里有 9 个自费药</h4>
+                    <p class="column-item-summary">11 月 30 日傍晚，上海阳光医药采购网发布公告，国家组织药品联合采购办公室启动相关药品信息预填报工作，第十三批国家组织药品集中带量采购的筹备正式拉开帷幕。
+
+纳入预填报范围的是 54 个品种、115 个品规，均属截至今年 6 月 30 日初步符合竞争格局条件的产品。填报通道 12 月 1 日 9 时开启，12 月 7 日 15 时关闭。三类药品的上市许可持有人可参与：仿制药参比制剂、通过或视同通过一致性评价的仿制药、原参比制剂转移至境内生产并符合规定的药品。
+
+真正值得琢磨的是品种结构。54 个品种里有 9 个是医保目录外的自费品种、共 18 个品规，占比约六分之一，高于前两批平均水平。名单包括间苯三酚口腔崩解片、醋酸钙口服液体剂、硫辛酸口服常释剂型 0.6g、阿仑膦酸口服液体剂、复方电解质注射剂、沙丁胺醇口服液体剂、利斯的明口服液体剂、布瑞哌唑口服常释剂型、依匹斯汀口服常释剂型。
+
+过去国采主要针对已纳入医保支付的药品，目的是挤价格水分、省基金支出。这次近六分之一是患者完全自掏腰包的品种，指向一条逐渐清晰的政策路径：按 2026 版医保目录调整规则，满足条件并通过专家评审的集采中选药品，可不经谈判竞价程序直接调入医保目录。也就是说，集采正在变成自费药「以价换身份」的通道，而且开始常态化。
+
+节奏上，参考第十二批从预填报到正式采购公告间隔约 39 天，有分析推算第十三批正式采购文件可能在 12 月 20 日前后出炉，医疗机构需求量填报在预填报结束后 15 到 20 天内启动，现场竞价大概率在春节前后，中选结果计划 2027 年年中落地。也有观点认为本轮复杂品种较多、报量汇总和资质审核繁重，开标可能顺延到春节之后。</p>
+                    <p class="column-item-source">来源：上海阳光医药采购网 · 澎湃新闻 · 中国食品药品网 · 2026-12-03 <a href="http://m.toutiao.com/group/7714893634486796836/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/67PRlHW-SRg/" alt="医院药房的原研药与仿制药货架分层陈列" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">上海给原研药开了条「不带量复活」通道，外资准入的口子在技术规则里</h4>
+                    <p class="column-item-summary">近日，上海市医保局、卫健委、药监局联合印发《关于本市做好第十二批国家组织药品集中带量采购有关工作的通知》（沪医保价采发〔2026〕34 号），自 2026 年 11 月 30 日实施。文件没提「原研药回归」，但两项技术性调整实质放松了参比制剂——涵盖进口原研、国产原研及原研地产化品种——进入公立医院的制度约束。
+
+第一项是支付标准与特需用量的切分。第十二批集采品种在上海原则上以同通用名中选价设定医保支付标准，超出部分由患者自付；公立医疗机构开展特需医疗、国际医疗等非基本医保服务时，对应药品用量不纳入集采执行监测。
+
+第二项更关键：本轮集采首次为参比制剂设置「不带量复活」通道。首轮竞价未入围的品种，只要报价不高于熔断锚点 3 倍且低于最高有效申报价，即可获得中选资格，代价是约定采购量归零。
+
+为什么需要这条通道？前九批国家集采合计 1600 余个中选产品中，国产仿制药占比约 96%，参比制剂仅占 4%。第十批参比制剂中选数量归零，第十一批回升至 2 个，第十二批增至 10 个。占比长期低迷背后是多重约束叠加：集采以量换价，公立医院以上年度用量七成左右作为约定采购基数，低价者得量，参比制剂不愿大幅降价就直接落标；落标之后医院为完成考核硬性指标，自然压缩甚至停采非中选药品。再叠加药占比管控、DRG/DIP 付费标准、集采全流程执行监测，高价原研药会直接加重医院运营考核压力；跨国药企又不愿针对中国市场单独击穿全球价格体系，担心动摇全球定价锚点。
+
+对患者而言，这条通道打开了选择的另一面：同一通用名下集采仿制药自付仅需几元，换原研药后医保报销额度不变，现金自付从几元跳到数十元。分层，而不是普惠，这大概是这一轮政策最准确的描述。</p>
+                    <p class="column-item-source">来源：上海市医保局 · 21 世纪经济报道 · 2026-12-03 <a href="https://m.weibo.cn/detail/5372181732396303" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">国家药监局发布公告，决定适用 ICH《E2D(R1)：上市后安全数据——个例安全性报告管理和报告的定义与标准》指导原则。自 2026 年 12 月 1 日起，药品上市许可持有人个例安全性报告相关工作可适用该指导原则；自 2027 年 6 月 1 日起应适用。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">国家药监局 2026 年第 40 号通告明确，自 2027 年 1 月 1 日起全面开放第三类医疗器械（含体外诊断试剂）临床试验方案前置咨询服务，从此前仅限创新产品的试点扩展至所有三类器械。政策用词由「预审查」调整为「前置咨询」。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">国家卫生健康委公布《优生优育服务规范》，整体划分五大模块，明确覆盖人群、服务类目与执行标准，覆盖辖区常住人口中有生育安排的夫妇及全体新生儿，四类原有公共卫生项目完成整合落地。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">研发</span>
+            <span class="breaking-news-text">百奥泰公告主动撤回维拉西塔单抗注射液（BAT5906）药品注册申请，已收到国家药监局《药品注册申请终止通知书》。公司称基于最新审评建议，考虑到该药用于慢性病长期给药，当前申报资料的临床暴露量尚待充实；本次撤回不涉及新生血管性年龄相关性黄斑变性适应证的安全性、有效性、产品质量或生产原因，将待数据完善后重新递交。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">研发</span>
+            <span class="breaking-news-text">翰宇药业合作方浙江三生蔓迪向国家药监局提交的司美格鲁肽注射液（1.34mg/ml，1.5ml 及 3ml 预填充注射笔）血糖控制适应证境内生产药品注册上市许可申请获受理。此前同款产品体重管理适应证已于 2026 年 7 月获受理，正在审评中。</span>
+            <span class="breaking-news-time">12-02</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">研发</span>
+            <span class="breaking-news-text">恒瑞医药子公司北京盛迪医药收到国家药监局核准签发的 HRS-4518 舌下片《药物临床试验批准通知书》，拟用于治疗急性缺血性卒中，为小分子药物，通过抗氧化与抗炎协同作用减少脑细胞损伤，项目累计研发投入约 1600 万元。</span>
+            <span class="breaking-news-time">12-02</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">并购</span>
+            <span class="breaking-news-text">德国默克（Merck KGaA）宣布完成对 Bio-Techne 的收购，交易企业价值约 113 亿美元，为其公司历史上第二大并购。Bio-Techne 是全球生命科学工具、分析技术与耗材供应商，交易将其空间生物学、多组学、蛋白质组学、精准诊断及细胞与基因治疗相关技术并入默克生命科学业务。</span>
+            <span class="breaking-news-time">12-02</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">数据</span>
+            <span class="breaking-news-text">中国物流与采购联合会披露，2026 年我国医药流通行业市场规模约 2.98 万亿元、同比增长 0.74%，医药物流总费用约 1021 亿元、同比增长 0.11%。今年 1 至 11 月，我国共批准上市 1 类创新药 74 个、创新医疗器械 62 个。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：M4 真正的数字不是 2.74 万亿，是 1589</strong></p>
+        <div class="insights-highlight">
+            2.74 万亿参数刷新了开源模型的规模纪录，但规模这件事已经不新鲜了。真正值得记的是另一组数：昇腾 950DT 只有 144GB HBM、4TB/s 带宽，纸面规格约为海外顶级芯片的一半，M4 在上面跑出单芯 1589 tokens/s、单用户 100 tokens/s。<strong>秘诀不是把模型压小，是把 KV 缓存从显存挪到固态盘上</strong>——MSA2 让单 Token 的 KV 容量降 4 倍，MFlashKV 把它放进 SSD，Prefilling 和 Decoding 吞吐反而分别提升 4.48 倍和 8 倍。这条路的含义比模型本身大：当显存成为最紧的约束，谁能在廉价存储上把推理跑稳，谁就绕开了那道墙。
+        </div>
+
+        <p><strong>趋势二：上海这条通道，本质是把「原研」和「普惠」分层</strong></p>
+        <div class="insights-highlight">
+            文件里没有「原研药回归」四个字，但「不带量复活」这条规则写得很清楚：报价不高于熔断锚点 3 倍、低于最高有效申报价，就能拿到中选资格，代价是约定采购量归零。<strong>翻译一下：允许你进医院，但不给你量。</strong>这不是给外资的普惠口子，是给一个分层市场做制度铺垫——基本医保走集采仿制药，特需和国际医疗走原研。前九批 1600 多个中选产品里参比制剂只占 4%，第十批归零，第十二批回升到 10 个，趋势在变，但速度很慢。对做外资器械和药品的团队，这类技术性条款比新闻标题更值得逐字读。
+        </div>
+
+        <p><strong>趋势三：AI 制药的信任问题，最后得用身体回答</strong></p>
+        <div class="insights-highlight">
+            英矽智能这场演示最狠的地方不是四个月从提名到给药，是受试者只有一个人，还是创始人自己。32 次抽血、辣椒素贴片、冰水浸手，这些不是为了证明药有效——单例开放标签试验证明不了有效性。<strong>它证明的是另一件事：做这个决定的人愿意承担同样的风险。</strong>AI 制药走到今天，行业里最不缺的是管线数量，已经超过 100 款进临床；最缺的是「敢不敢把自己的东西打进去」这个信号。理性地说，单例 I 期在安全性上风险可控，这个动作的传播价值大于科学价值。但它确实回答了一个投资人问了很久的问题：你自己信吗。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第228期 · 2026年12月4日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-04.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
