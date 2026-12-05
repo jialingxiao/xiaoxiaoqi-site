@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月5日</span>
+        <span>|</span>
+        <span>第229期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/jtdI1ImgvPE/" alt="Qwen4-35B-A3B 以极小激活参数支撑百万级上下文推理" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">阿里开源 Qwen4-35B-A3B，350 亿参数只激活 30 亿，百万上下文照跑</h2>
+    <p class="headline-summary">
+        12 月 4 日，阿里通义千问开源 Qwen4-35B-A3B——Qwen4 世代第一个放权重的模型。总参数 350 亿，每处理一个 Token 只激活 30 亿，原生多模态，能读文本、图像和视频，上下文窗口不用扩展就到 100 万 Token。许可证是 Apache 2.0，权重在 Hugging Face 和 ModelScope 都能下，商用不需要另签协议。
+    </p>
+    <p class="headline-summary">
+        这个效率来自 Qwen4 的新架构，和 11 月 16 日发布的旗舰 Qwen4-Max 同源。核心是 GDN 加 Qwen Sparse Attention 的组合：一边压缩上下文来记忆，一边只回头重读真正相关的片段，长文档处理的算力开销被压下来。模型主体之外还挂了一份 200 亿参数的 N-gram Embedding，靠连续词模式直接检索预先准备好的表达，用很小的计算量换模型容量。
+    </p>
+    <p class="headline-summary">
+        性能上它跨过了上一代的 27B 稠密模型。DeepSWE v1.1 得分 61.8，高于 Qwen3.8-Flash-Next 的 58.7；在多语言和长文档基准上处于同量级开源模型前列。定位也很明确：长文档分析、企业内部知识库、边缘设备部署这类实务场景，而不是刷榜。
+    </p>
+    <p class="headline-summary">
+        真正让它在工程上可用的，是发布当天就齐了配套。Unsloth 同日在 Hugging Face 放出量化版 Qwen4-35B-A3B-GGUF，1bit 到 8bit 都有，llama.cpp 和 Unsloth Desktop 能直接跑；不想本地的走 QwenCloud API，每百万 Token 输入 0.06 美元、输出 0.48 美元、缓存输入 0.003 美元。国内大规模推理服务由平头哥真武芯片承担。一个模型能不能进真实业务，往往不看它多强，看它当天能不能被装上——这次是能。
+    </p>
+    <p class="headline-source">
+        来源：通义千问 · PC Watch · Pandaily · 2026-12-04
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/4Kcw4Whow9Y/" alt="欧洲 OpenEuroLLM 联盟发布全链路透明的 Prelude 9B 基座模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">欧洲开源 Prelude 9B，把训练日志和中间检查点一起放出来</h4>
+                    <p class="column-item-summary">12 月 4 日，欧盟资助的 OpenEuroLLM 联盟交出第一份答卷：90 亿参数的纯文本稠密基座模型 Prelude 9B。
+
+它的特别之处不在参数，在「开源」这两个字的定义。现在很多所谓开源模型只放权重，训练数据和处理细节都藏着；Prelude 9B 选了彻底透明的路线——最终权重、退火前后的中间检查点、训练代码、配置、W&B 训练日志、数据集、评测工具，全部以 Apache 2.0 公开。也就是说，别人可以完整复现它，而不只是使用它。
+
+技术上它参考了 Qwen 3 架构，在欧洲超算 Leonardo 上用 1024 张 GPU 训练了约 10 万亿 Token，上下文扩到 256k，专门为欧洲语言训了 256k 词表。语料覆盖 35 种语言，其中英语、数学和代码占 80%，其余 20% 分给多语言，在 Global MMLU 等多语言基准上处于同量级开源模型前列。
+
+需要说清楚的是，这是纯基座模型，没做指令微调和人类偏好对齐，目前更适合科研和二次微调，指令版要等几周。</p>
+                    <p class="column-item-source">来源：OpenEuroLLM 联盟 · 2026-12-04 <a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/YTsTvhiCUW0/" alt="Anthropic 上市后一个月内进入纳斯达克 100 指数" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Anthropic 12 月将纳入纳斯达克 100 指数</h4>
+                    <p class="column-item-summary">纳斯达克宣布，Anthropic 将在 12 月按新上市公司快速纳入规则加入纳斯达克 100 指数。
+
+这家公司 11 月刚完成史上规模最大的 IPO。12 月 4 日股价收于 121.04 美元，相比 111.50 美元的上市首日开盘价上涨约 8%。
+
+这类快速纳入规则是纳斯达克近年调整的机制，允许大型新上市公司跳过常规等待期，在上市后数月内进入指数。对 Anthropic 来说，实际影响是资金面的：跟踪纳指 100 的被动基金会被动买入，带来一轮不依赖基本面判断的增量配置。
+
+对关注这条线的人来说，值得记下的是时间点——从 11 月 IPO 到 12 月进指数，只隔了一个月。这个速度本身说明市场把它归进了「必须持有」的那一档，而不是「观察几年再说」。</p>
+                    <p class="column-item-source">来源：CNBC · 纳斯达克 · 2026-12-04 <a href="https://ai-daily.cn/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/VxZY_R8A3c0/" alt="高盛预测 2028 年全球 AI 基础设施资本支出达 2 万亿美元" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">高盛把 2028 年 AI 基建资本开支预测抬到 2 万亿美元</h4>
+                    <p class="column-item-summary">12 月 4 日，高盛发布预测：全球 AI 数据中心的年度部署规模将从 2026 年的约 20GW 增至 2027 年的 35GW、2028 年的 57GW，同期 AI 基础设施资本支出在 2028 年可能达到 2 万亿美元。
+
+三年接近三倍的部署规模，意味着牵引的不只是芯片。57GW 是什么概念——一个百万千瓦级核电机组大约是 1GW，57GW 相当于五十多个这样的机组同时在线。供电、散热、变压器、光模块、机柜、土地，每一个环节的产能都会被这条曲线拉扯。
+
+这类卖方预测要打折看，但它给出的不是精度而是方向：AI 的瓶颈正在从「有没有模型」转向「有没有电和地」。对做产业研究的人来说，值得顺着这条链往下数——哪些环节的交货周期最长，那里就是未来两年最紧的地方。</p>
+                    <p class="column-item-source">来源：高盛 · 通信世界 · 2026-12-04 <a href="http://news.qq.com/rain/a/20261205A049SK00" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/0vn58zMSIhQ/" alt="腾讯取消员工使用外部模型的额度比例限制" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">腾讯向员工致歉，取消外部模型额度比例限制</h4>
+                    <p class="column-item-summary">12 月 4 日，腾讯在内部平台乐问发帖，宣布取消此前 Token 额度试点的通知，从 12 月 7 日起不再限制员工使用外部模型的比例。
+
+背景是此前那份通知：从 2027 年 1 月 1 日开始，所有员工默认使用自研的 HY4 模型，如果需要用外部模型，要额外申请额度。
+
+腾讯在帖子里说，一周以来员工在乐问和企微里结合真实工作场景反馈了大量意见，项目组接收到了这些来自一线的声音，因此决定调整。措辞是致歉。
+
+这条的分量不在「腾讯改了主意」，而在于它暴露了一个所有大公司都会遇到的问题：自上而下推自研模型，和一线用哪个模型真能干活，中间隔着一道真实的沟。额度比例这种看似技术性的管理手段，落到具体岗位上就是「这个活我能不能干成」。一周之内撤回，说明反馈渠道是通的——这在内部 AI 治理里，比模型本身多强更难得。</p>
+                    <p class="column-item-source">来源：腾讯内部平台乐问 · 2026-12-04 <a href="https://www.coze.cn/share-article/201796392212659552" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/vcBgQ-bFcOQ/" alt="恒瑞氟唑帕利胶囊获批前列腺癌新适应症" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">恒瑞氟唑帕利新增前列腺癌适应症，PARP 抑制剂打进 HRRm mCRPC</h4>
+                    <p class="column-item-summary">12 月 4 日，恒瑞医药公告，1 类创新药氟唑帕利胶囊获批新增前列腺癌领域首个适应症，用于联合阿比特龙和泼尼松或泼尼松龙，治疗同源重组修复基因突变（HRRm）的转移性去势抵抗性前列腺癌（mCRPC）成人患者。
+
+氟唑帕利是 PARP 抑制剂，此前已获批多个适应症，覆盖卵巢癌、乳腺癌等。截至目前，该项目累计研发投入约 12.21 亿元。
+
+这次新增的适应症在临床上对应一个明确的空白。mCRPC 是前列腺癌走到去势抵抗阶段后的关键节点，HRRm 突变人群在其中占相当比例，而 PARP 抑制剂联合新型内分泌治疗的组合，是这几年在这个人群里被反复验证的方向。
+
+从产品线角度看，氟唑帕利的价值在于适应症宽度：卵巢癌、乳腺癌、前列腺癌三个大瘤种，同一个分子覆盖，销售协同和准入谈判时的筹码都不一样。PARP 赛道国内竞争已经很挤，能靠适应症拓展拉开差异的，才有定价空间。</p>
+                    <p class="column-item-source">来源：恒瑞医药公告 · 华夏时报 · 2026-12-04 <a href="https://m.weibo.cn/detail/5372552539278889" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/5rwBfRblKg0/" alt="Qure.ai 胸部 CT 一次扫描同时评估肺与心血管风险" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Qure.ai 拿下两项 FDA 510(k)，胸部 CT 一次扫描同时看肺和心血管</h4>
+                    <p class="column-item-summary">12 月 4 日，印度医疗 AI 公司 Qure.ai 获得两项 FDA 510(k) 许可，产品思路是一次胸部 CT 同时输出两类评估结果：肺部病变与心血管风险。
+
+这个方向值得留意。过去 AI 影像产品基本是单病种逻辑——查肺结节的只管肺结节，算冠脉钙化的只管钙化，同一次扫描要被不同软件各读一遍。而一次胸部 CT 本身就带着两类信息：肺实质的形态学改变，以及冠状动脉的钙化程度。钙化积分是心血管风险分层的成熟指标，只是过去不在放射科常规报告里。
+
+把两件事合到一次推理里，实际影响的是工作流和支付逻辑。医院做一次检查能拿到两个结果，AI 的单价没变但产出翻倍；体检和筛查场景里，这意味着一次低剂量 CT 可以从「查肺癌」扩展成「查肺癌加心血管风险」。
+
+需要说明的是，目前公开信息只披露了许可获批这一节点，具体性能数据、适用人群边界和商业化节奏都还没放出来。AI 影像从单病种走向多病种，方向是清楚的，能不能落地还得看真实世界的假阳性和医生接受度。</p>
+                    <p class="column-item-source">来源：Qure.ai · 解螺旋 · 2026-12-04 <a href="https://info.helixlife.cn/articles/list/hangyezixun" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/1eHzHYJ-P4g/" alt="诺和诺德 25mg 口服司美格鲁肽获 FDA 批准" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">口服司美格鲁肽 25mg 获 FDA 批准，减重 7 公斤、HbA1c 降 1.9 个点</h4>
+                    <p class="column-item-summary">12 月 3 日，诺和诺德宣布 FDA 已批准每日一次口服司美格鲁肽 25mg 剂量，与饮食和运动配合，用于改善成人 2 型糖尿病患者血糖控制，并降低高危人群发生主要心血管事件的风险。
+
+这是目前口服司美格鲁肽的最高剂量。此前 1.5mg、4mg、9mg 已于 2026 年 5 月在美国上市，25mg 预计 2027 年 1 月推出。
+
+数据来自 PIONEER PLUS，一项 68 周随机双盲 3b 期试验，入组 1606 名用 1 到 3 种口服降糖药后血糖仍控制不佳的 2 型糖尿病患者。基线平均 HbA1c 9.0%、平均体重 96.4 公斤。第 52 周结果：25mg 组 HbA1c 降 1.9 个百分点，14mg 组降 1.5 个百分点；25mg 组平均减重 7.0 公斤，14mg 组 4.5 公斤，两项差异均有统计学显著性。胃肠道副作用大多为轻至中度。
+
+两个细节值得记住。一是它仍是美国唯一获批用于 2 型糖尿病的口服 GLP-1 肽类药物，礼来的奥氟格列隆在中美两国目前只批了体重管理。二是这个剂量没有做过头对头比较——诺和诺德自己在声明里承认，没有其他 2 型糖尿病口服药与 25mg 做过直接对照。
+
+给药方式仍是老规矩：晨起空腹整片吞服，不超过 120 毫升白水，至少等 30 分钟再喝咖啡、吃早餐或服其他口服药。剂量上去了，依从性的门槛也跟着上去了。</p>
+                    <p class="column-item-source">来源：诺和诺德 · Medscape · Pharmacy Times · 2026-12-03 <a href="https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921440" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/voSZwd4Ntvg/" alt="国内首例无线侵入式汉语脑机接口帮助渐冻症患者重建交流" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">国内首例汉语脑机接口成功，渐冻症患者默念每分钟说出 110 字</h4>
+                    <p class="column-item-summary">12 月 3 日，复旦大学发布成果：复旦大学附属华山医院、复旦大学现代语言学研究院联合中国科学院脑科学与智能技术卓越创新中心、阶梯医疗、上海科技大学等团队，自主研发「汉语双靶点脑机接口系统」，2026 年 9 月在上海开展我国首例无线侵入式汉语脑机接口临床试验，帮助 53 岁渐冻症重度构音障碍患者李女士重建交流能力。
+
+效果的数字很硬。术后训练一个多月，在开放式自由表达测试中（理论上覆盖所有汉字），发声状态下实时汉字解码准确率达 95% 以上、速度约每分钟 80 字；默念状态下准确率 90% 以上、速度约每分钟 110 字。系统输出文字后以声音形式传出，经音色克隆还原的是她发病前的声音。
+
+为什么必须是「双靶点」？这要从汉语和英语的根本差异说起。英语是拼音文字，解码音素基本能拼出词；汉语是声调语言，同一音节配四声可以指向完全不同的字义，加上同音字密集，光有音素信息远远不够。研究团队把超柔性电极植入两个关键脑区：一路采集音素相关的构音运动神经信号，识别发音动作；另一路专门采集声调相关神经信号，补上辨义最关键的那块。两路信号再通过双流解码策略融合。
+
+参照系是现有最快的辅助沟通方案——每分钟约 50 字，而正常人说话在每分钟 150 字以上。李女士现在默念 110 字，已经接近日常语速的下沿。
+
+华山医院院长毛颖教授的说法是，首例试验初步验证了技术的安全性与有效性，未来有望惠及全国数以百万的语言功能障碍患者。</p>
+                    <p class="column-item-source">来源：复旦大学 · 华山医院 · 科技日报 · 2026-12-03 <a href="http://www.xinhuanet.com/tech/20261203/547e4ada90314b209fc70a4b4561fa70/c.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">国家药监局批准肿瘤电场治疗仪与一次性使用电极上市。肿瘤电场治疗通过特定频率的交变电场干扰肿瘤细胞有丝分裂，属无创物理治疗路径，此前该技术主要依赖进口产品。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">融资</span>
+            <span class="breaking-news-text">深圳明思医疗科技完成数千万元 A 轮融资，核心产品为颅内专用 OCT 成像导管，用于脑血管腔内影像检查，已进入创新医疗器械特别审查程序并提交注册。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">利德曼控股子公司北京先声祥瑞获国家药监局核发体外诊断试剂《医疗器械注册证》，产品为结核分枝杆菌复合群核酸检测试剂盒（PCR-荧光探针法），注册证编号国械注准20263402460，有效期至 2031 年 12 月 1 日。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">FDA 批准 Welgemda（原代号 BBP-418）上市，用于体重不低于 30 公斤的成人和儿童肢体带型肌营养不良 2I/R9 型（LGMD2I/R9）患者。这是该型别首个获批药物，也是任何类型肢体带型肌营养不良的首个获批疗法。活性成分核糖醇，源自 Atrium Health 旗下 McColl-Lockwood 实验室二十余年研究，由 BridgeBio 旗下 ML Bio Solutions 推进临床与注册。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">NICE 首次就代谢功能障碍相关脂肪性肝炎（MASH）给出药物推荐，司美格鲁肽 2.4mg 有望纳入 NHS。此前该领域在英國尚无获批的药物治疗路径。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">GE HealthCare 的 Sonic DL 2D 成像技术获 FDA 批准，通过深度学习加速常规 MRI 扫描，缩短单次检查的采集时间。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">韩国 Mediwhale 的视网膜 AI 产品获 FDA 批准，可用一张眼底照片评估十年心血管疾病风险，把眼科影像用于全身性慢病风险筛查。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">联亚药业两款恩格列净二甲双胍缓释片（Ⅲ型、Ⅳ型）获国家药监局药品注册批件，规格分别为恩格列净 12.5mg 配盐酸二甲双胍 1000mg、恩格列净 25mg 配盐酸二甲双胍 1000mg，均按化学药品 3 类申报，批准文号国药准字 H20266809、H20266808。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：35B 只激活 3B，这个组合对医院的意义比对开发者更大</strong></p>
+        <div class="insights-highlight">
+            Qwen4-35B-A3B 最容易被忽略的一组数字是配套：<strong>Apache 2.0、发布当天就有 1bit 到 8bit 的 GGUF 量化版、llama.cpp 能直接跑。</strong>这三件事叠起来，意味着一个县级医院的信息科可以用一台带显卡的工作站把它装进内网，数据一步都不用出机房。过去做院内私有化部署，要么买大厂的整体方案，要么自己啃几百 B 的模型——前者贵且不灵活，后者根本没这个人力。35B 总参、3B 激活的架构正好卡在中间：显存占用按激活参数算，能力按总参数算。这个位置，恰好是医疗场景最缺的那一档。
+        </div>
+
+        <p><strong>趋势二：Prelude 9B 争的不是性能，是「开源」这个词的解释权</strong></p>
+        <div class="insights-highlight">
+            把权重放出来叫开源，这是现在行业的默认用法。Prelude 9B 的做法是把标准往回推了一步：<strong>中间检查点、训练代码、配置、W&B 日志、数据集、评测工具，全部 Apache 2.0。</strong>差别在哪？只放权重，你能用但不能复现，也无法判断模型的能力边界来自数据还是架构；全链路公开，别人可以完整重跑一遍，出了问题能定位到具体环节。对监管来说这是可审计，对科研来说这是可验证。欧洲用超算和公共资金做这件事，逻辑和美国公司不一样——它不需要靠模型赚钱，所以可以拿透明度当产品。
+        </div>
+
+        <p><strong>趋势三：汉语脑机接口真正的难题不是植入，是声调</strong></p>
+        <div class="insights-highlight">
+            95% 的准确率听起来是工程胜利，但这项研究最有信息量的地方在「为什么需要两个靶点」。英语解码音素就能拼词，汉语不行——同一个音节配四声指向完全不同的字，同音字还密集。<strong>所以团队必须一路采音素相关的构音运动信号、一路采声调相关信号，再融合。</strong>这意味着脑机接口不存在「一套通用解码器打全球」，语言结构会直接改变电极位置和解码策略。反过来看，这也是国产团队的机会：英语脑机接口的成熟方案拿到汉语上会失效，这块没有现成答案可抄。110 字每分钟的默念速度已经接近日常语速下沿，接下来要解决的是长句上下文和罕见字。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第229期 · 2026年12月5日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-05.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
