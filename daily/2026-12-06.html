@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月6日</span>
+        <span>|</span>
+        <span>第230期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/j2yyMCJSgeo/" alt="中国电信星辰 Xing4.1 完成芯片与框架全流程国产化训练" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">中国电信推出星辰 Xing4.1：2850 亿总参只激活 170 亿，芯片到框架全程国产</h2>
+    <p class="headline-summary">
+        12 月 4 日，2026 数智科技生态大会上，中国电信发布星辰大模型系列新成员 Xing4.1-Preview。这是一套稀疏 MoE 架构，总参数 2850 亿，每处理一个 Token 只激活 170 亿，支持 100 万 Token 上下文，重点面向代码编程和长程复杂智能体任务。
+    </p>
+    <p class="headline-summary">
+        真正值得单拎出来说的是训练环境：这个模型基于国产芯片和国产深度学习框架完成训练，芯片、框架、训练三个环节全流程国产化。中国电信的说法是，研发团队围绕国产芯片的硬件特征做模型架构设计和训练系统优化，让算法架构与国产算力深度协同。过去两年，国产算力的落地主要停在芯片适配和推理部署这两层；这一次是把大规模基础模型训练也搬了上去。
+    </p>
+    <p class="headline-summary">
+        能力侧给了一组第三方数据。在 SuperCLUE 2026 年 11 月发布的代码与智能体场景测评总榜中，Xing4.1-Preview 在智能体场景拿到 96.2 分，并列第三，与榜首只差 0.4 分；代码场景 73.3 分，同样第三，领先第四名约 10 分。模型已在中国电信内部的 TeleAgent 场景大规模试用，验证多轮工具调用和连续任务执行。
+    </p>
+    <p class="headline-summary">
+        落地场景指向公文、会议纪要、报表这类强格式任务，以及政企知识库、文档处理、数据分析。即日起至 12 月 15 日，用户登录天翼 AI 开放平台可领取 10 亿 Token 试用；模型同时在 Hugging Face、GitHub、ModelScope 开放。从「会回答」到「会做事」，是这一代基座模型共同的转向，但把训练链条也换成自己的，目前只有少数几家在做。
+    </p>
+    <p class="headline-source">
+        来源：中国经营报 · 2026-12-06
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/qhpqOkwZR94/" alt="MiniCPM5-15B-A2.5B 在手机端运行智能体任务" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">面壁开源 MiniCPM5：150 亿总参只激活 25 亿，手机上跑 agent</h4>
+                    <p class="column-item-summary">12 月 3 日，OpenBMB 发布 MiniCPM5-15B-A2.5B，Apache 2.0 许可，权重在 Hugging Face 和 ModelScope 免费下载。这是 MiniCPM5 系列的第三个模型——5 月的 1B 和 9 月的 2B 都是稠密架构，这个是系列里第一个 MoE。
+
+结构上，28 层里有 27 层做专家分流，共 160 个专家，每个 Token 激活 16 个加 1 个共享专家，合起来 25 亿激活参数。上下文窗口 524,288 Token。
+
+端侧速度是它的卖点。OpenBMB 称在 iPhone 18 Pro Max 上不限制内存能跑到每秒 52 个 Token；把内存限制在约 3GB，还有每秒 30 个 Token。这两个数字来自厂商自测，尚无独立验证；OpenBMB 官方推荐的 iPhone 版本下载体积 6.82GB，未压缩约 30GB，GGUF 量化版 9.12GB。
+
+能力上它参加了 2026 年中国数学奥林匹克决赛，拿到 123/126 的官方金牌；IMO 2026 自测 32 分，金牌线是 29 分。Artificial Analysis 指数 11 分，在 200 亿参数以下模型里排第一。
+
+但位置要看清。它的内部对比表对象还是 Qwen3.6 和 Qwen3.5；12 月 4 日阿里发布 Qwen4-35B-A3B 之后，同一个指数上 Qwen4 拿 25 分，是它的两倍多。参数更小的代价，就是能力上限更低。</p>
+                    <p class="column-item-source">来源：OpenBMB · Pandaily · 2026-12-05 <a href="https://tpsreport.news/news/minicpm5-15b-a2-5b-open-source-on-device-moe" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/JvTtQYs2ZQA/" alt="Chronos-3 用自然语言引导时间序列预测" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">亚马逊 Chronos-3 让时间序列预测听得懂人话</h4>
+                    <p class="column-item-summary">12 月 5 日，Amazon Science 发布 Chronos-3 时间序列基础模型，第一次支持用自然语言上下文引导预测。
+
+过去的时序模型要预测一条曲线，只能喂历史数据；业务侧的真实变量——这次促销力度多大、下周是不是长假、某个仓库断了三天货——没法直接进模型。Chronos-3 的做法是把这些说明当作上下文一起输入，模型据此调整预测。
+
+结果上，Chronos-3 (Large) 在 fev-bench、GIFT-Eval 和 TIME 三个基准上排名第一；Base 版本在 90% 的任务上比上一代 Chronos-2 更准。模型提供 Tiny 到 Large 五个尺寸，覆盖从端侧到服务端的部署需求。
+
+对企业来说，这个方向的实际意义在于免去重训。零售、供应链、能源这类场景的业务背景天天在变，每次变化都重训一遍模型不现实；能用人话补充说明，才是能落地的形态。</p>
+                    <p class="column-item-source">来源：Amazon Science · AIHOT · 2026-12-05 <a href="https://aihot.news/all?category=ai-models&channel=news" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/0MbyHbdutKA/" alt="腾讯撤回员工外部模型额度限制并致歉" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">腾讯撤回外部模型额度限制，12 月 7 日起执行</h4>
+                    <p class="column-item-summary">12 月 5 日，澎湃新闻披露了腾讯内部模型使用政策调整的更多细节，包括那份致歉帖的原文。
+
+按原方案，2027 年 1 月 1 日起全员默认使用混元，非技术岗使用外部模型的额度默认为 10%，子公司员工默认为 0。消息传开后引发内部反弹。
+
+致歉帖里项目组承认了三点：前期调研论证不充分、不够尊重员工的选择权、按岗位限制模型类别不符合业务管理导向。调整后的方案是 12 月 7 日起取消额度比例限制；2027 年 1 月起改为按部门 Token 总预算分配，不再限制模型类别。
+
+另一个被忽略的细节是责任归属。这项试点由 HR 项目组主导推进，但因为涉及混元，外界普遍理解为混元团队在推动，混元团队实际上是「躺枪」。
+
+这件事的分量不在腾讯内部。一家头部大厂试图用行政手段把员工赶到自研模型上，两天内就撤回，说明在真实生产力场景里，模型选择权很难靠制度收回去。</p>
+                    <p class="column-item-source">来源：澎湃新闻 · 2026-12-05 <a href="https://m.sohu.com/a/1110939675_121345914/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/9vgH-8WWi54/" alt="Decagon Arcus 面向客服场景的智能体编排模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Decagon 发布 Arcus：不做通用模型，专攻客服流程</h4>
+                    <p class="column-item-summary">12 月 5 日，Decagon Labs 发布 Arcus，一个为面向客户的 AI 智能体专门构建的编排模型，在一个新的开放基准上击败了前沿通用模型。
+
+这个方向值得留意。客服智能体的难点不在语言能力，而在流程遵守——退款要走几步、什么条件下能升级、哪些话不能说，这些是政策约束，不是知识问答。通用模型在这类多步骤、强约束的任务上容易跳步或者自作主张。
+
+Arcus 的思路是把编排本身当成一个独立的建模对象来训，而不是指望通用模型靠提示词把流程记住。这类垂直专用模型能不能成立，取决于两件事：流程变更时能否快速重训，以及在长流程里错误率是否真的低于通用模型加提示词。目前公开的只有一个基准上的排名，还需要更多实际部署数据。</p>
+                    <p class="column-item-source">来源：Decagon Labs · 2026-12-05 <a href="https://genznewz.com/decagon-arcus-puts-customer-agents-to-the-procedure-test" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/FEuNieWeTHs/" alt="单克隆抗体类药品全国联盟集采启动需求量填报" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">单克隆抗体类药品全国联盟集采启动报量，12 月 14 日截止</h4>
+                    <p class="column-item-summary">12 月 4 日起，全国药品联盟集中带量采购（单克隆抗体类）进入需求量填报阶段，各省陆续下发通知，报量窗口到 12 月 14 日 17 时截止。
+
+填报范围覆盖全省公立医疗机构和军队医疗机构，公立基层医疗机构由所在医疗集团统一报量；同时鼓励社会办医疗机构和零售药店（含双通道药店）参加。
+
+规则上有一处和化药集采不同：医药机构对每个采购品规自主选择厂牌报量，系统自动计算各品规报量总和，并与 2025 年历史采购量比对。报量占历史量比例低于 80%、或超过 120% 的，必须上传情况说明，由分管采购的负责人或主要负责人签字并加盖公章。
+
+后续监测也写得很明确：对有历史采购量却不报量、报量品牌与实际在用品牌不一致的机构重点关注；对有量不报、报而不采、采而不足的，联采办和医保部门将专项督导检查。
+
+单抗是生物药集采里最难啃的一段——产能爬坡慢、切换成本高、临床依赖原厂数据。让医院按厂牌自主报量，本质上是在承认这个现实，同时用报量比例约束把量锁住。</p>
+                    <p class="column-item-source">来源：山西省药械集中招标采购中心 · 2026-12-04 <a href="https://prec.sxzwfw.gov.cn/jyxxyxgg/1121452.jhtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/uMJQyNBEUtE/" alt="阿可替尼联合免疫化疗获批套细胞淋巴瘤一线治疗" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">阿可替尼在中国获批套细胞淋巴瘤一线，国内首个 BTK 抑制剂联合方案</h4>
+                    <p class="column-item-summary">12 月 5 日，阿斯利康宣布中国国家药监局已于 12 月 1 日正式批准康可期（马来酸阿可替尼片／阿可替尼胶囊）联合苯达莫司汀和利妥昔单抗，用于治疗不适合自体造血干细胞移植的既往未经治疗的套细胞淋巴瘤成人患者。
+
+这是阿可替尼在中国获批的第 4 项适应症。至此它在国内已覆盖套细胞淋巴瘤和慢性淋巴细胞白血病／小淋巴细胞淋巴瘤的初治及既往经治患者。
+
+更关键的是位置：这是国内首个且唯一获批一线治疗套细胞淋巴瘤的 BTK 抑制剂联合方案。此前的 BTK 抑制剂在套细胞淋巴瘤上主要落在复发难治阶段，一线治疗长期以化疗和免疫化疗为主。
+
+本项适应症的批准基于 ECHO 全球 III 期临床试验结果。对不适合自体移植的套细胞淋巴瘤患者来说，一线方案在免疫化疗之外多了一个口服靶向药的选择——阿可替尼是口服给药，不需要静脉输注。</p>
+                    <p class="column-item-source">来源：阿斯利康 · 每日经济新闻 · 2026-12-05 <a href="https://finance.sina.com.cn/roll/2026-12-05/doc-inkazwav4800976.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/JjlHktmhnt8/" alt="诺和杰依柯胰岛素司美格鲁肽注射液降价 63.5%" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">诺和杰降价 63.5%，700 单位从 1500 元降到 547.58 元</h4>
+                    <p class="column-item-summary">12 月 4 日，华夏时报报道诺和诺德的诺和杰（依柯胰岛素司美格鲁肽注射液）在国内主动降价 63.5%：700 单位／支从 1500 元降至 547.58 元。青海、辽宁已于 11 月 25 日起执行新价格。
+
+这款药的时间线值得回看。2026 年 3 月 3 日获国家药监局批准，7 月首批出货——中国是全球首个商业上市的国家，10 月新增适应症，11 月 14 日纳入新版国家医保目录，2027 年 1 月 1 日起正式报销。从上市到进医保只用了四个月。
+
+价格参照系是这样的：依柯胰岛素单药诺和期约 279 元／支，300 单位甘精胰岛素集采中选价约 70 元／支。诺和杰是基础胰岛素与 GLP-1 的复方周制剂，一支顶一周，降价后每单位成本已经贴近单方产品的区间。
+
+背景是国产胰岛素在集采里拿到了近半壁报量，甘李、通化东宝、联邦制药都在抢份额。外资原研过去靠品牌和临床数据维持溢价，现在这条路径在周制剂这种有明确替代关系的品类上走不通了——先把价格放到能被医保接受的位置，再谈放量。</p>
+                    <p class="column-item-source">来源：华夏时报 · 2026-12-04 <a href="https://cj.sina.com.cn/articles/view/1838672663/6d97eb1702001ryei" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/bpKkXxwFl2s/" alt="Alvotech 戈利木单抗生物类似药 AVT05 获 FDA 批准" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Alvotech 戈利木单抗生物类似药获 FDA 批准，全球首个上市</h4>
+                    <p class="column-item-summary">12 月 5 日，Alvotech 宣布 AVT05 获美国 FDA 批准，商品名分两个：GOMOSDI 对应 Simponi 的自动注射笔和预充式注射器剂型，GOMOSDI VICI 对应 Simponi Aria 的单剂量瓶剂型。
+
+AVT05 是全球首个上市的戈利木单抗生物类似药，也是首批拿到 FDA 批准的同类产品。原研 Simponi 和 Simponi Aria 是强生的抗 TNF-α 单抗，用于类风湿关节炎、银屑病关节炎、强直性脊柱炎等免疫疾病。
+
+美国市场的商业化由 Teva 独家负责。生物类似药在美国的放量历来比欧洲慢，专利和解、渠道协议、医保目录都是关卡；拿到批准只是第一步，能不能进处方集才是真正的分水岭。</p>
+                    <p class="column-item-source">来源：Alvotech · GlobeNewswire · 2026-12-05 <a href="https://www.morningstar.com/news/globe-newswire/1001316909/alvotech-receives-us-fda-approval-for-avt05-its-biosimilar-to-simponi-and-simponi-aria" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">上市</span>
+            <span class="breaking-news-text">礼来穆优达（奥氟格列隆钙片）在中国启动商业供货，成为国内首个获批的口服 GLP-1 类减重药物。此前该靶点口服制剂在国内仅有糖尿病适应症获批。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">数字化</span>
+            <span class="breaking-news-text">NCCN 上线 Guidelines Navigator，这是首个仅依据 NCCN Guidelines 审核内容作答的 AI 对话工具，用于肿瘤临床决策支持，可溯源到具体指南条目。</span>
+            <span class="breaking-news-time">12-02</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">普门科技取得广东省药监局颁发的肝素结合蛋白测定试剂盒（电化学发光法）医疗器械注册证，用于体外定量测定人血浆肝素结合蛋白含量，临床上作为炎症辅助指标。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">集采</span>
+            <span class="breaking-news-text">国家组织医用耗材集中带量采购（第 7 批）启动中选产品三方协议签订工作，涉及中选企业、配送企业与医疗机构。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">集采</span>
+            <span class="breaking-news-text">广东省药品交易中心发文，部署冠脉扩张球囊等 3 类医用耗材的集中带量采购和使用工作。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">监管</span>
+            <span class="breaking-news-text">天津市医药采购中心发布公告，取消部分产品集采中选资格，具体品种与企业名单随公告一并公布。</span>
+            <span class="breaking-news-time">12-04</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">质量</span>
+            <span class="breaking-news-text">药明生物无锡马山基地 6 个生产厂通过欧洲药品管理局 GMP 检查，零关键发现项、零重大发现项。</span>
+            <span class="breaking-news-time">12-03</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">临床</span>
+            <span class="breaking-news-text">歌礼制药 ASC36_37i 固定剂量复方制剂在美国启动 I 期临床，为靶向胰淀素受体、GLP-1R、GIPR 与 GCGR 的四靶点激动剂多肽，给药间隔从每月一次到每季度一次。</span>
+            <span class="breaking-news-time">12-02</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：「全流程国产化」真正难的是训练系统，不是芯片</strong></p>
+        <div class="insights-highlight">
+            国产算力这两年的进展集中在推理侧：卡能买到、模型能跑起来、吞吐能调优。但训练是另一回事——几千张卡同时跑几个月，任何一张掉队都会拖慢整体，通信拓扑、故障恢复、显存调度、算子精度，每一层都要重新写。<strong>星辰 Xing4.1 把「芯片、框架、训练」三个词并列说出来，重点其实在第三个。</strong>围绕国产芯片的硬件特征反过来改模型架构，这件事在英伟达生态里不需要做，因为软件栈已经替你抹平了差异；在国产栈上必须做，而且做了才有意义。2850 亿总参、170 亿激活的稀疏结构，本身就是在算力约束下的一种妥协设计——用更少的激活参数换更低的单 Token 成本。这条路的验证价值，大于它此刻的榜单分数。
+        </div>
+
+        <p><strong>趋势二：单抗集采让医院按厂牌报量，是在承认生物药的现实</strong></p>
+        <div class="insights-highlight">
+            化药集采的逻辑很简单：同一个通用名，谁便宜谁上，医院没得选。单抗不行。<strong>生物药没有化学等同物，换厂牌等于换产品，疗效和免疫原性都可能变，临床上不敢随便切。</strong>所以这次报量规则让医院对每个品规自主选择厂牌——表面上是给自由度，实质上是把「临床认不认」这个变量提前暴露出来。真正管用的是配套的 80%／120% 报量比例：量必须报够，但不能虚报。再叠上有量不报、报而不采的专项督导，等于把过去集采里常见的「报量好看、采购走空」这条路堵上了。对原研来说，这一轮不是价格战，是准入战。
+        </div>
+
+        <p><strong>趋势三：诺和杰降 63.5%，外资原研的定价逻辑换了</strong></p>
+        <div class="insights-highlight">
+            1500 元降到 547.58 元，降幅 63.5%，这个幅度在外资原研里不常见。但把它放进时间线看就顺了：3 月获批、7 月出货、10 月加适应症、11 月进医保、次年 1 月报销——<strong>四个月走完上市到进医保的全流程，说明这款药从一开始就是按「必须进医保」来设计的。</strong>既然要进医保，价格就得先自己降到位，否则谈判桌上没有空间。参照系也很清楚：单方依柯胰岛素约 279 元一支，集采甘精胰岛素约 70 元一支，诺和杰降价后每单位成本已经贴近单方产品。国产胰岛素在集采里拿走将近一半报量，外资如果还端着品牌溢价，连报量的门都进不去。这不是让利，是换入场券。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第230期 · 2026年12月6日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-06.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
