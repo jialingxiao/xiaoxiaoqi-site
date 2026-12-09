@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月9日</span>
+        <span>|</span>
+        <span>第233期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/5tYQniMbJv0/" alt="河南牵头 31 省等离子刀类医用耗材集采开始报量" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">31 省等离子刀集采开始报量，最锋利的一条是没被报量的企业也能进场</h2>
+    <p class="headline-summary">
+        12 月 8 日上午 9 点，全国数千家公立医院的采购员同时打开国家组织医用耗材联合采购平台，为等离子刀填报未来一年的采购需求量。表格不复杂：过去十二个月实际买了多少、明年打算买多少，按最小使用单位填，签字盖章后上传。牵头方是河南省医保局，联盟覆盖 31 个省区市，按临床科室和术式拆成 8 个品种——耳鼻喉类、妇科和泌尿类、关节类、脊柱类、其他类，加内窥镜手术射频刀头，以及开放手术用等离子刀的单极类和双极类。采购周期从中选结果执行日一直到 2030 年 6 月 30 日，首年需求总量原则上不低于 2025 年 11 月 1 日至 2026 年 10 月 31 日历史采购量的 80%。
+    </p>
+    <p class="headline-summary">
+        整套规则里最容易被忽略、也最锋利的一条是：医疗机构未报量的有效申报企业，同样可以参与本次集采。过去集采有个隐含逻辑——历史用量决定未来份额，一家医院没报过你的产品，你连竞争资格都拿不到。这次直接给没被任何医院报上名的新产品留了入场券。时间线上，12 月 3 日河南省医保局牵头的省际联盟采购办公室发布《集中带量采购文件（征求意见稿）》，反馈截止 12 月 7 日 17 时；12 月 7 日起上海、四川等地陆续发出报量通知，填报窗口统一落在 12 月 8 日。
+    </p>
+    <p class="headline-summary">
+        为什么是等离子刀，这条线其实铺了三年。据行业统计，超声刀、高频电刀、等离子刀合计占据外科能量器械超过 80% 的市场。超声刀早在 2021 年就由广东牵头 16 省联盟集采并历经多轮接续；高频电刀与中性电极类耗材经湖南牵头 29 省联盟集采，已于 2026 年 7 月在多地落地执行。等离子刀全国联盟一启动，三大能量器械耗材全部进入大范围带量采购轨道。这个品类的价格历史也决定了它必须被治理：2023 年 11 月安徽组织一次性射频、等离子刀头、电切环等耗材集采，29 家企业 1603 个规格中选，中选率 82.37%，平均降幅 65.72%，首年节约资金约 1.02 亿元。最极端的样本是北京中科一款等离子刀头，从 1.4 万元降到 680 元，降幅 95.14%。
+    </p>
+    <p class="headline-summary">
+        边界要说清楚。可重复使用等离子刀、可重复使用射频刀头，以及集成等离子与其他功能的手术工具，都不纳入本次采购范围。8 个品种按临床科室和术式切分，意味着同一家企业不同产品线的报价策略要分开算，不能再用一个综合降幅打包。对做能量器械的企业来说，这次和超声刀、高频电刀那两轮不同的地方在于：前两轮已经完成了价格体系的重构，等离子刀是三大品类里最后进入全国带量采购的一块。而「未报量也能参与」这条，是对「历史用量决定未来份额」这一惯性逻辑的直接修正——它给创新产品留了一扇门，门开多大，还要看后续有效申报企业怎么认定。
+    </p>
+    <p class="headline-source">
+        来源：搜狐医药 · 2026-12-08
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/EY72VGGG_qc/" alt="千寻智能开源具身基础模型 Spirit v1.8" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">千寻智能开源 Spirit v1.8：500 小时数据打赢了 5000 小时</h4>
+                    <p class="column-item-summary">千寻智能 12 月 8 日在北京发布并面向全球开源新一代具身基础模型 Spirit v1.8，同步公开技术报告。要解决的是行业里的「数据虚胖」：操作数据持续增加，能力收益却未必同步增长——如果新增数据只是重复已有动作，或者学到的技能只能用于特定任务，采集时长再长也只换来有限提升。Spirit v1.8 把 scaling 曲线本身当成优化目标，从三个方向协同改：高精度采集、数据对齐与自动化质检提高示范的可靠性；用模型评测发现能力短板，指导下一步补采什么；再根据训练反馈调整不同来源数据的配比。结果是 scaling 指数绝对值比 v1.5 提高约 25%，仅用 500 小时数据预训练的动作预测误差，已经低于用 5000 小时训练的 v1.5；数据扩到 10 万小时，误差仍在下降。联合创始人、首席科学家高阳说，这是把数据效能的提升落到学习曲线和真机操作上。真机部分是 66 个完全未见的任务情境、194 条指令、970 次测试，zero-shot 操作成功率 40.4%。在真实家庭环境里，每个任务采 100 条示范做统一微调后，单个模型能完成制作沙拉、清理台面、电脑充电、制作咖啡、冰箱取饮料和清洁沙发六类长程任务。开源工具箱包括模型权重、推理代码和微调工具。</p>
+                    <p class="column-item-source">来源：中国财富网 · 2026-12-08 <a href="http://m.toutiao.com/group/7716903797129298441/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/xUxG-PHWi78/" alt="SemiAnalysis 下调 2028 年 AI 算力需求预期" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">SemiAnalysis 把 2028 年 AI 算力预期砍了 12.5GW，只有 Anthropic 没被下修</h4>
+                    <p class="column-item-summary">SemiAnalysis 把 2028 年中国以外新增部署的 AI 算力预测从 50.5GW 下调到 38GW，削减约 12.5GW；对应的加速器支出预测从 7580 亿美元降到 5900 亿美元，比它自己给 2027 年的 7260 亿美元还低约 19%，并预计较低的需求曲线会影响到 2029 和 2030 年。下修的起点是收入：AI 实验室的净新增年化经常性收入从二季度的 350 亿美元、三季度的 330 亿美元，放缓到四季度预计的 200 亿至 250 亿美元。Token 消耗量还在明显增长，但价格下降抵消了用量带来的收入，此前带动需求跃升的编程市场也在趋于饱和。拆到客户层面：OpenAI 相关需求削减约 6GW、Meta 约 2GW、谷歌直接需求约 1GW，其余来自其他客户；Anthropic 相关需求维持不变，谷歌内部需求总体仍被认为有支撑。SemiAnalysis 还提出，OpenAI 到 2028 年可能面临偿付能力问题，甚至被迫出售算力；按行业消息推测，Meta 的 2028 年资本开支可能下降约 40%。摩根大通在同一天的「AI 资本开支 3.0」里看的是另一面：数据中心通常希望两三年建成，接入电网却往往要四五年，2026 年新增燃气发电能力只有 6 至 7GW，而数据中心容量增长超过 30GW，燃气轮机供给要到 2029 至 2030 年才有望明显增加。它估计到 2031 年 AI 及数据中心累计资本开支约 7 万亿美元，其中约 4 万亿由债务融资、2.9 万亿由股权融资。</p>
+                    <p class="column-item-source">来源：腾讯新闻 · 2026-12-08 <a href="http://news.qq.com/rain/a/20261208A0FFLF00" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/PcnkD1YaUE0/" alt="Anthropic 更新 Claude 使用政策限制密码破解用途" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Anthropic 禁止用 Claude 破解加密，连安全验证计划的用户也不豁免</h4>
+                    <p class="column-item-summary">当地时间 12 月 8 日，Anthropic 更新使用政策，禁止所有客户用 Claude 开发新的或改进现有的密码破解方法，也禁止用它求解保障密码技术安全的数学问题。具体覆盖三类研究：攻击现行标准算法、攻击用于替代这些算法的后量子算法、以及攻破安全通信协议的设计。新规已经上线 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2，连通过审核的网络安全验证计划成员也不豁免，预计影响不到 0.006% 的 Opus 会话。联合创始人萨姆·麦坎德利什的说法是，AI 在数学和密码学上的能力正在快速提升，防护措施需要跟上。背景是路透社两天前报道，美国国家安全局已向 AI 公司分享拟议规则，限制客户开展高级密码学研究，另外两项在考虑的方案是敏感 AI 密码学工作需要美国政府安全许可、以及让该机构优先看到重大密码学发现。同一天微软总裁布拉德·史密斯也公开表态，应当明确限制私营主体部署用于破解加密的 AI 应用。Anthropic 强调新规不是限制正常的加密技术应用或加密代码漏洞修复，但承认部分密码学与数学研究可能被误拦截。</p>
+                    <p class="column-item-source">来源：USA Today · 2026-12-08 <a href="https://www.usatoday.com/story/tech/2026/12/08/anthropic-limits-ai-tools-to-stop-code-breaking/93151419007/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/7ZMMH4DJGqo/" alt="酷芯微电子在港交所上市，AI 眼镜芯片业务" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">一家做无人机芯片的公司上市首日涨了 99%，香港公开发售认购 4515 倍</h4>
+                    <p class="column-item-summary">酷芯微电子 12 月 8 日在港交所主板挂牌，开盘 261.60 港元，较 131.20 港元的发售价上涨 99.39%，按上市后总股本算总市值约 89.78 亿港元。全球发售约 343.19 万股 H 股，发售价定在招股价区间上限，募资总额约 4.50 亿港元、净额约 3.99 亿港元。香港公开发售获 4515.73 倍认购，一手中签率只有 1%，国际发售获 2.08 倍认购。公司 2011 年成立，核心创始团队来自复旦大学微电子相关专业，2023 至 2025 年营收从 1.05 亿元增至 4.49 亿元、4.98 亿元，综合毛利率从 11.2% 提到 32.2%、44.2%，2025 年首次实现年度盈利，净利润 1650 万元。收入结构上，2025 年无人机 2.78 亿元占 55.7%、智能物联 1.65 亿元占 33.0%、智能可穿戴 1501 万元占 3.0%。变化在最后这块：智能可穿戴芯片销量从 2023 年的 770 颗涨到 2025 年的 17.04 万颗，均价从 56.5 元提到 88.1 元；2026 年前五个月卖了 16.51 万颗，同比增长 142.7%，均价 104.9 元，收入 1732 万元、同比增长 188.6%，占比升到 7.5%，五个月就超过了智能可穿戴业务 2025 年全年收入。兆易创新今年增持 5222.72 万元，持股从 10.36% 提到 12.78%，成为上市前最大外部股东。按弗若斯特沙利文的预测，全球智能可穿戴设备视觉处理 AI SoC 市场将从 2025 年的 48 亿元增长到 2030 年的 312 亿元，年复合增速 45.3%，中国从 27 亿元到 147 亿元。这一市场里它要面对的是高通——移远通信 7 月的 Hawk 系列参考设计，两种主控方案分别用 4nm 的骁龙 AR1 Gen1 和 12nm 的酷芯 ARS45。</p>
+                    <p class="column-item-source">来源：36 氪 · 2026-12-08 <a href="https://36kr.com/p/4102934031521417" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/frSq2cDfPWQ/" alt="青海全面落地国家 40 类医疗服务价格立项指南" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">青海把近万项医疗服务项目压到三千余项，全国第一个全面落地 40 类立项指南</h4>
+                    <p class="column-item-summary">12 月 7 日青海省医保局专场新闻发布会上，副局长宋积晟介绍，青海把原有近万项医疗服务项目整合调整至 3000 余项，成为全国第一个全面落地国家 40 类医疗服务价格项目立项指南的省份。落地时最有分量的一步是检验类价差处理：原本检验类项目在三级、二级、一级医疗机构之间存在约 20% 的价差，青海分三档改——对以设备和物资消耗为主、均质化程度高的 187 项直接取消价差，对实验室配置有一定要求、技术难度存在差异的 69 项调整为 5%，对实验室配置要求高、技术难度差异大的 397 项调整为 10%。背后的判断很具体：青海地广人稀，基层机构检验样本量小、单位成本高，机械执行大医院的价差体系，基层活不下去。同时新增「尼如哈」「桑斗」等 29 项藏（蒙）医特色医疗服务项目。配套的价格治理方面，建立全国价格联动和「红黄标」预警机制，累计核查药品价格 8868 个、平均降幅 18.9%，开展药品比价筛查 1.65 万个、标注风险预警价格产品 572 个。注射用伏欣奇拜单抗从 6017.55 元/支降到 1990.81 元/支，降幅 66.9%；他卡西醇软膏从 70.3 元/支降到 51.78 元/支，降幅 26.3%。从统计看，参保群众就医次均费用两年基本持平。放到全国坐标里看，国家医保局今年 9 月 9 日宣布 40 批立项指南编制完成，把各地价格项目整合规范为 2624 个主项目、742 个加收项、174 个扩展项，官方目标是 2026 年底前全面完成对接落地——青海是这个时间表里的先行样本。</p>
+                    <p class="column-item-source">来源：青海省人民政府网 · 2026-12-08 <a href="http://www.qinghai.gov.cn/zwgk/system/2026/12/08/030113994.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/6Ge2ToZF2Mo/" alt="两款集采药品被取消中选资格" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">两款集采药品被取消中选资格，其中一家暂停期限延长到了 2029 年 11 月</h4>
+                    <p class="column-item-summary">国家组织药品联合采购办公室公告，取消金远药业盐酸多柔比星脂质体注射液、亚邦医药法莫替丁注射液的国家集采中选资格，两家企业同时被列入违规名单，并按规定在一定期限内暂停参与国家组织药品集采的申报资格。触发点是质量：12 月 4 日江苏省药监局公布监督检查结果，两家企业相关产品的质量管理体系存在缺陷、生产不符合要求，联采办同日发布公告。两款分属第十批和第十一批国家集采。盐酸多柔比星脂质体注射液启动供应替补程序，由备供企业按自身中选价格承接供应；亚邦法莫替丁注射液的约定采购量，由相关医疗机构在该品种其余中选企业中自主选择承接。这款脂质体是高端复杂制剂，主要用于艾滋病相关卡波西肉瘤，也可用于乳腺癌、卵巢癌、多发性骨髓瘤，2021 年在医院市场销售额一度超过 50 亿元；2024 年纳入第十批集采，各规格需求量约 30 万支，金远、石药欧意、圣兆、齐鲁（海南）4 家中选，金远的中选价最高，供应辽宁、黑龙江、安徽、湖南、重庆、甘肃、青海，采购周期到 2027 年 12 月 31 日。法莫替丁注射液 2022 和 2023 年在医院终端的销售额均约 7 亿元，2025 年纳入第十一批集采，亚邦对应产品报量 178.07 万支位居前列，该品种约 40 家企业竞争、14 家中选。处罚还会叠加：亚邦今年 11 月刚作为南京泽恒医药舒更葡糖钠注射液的受托生产企业，因质量管理体系缺陷被暂停 18 个月国采申报资格，这次因自身产品问题再延长 18 个月，到 2029 年 11 月 19 日。首都医科大学国家医保研究院原副研究员仲崇明的解读是，「延长 18 个月」不是采购文件预设的固定处罚条款，而是联采办依据集采规则行使裁量权，针对企业短期内再次违规作出的处置。</p>
+                    <p class="column-item-source">来源：21 世纪经济报道 · 2026-12-08 <a href="http://m.toutiao.com/group/7716879450500645410/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/NdSDs8dppIg/" alt="浙江 14 类医用耗材价格联动填报" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">浙江把 14 类耗材的跨省最低价拉进来比对，漏报最重会停掉整个类别的在线交易</h4>
+                    <p class="column-item-summary">浙江省药械采购中心 12 月 4 日发布通知，启动 2026 年浙江省医用耗材集中采购在线交易产品价格联动，填报系统 12 月 7 日 9 时开放，12 月 14 日 16 时截止。覆盖心脏（冠状动脉）介入、周围血管介入、心脏起搏器、电生理、高分子材料、骨科、普外科、非血管介入（内窥镜耗材）、神经外科、血液净化及体外循环、眼科、心胸外科、麻醉、新冠检测相关试剂共 14 类耗材，集中带量采购品种不在范围内。采集的是 2024 年 12 月 1 日至 2026 年 11 月 30 日的省级挂网价，以 27 位国家医保医用耗材编码为单位填报，填的必须是范围内的低值。涉及的生产（供应）企业名单共 1259 个企业条目，包括美敦力、强生、波士顿科学、奥林巴斯、史赛克威高、微创医疗、惠泰医疗、南微医学、大博医疗等。逾期未提交的，默认以浙江省在线交易价格为联动价格。真正让企业紧张的是两处细节。一是联动细化到规格型号和组件：同一报价单位里部分规格型号的外省中标价低于浙江，相关产品须执行联动低价；成套销售的耗材，即便外省成套总价高于浙江，只要其中部分组件价格低于浙江，相应组件仍须联动。二是失信惩戒分级：同一家企业同一类别 2 个及以下产品不实填报，相应产品在应联动价格基础上降价 5%；3 到 5 个降价 10%，情节严重的暂停相应产品在线交易；6 个及以上，暂停该企业这一类别全部产品在线交易。对多规格、多组件的骨科和介入类企业来说，维持不同省份成套产品价格一致已经不够，跨省价格管理要从整品下沉到组件。</p>
+                    <p class="column-item-source">来源：医疗器械经销商联盟 · 2026-12-08 <a href="https://www.163.com/dy/article/LDKBE84G0514CG7L.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/f_c14u2Guyc/" alt="康弘药业阿帕他胺片获批上市" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">康弘药业的阿帕他胺片获批，今年前三季度国内创新药对外授权已超 1300 亿美元</h4>
+                    <p class="column-item-summary">康弘药业公告，公司收到国家药监局签发的阿帕他胺片《药品注册证书》，规格 60mg，注册分类化学药品 4 类。适应症覆盖两类人群：转移性内分泌治疗敏感性前列腺癌（mHSPC）成年患者，以及有高危转移风险的非转移性去势抵抗性前列腺癌（nmCRPC）成年患者。阿帕他胺是雄激素受体抑制剂，直接与雄激素受体的配体结合域结合，抑制受体核转位及 DNA 结合过程，阻断雄激素受体介导的转录，从而抑制肿瘤进展。康弘表示这款产品会丰富公司在抗肿瘤领域的产品管线、完善泌尿肿瘤赛道布局。放在产业数据里看更有意思：今年前三季度，国内创新药累计获批 60 款，对外授权交易总额超过 1300 亿美元，已经达到去年全年水平。成都的表现是个切片——2026 年全市新获批 1 类新药 3 款，数量居副省级城市第二位；医药制造业规模稳居全国第五、中西部第一，建成重大创新平台 347 个；1 至 9 月规上生物医药工业企业出口同比增长 33.6%，本土企业累计达成创新药出海授权交易规模 374 亿美元。今年 6 月百利天恒的注射用伦康依隆妥单抗附条件获批，是全球首个 EGFR×HER3 双抗 ADC，从获批到商业首发只用了 8 天，随后覆盖 30 个省份近 700 家医院和药房；7 月康诺亚的 CM512 被纳入突破性治疗品种，半衰期约 70 天，支持 3 至 6 个月给药间隔。</p>
+                    <p class="column-item-source">来源：成都日报锦观 · 2026-12-08 <a href="http://m.toutiao.com/group/7716758651591787043/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">AI 工具</span>
+            <span class="breaking-news-text">AMD 把 FastFlowLM 的 NPU 后端全量开源，包括此前未公开的引擎库、NPU 计算内核和模型权重转换工具，同步发布 1.0.15 正式版；这套运行时最初脱胎于高校研究项目，定位是在锐龙 AI 处理器的 NPU 上跑大语言模型。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">集采</span>
+            <span class="breaking-news-text">四川省医保局公布第一批集采药品「三进」供应清单，覆盖进基层医疗机构、进民营医疗机构、进零售药店，要求各市州 12 月底前组织落地；清单内中选产品转为非中选产品的，自动退出覆盖范围。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">集采</span>
+            <span class="breaking-news-text">第十二批国家组织药品集采中选结果 12 月起在连云港落地，涉及 65 种药品，平均降幅超过六成，覆盖慢病、肿瘤、抗感染等临床刚需用药。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">恒瑞医药公告，公司及子公司山东盛迪医药收到国家药监局签发的 HRS-1518 片《药物临床试验批准通知书》，同意开展晚期恶性肿瘤临床试验；该药为自主研发的创新型抗肿瘤药物，国内外尚无同类药上市，累计研发投入约 1490 万元。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">悦康药业子公司悦康科创、杭州天龙拿到 YKYY029 注射液新适应症《药物临床试验批准通知书》，获批推进慢性肾脏病方向临床试验；该药为靶向血管紧张素原基因的 siRNA 药物，悦康持有全球独占权益，此前已获批高血压适应症。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">AI 产品</span>
+            <span class="breaking-news-text">谷歌发布第三代图像模型 Nano Banana 3，重心从生成质量转向对图像元素的精准控制：支持识别并单独编辑画面中的对象、把整张图拆分为独立图层、在多轮修改中保持人物与场景一致。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">监管</span>
+            <span class="breaking-news-text">欧盟委员会依据《数字市场法》首次在云计算领域作出认定，将亚马逊 AWS 和微软 Azure 列为云服务「守门人」，两家公司有六个月时间完成合规调整。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">具身智能</span>
+            <span class="breaking-news-text">智元旗下首批精灵 G2 机器人进驻华天科技南京厂区完成并线，在芯片测试环节承担料盘上料、空盘补给、已测料盘下料三类作业，已适配产线运行节拍。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：三件事拼起来，是一套新的价格治理操作系统</strong></p>
+        <div class="insights-highlight">
+            12 月 8 日这一天，三个系统同时动了：数千家医院的采购员在国家耗材联采平台为等离子刀报量，浙江 1259 家企业在一周内填报 14 类耗材的跨省最低挂网价，青海把近万项医疗服务项目压到三千余项。<strong>三件事分别回答三个问题——买什么买多少、没进集采的怎么定价、医院靠什么赚钱。</strong>过去二十年，中国的医疗服务价格是分散决策叠加出来的：企业定挂网价，医院按科室拆项目收费，省级医保部门事后审核，信息不对称、区域价差、项目碎片化是常态。现在这套逻辑在往集中和精算走：支付方先把量算清楚，报量基准写死历史采购量的 80%；再把价穿透到底，联动下沉到规格型号和组件；最后把值重新定义，技术劳务涨价、检查检验降价。单看每件事都像地方动作，拼起来才看得出是同一个方向。对企业的含义很直接：过去靠信息差和区域差做的价格腾挪，空间在系统性收窄。而且两条线是同时收的——等离子刀管的是进了集采的品类，浙江管的是没进集采的 14 类耗材，漏报最重会停掉整个类别的在线交易。
+        </div>
+
+        <p><strong>趋势二：青海重写的不是项目数量，是计价语法</strong></p>
+        <div class="insights-highlight">
+            把近万项压到三千余项，这个数字容易被读成「精简」。但真正动结构的是检验类价差那三档：187 项直接取消价差，69 项调到 5%，397 项调到 10%。原来的规则是同一管血在三级医院比一级医院贵约 20%，理由是设备和技术难度不同；青海的判断是，对设备和物资消耗为主、均质化程度高的项目，这个理由不成立。<strong>取消价差等于承认检验结果本身没有等级差别，把价格差异只留在真正需要技术和设备的环节。</strong>这跟分级诊疗是一个方向的——如果基层做同样的检验却拿不到同样的价格，患者和机构都不会往基层走。另一半是把手术、诊疗、护理、中藏医特色疗法的价格往上调，新增 29 项藏（蒙）医项目。只降不升，医院没有动力配合，改革会在最后一公里软抵抗；有升有降，才是腾笼换鸟的完整动作。青海次均费用两年基本持平，说明这套组合在总量上是可控的。
+        </div>
+
+        <p><strong>趋势三：500 小时打赢 5000 小时，具身智能的瓶颈不在数据量</strong></p>
+        <div class="insights-highlight">
+            千寻 Spirit v1.8 的动作预测误差，用 500 小时数据预训练已经低于上一代用 5000 小时的成绩，scaling 指数绝对值提高约 25%，数据扩到 10 万小时误差还在降。这个结果和大模型领域的「数据墙」讨论是同一个问题：新增数据如果只是重复已有动作，采多久都是白采。<strong>他们做的是把 scaling 曲线本身当优化目标——先提高每小时的边际收益，再谈扩大规模。</strong>具体做法不复杂：高精度采集加自动化质检保证示范可靠，用模型评测找能力短板决定下一步采什么，再按训练反馈调配比。这套逻辑对做数据采集和标注的团队有直接参考价值：数据质量不是筛出来的，是按模型缺什么倒推出来的。真机部分 zero-shot 成功率 40.4%，离能用还有距离，但方向是对的——先让每一小时数据更值钱，再谈规模。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第233期 · 2026年12月9日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-09.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
