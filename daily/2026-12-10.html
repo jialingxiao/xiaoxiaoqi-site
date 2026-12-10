@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月10日</span>
+        <span>|</span>
+        <span>第234期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/vntMkFIO7jI/" alt="Claude 用公开天文影像发现矮行星候选天体 TESS TNO-2" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">Claude 找了 5 小时，在 16 年前的旧照片里翻出一颗矮行星候选</h2>
+    <p class="headline-summary">
+        多伦多大学的天体物理博士生 Nolan Koblischke 研究的是星系，从没搜过矮行星。11 月初 Anthropic 发布 Fable 5.2 那天，他抱着测试的心态给 Claude 下了一个 prompt：请找到第九行星。顺手又加了一个保底目标，万一找不到第九行星，就找一颗新的矮行星候选。他给的条件很克制：只能用公开数据，存储不超过 100GB。不到 5 个小时，Claude 交出了结果。
+    </p>
+    <p class="headline-summary">
+        整个过程是 Claude 自己做的。它自己写了 shift-and-stack 的搜索代码，把多张影像按不同移动速度叠加，让暗弱天体从噪声里浮出来。最难的一步是减掉残留星光，星光叠起来会伪装成移动天体，它就拿真实影像里植入的假目标反复测，直到能把假目标和真噪声分开。搜索区域也是它自己选的：银河系北部一条最少被搜过的带，每片天最多试 2.5 万条路径。
+    </p>
+    <p class="headline-summary">
+        结果这颗天体在公开影像里躺了 16 年。2019 年 12 月的 TESS 影像里能看到它，2022 年、2023 年的 TESS 和 ZTF 巡天数据、2010 到 2014 年的 Pan-STARRS 影像，在预测位置上也都能找到。最后日本昴星团望远镜 2019 年 12 月 3 日的一张照片正好落在预测位置上，这张图没参与定轨，算一次很强的独立验证。更巧的是，MIT 一个团队盲搜了 8 年 TESS 影像，覆盖 572 个天区，找到 11 个新的海王星外天体和 8 个候选，也独立锁定了同一个点，编号 TESS TNO-2，两边互不知情。数据一合，Koblischke 多了几次观测，轨道精度提高约 4 倍，他也被拉进 MIT 那篇论文当共同作者。
+    </p>
+    <p class="headline-summary">
+        这颗天体估测直径 700 到 900 公里，约冥王星的三分之一，在已知矮行星和候选里大概排第 20，最远时距太阳接近冥王星的两倍。它已经提交小行星中心，但仍是候选，不是第九行星。真正有意思的是它的位置：在一堆谁都能下载的公开照片里，安安静静躺了 16 年。Koblischke 自己那句话更值得记：现在越来越明显的是，AI 正在使科学家能够更广泛、更快速地搜索现有的数据集。
+    </p>
+    <p class="headline-source">
+        来源：36氪 · 2026-12-09
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/g6ynSXOs6vM/" alt="白色双臂机器人在家庭厨房操作台前工作" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">大晓开源开悟世界模型 3.2，机器人没练过的活也能上手</h4>
+                    <p class="column-item-summary">12 月 9 日，大晓机器人发布并开源开悟世界模型 3.2（Kairos 3.2），定位是首个为物理智能体原生设计的世界动作基础模型。市面上多数具身模型走的是视觉-语言-动作的路子，Kairos 3.2 换了个思路：把世界模型当作机器人的小脑来用，不追求生成好看的视频，而是做双脑协同里的 system1，在端侧实时运行、边跑边校正，执行 system2 下发的多粒度指令，并自己判断什么时候该请 system2 介入。预训练用了 20 万小时第一视角视频和 22.9 亿条多粒度指令树。真机少样本执行成功率从 46.4% 提升到 75%；在八项机器人后训练从未见过的真机任务上实现零样本成功；补充第一视角数据后，未学习技能的成功率提升最高达 62%，说明数据规模带来的不只是熟练度，还有新能力的涌现。它同时支持跨本体控制和全身操作，在控制策略、世界模型、具身视频生成五个权威榜单上登顶，多个榜单得分超过 GPT-6 Astra。发布当天，沐曦曦云 C 系列 GPU 完成全链路适配，华为云、海光信息、壁仞科技、阿里云也同步支持。</p>
+                    <p class="column-item-source">来源：财经网 · 2026-12-09 <a href="http://m.toutiao.com/group/7717209493637005858/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/FClY2rXHHb8/" alt="客厅空间的三维重建点云可视化" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">李飞飞把 140 亿参数的 Atlas 开源了，同一天去了 AMD 当首席科学家</h4>
+                    <p class="column-item-summary">12 月 9 日凌晨，World Labs 宣布 2027 年初开放世界模型 Atlas 的代码、模型权重和完整技术报告。Atlas 今年 9 月发布、11 月向用户开放，用同一个模型完成世界生成、重建和模拟，输入一张或多张图能重建三维场景，只有文字也能从零生成场景。传统做法把三维重建和世界生成分开处理，World Labs 的思路是两者都需要生成连贯稳定的场景，区别只在于输入提供了多少信息。最终版本 140 亿参数、32 层 Transformer、隐藏层 6144 维，原生上下文约 46 万 token，能装下 128 个 720p 视角。架构是逐帧自回归扩散，为了生成长序列，先生成关键帧再并行补齐中间段，把输出扩展到数千帧，减少长时间生成后的场景漂移；蒸馏把每帧采样从 50 步压到 8 步，计算开销降了 84%。在 8 张图生成 2048 个视角的测试里，画面感知误差从 0.839 降到 0.219；Orbia 世界生成评测综合第一，85.8 分，第二名 WorldCrafter-Fast 是 80.9。同一天 AMD 宣布组织调整，李飞飞以执行副总裁兼首席科学家身份领导 AMD 研究院，苏姿丰转发时说开放模型是产业生态的重要组成部分。</p>
+                    <p class="column-item-source">来源：36氪 · 2026-12-09 <a href="https://36kr.com/p/4104915619120649" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/N-mk7oGYHg4/" alt="数据中心机柜前的小型推理加速卡" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Meta 放出家族最小模型，写代码反超自家旗舰，成本只有对手五分之一</h4>
+                    <p class="column-item-summary">12 月 8 日，Meta 发布 Muse Ember 1.1，距离初代 1.0 只过去一个月。发布前它在 OpenRouter 等平台以 Tinsel Alpha 的匿名身份跑了近五天，吞掉 3090 亿 token。定位很清楚：不抢规划，专做执行，由 Muse Wonder 这类大模型拆任务，它承接高频、可拆分的子任务，比如改代码、调工具、从文档里提信息。Artificial Analysis 综合智能榜从 36.1 分涨到 40.8 分，单任务成本从 0.136 美元降到 0.077 美元。同档对手里，Claude Haiku 5.5 拿 36.5 分、每题 0.411 美元，GPT-6 Luna 拿 27.9 分、每题 0.152 美元。Terminal-Bench 通过率从 41.9% 涨到 54.0%；模拟企业办公的 AutomationBench 一次办成率 42.2%，Haiku 5.5 是 13.9%。价格上，输入每百万 token 0.07 美元、输出 0.35 美元，缓存输入再降 50%，取消 20 万 token 以上的长上下文溢价，1M 上下文一口价，12 月 15 日前免费。唯一没拿第一的是 FrontierCode，29.7% 输给 Haiku 5.5 的 34.9%；闭卷知识测试只答对 25.0%，幻觉率从 17.4% 升到 24.2%。</p>
+                    <p class="column-item-source">来源：36氪 · 2026-12-09 <a href="http://m.toutiao.com/group/7717131188783890987/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/oXvwAT5jlzg/" alt="欧洲地图轮廓与多语言数据流可视化" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">欧洲第一个完全开放的模型出来了，连训练日志一起公开</h4>
+                    <p class="column-item-summary">12 月 9 日，欧洲 AI 联盟 OpenEuroLLM 发布首个模型 Prelude 9B。90 亿参数，支持 35 种语言，包含欧盟全部 24 种官方语言，Apache 2.0 许可，权重、训练代码、训练日志和大部分训练数据全部公开。连训练日志一起给，是这次最不一样的地方：多数开源模型只放权重，训练过程中的数据配比、loss 曲线、失败尝试都不公开，别人没法复现，也没法判断模型的能力边界来自哪里。架构参照 Qwen3，在莱昂纳多超算上用 1024 块 GPU 训练了 10 万亿 token，项目预算 3740 万欧元，其中 2060 万来自欧盟。参与方是 20 家欧洲机构组成的联盟，包括弗劳恩霍夫 IAIS、于利希研究中心、Aleph Alpha Research、赫尔辛基大学、巴塞罗那超算中心和 Silo GenAI。多语言测试平均 0.67 分，高于 Apertus 8B 的 0.63 和 EuroLLM 9B 的 0.58，与 Qwen3.5 9B 持平。需要说明的是，训练数据里英语、数学和代码占约 80%，知识截止到 2025 年底，发布的是基础模型，没有做对话微调。</p>
+                    <p class="column-item-source">来源：1E9 · 2026-12-09 <a href="https://www.1e9.community/future-feed/eu-ki-modell-forschungsallianz-ver%C3%B6ffentlicht-prelude-9b" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/01eITRCCxHw/" alt="浅灰台面上的白色药物注射笔" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">礼来拿下一代药打了自家王牌，80 周减重 25.7% 对 20.3%</h4>
+                    <p class="column-item-summary">礼来公布了瑞他鲁肽对比替尔泊肽的三期头对头结果。863 名肥胖或超重成人入组，约一半合并 2 型糖尿病，每周给药一次，观察 80 周。瑞他鲁肽组平均减重 25.7%，替尔泊肽组 20.3%；在不合并 2 型糖尿病的人群里，两个数字分别是 28.9% 和 23.5%。瑞他鲁肽是 GIP、GLP-1 和胰高血糖素三个受体的激动剂，替尔泊肽是双靶点，机制上的差别在这里。这次试验的特殊之处在于对照组是自己家的产品：替尔泊肽是目前礼来减重业务的主力，也是整个 GLP-1 赛道卖得最好的品种之一，礼来等于用下一代产品去挑战自己的现金牛。头对头赢下来，意味着瑞他鲁肽的上市路径更顺，医生和支付方都有现成的参照系；代价是现有产品的生命周期被提前压缩。对还在做跟随的国内企业来说，难处不在技术路线，而在标杆移动的速度。</p>
+                    <p class="column-item-source">来源：21世纪经济报道 · 2026-12-09 <a href="http://m.toutiao.com/group/7717088215940858402/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/v2KLSMkHyKo/" alt="木桌上的芯片卡证件与虚化的城市剪影" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">2026 年度参保 13.31 亿人，连续两年增长，职工占比升到 29.56%</h4>
+                    <p class="column-item-summary">国家医保局 12 月 8 日公布，截至 2026 年 11 月底，2026 年度全国基本医保参保人数 13.31 亿，已超过 2025 年参保总人数，连续两年实现增长，参保率稳定在 95%。职工医保参保人数占比提高到 29.56%，官方表述是参保结构持续优化。支撑增长的具体动作包括：推动超大城市放开灵活就业人员在就业地参保的户籍限制，让灵活就业人员不必回户籍地参保；实现个人账户跨省共济，配偶、子女、父母等近亲属可以共用账户余额。长期护理保险也在扩容，今年 3 月出台新规，截至 7 月覆盖 3.2 亿人，累计培训持证长期照护师超过 5 万人。职工医保缴费水平远高于居民医保，占比提升说明筹资结构在改善；但居民医保仍覆盖七成左右人群，这部分高度依赖财政补助，补助增速一旦放缓，维持 95% 参保率的压力就会显出来。</p>
+                    <p class="column-item-source">来源：新华网 · 2026-12-08 <a href="http://www.xinhuanet.com/politics/20261208/9186abf5756f4413a6b8446bdef0c969/c.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/6qRfDP281Gk/" alt="欧盟旗帜前的医疗器械认证文件" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">欧盟要取消器械证书五年一换，但心脏瓣膜这类还得单独复查</h4>
+                    <p class="column-item-summary">12 月 8 日，欧盟 27 国卫生部长就医疗器械和体外诊断法规修订达成共同立场。核心变化是取消证书每五年例行更新的义务，降低制造商的行政成本，改善产品供应，同时不放弃患者安全。这项例行更新源自 2017 年出台、2021 年全面实施的欧盟医疗器械法规，当年收紧审批之后，公告机构数量缩减、排队周期拉长，中高风险产品的认证周期明显变长，证书到期再复审又是新一轮排队。这次修订相当于把周期性复审这一环摘掉。但豁免是有边界的：人工心脏瓣膜等高风险产品在首次评估五年后仍需接受专项再评估，上市后监督机制一条没减。修订还专门处理了含人工智能系统的医疗器械，这一块恰恰最需要持续监督，因为模型会随数据更新而改变行为。这份共同立场是理事会层面的谈判授权，接下来要与欧洲议会协商。</p>
+                    <p class="column-item-source">来源：Estrella Digital · 2026-12-09 <a href="https://www.estrelladigital.es/sociedad/europa-prepara-reforma-evitar-escasez-protesis-otros-productos-sanitarios/20261209143749454872.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/k_0xvNc8hSw/" alt="长条会议桌与城市天际线的会议室" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">药监局局长会见 PhRMA 一行，说的是可执行、可预期的监管制度</h4>
+                    <p class="column-item-summary">12 月 8 日上午，国家药监局局长黄果在北京会见美国药品研究与制造企业协会（PhRMA）全球董事会主席戴福睿和全球首席执行官康瑞泽一行。PhRMA 代表的是美国主要的研究型制药企业，是中国创新药引进和对外授权两头都绕不开的一群公司。黄果的表态是，国家药监局正在加快建设适应产业发展规模、匹配创新研发需求、具有国际竞争力的现代化监管体系，进一步完善企业可执行、可预期的监管制度，鼓励支持全球制药企业将更多新药好药引入中国。戴福睿回应，中国是全球新药研发、生产、供应不可或缺的部分，PhRMA 成员企业将持续深化与中国的合作。康瑞泽表示 PhRMA 将持续支持中国药品监管国际化。时间点也值得看：会见前一天，副局长杨胜刚在浙江出席药品经营环节清源巩固提升行动总结会；11 月 27 日，杨胜还会见了中国欧盟商会主席彦辞。</p>
+                    <p class="column-item-source">来源：国家药监局 · 2026-12-08 <a href="https://www.nmpa.gov.cn/yaowen/ypjgyw/zhyw/20261208162125153.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">国家卫健委等三部门印发《综合医院中西医协同能力提升行动方案（2026—2030年）》，要求二级以上公立综合医院落实中医临床科室和中药房设置，三级医院设中医病区，到 2030 年底各省综合医院设中医临床科室比例达 98%。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">甘李药业 GZR4 注射液拟纳入优先审评，这是首个国产胰岛素周制剂，每周给药一次，III 期降糖效果优于甘精胰岛素 U100 和德谷胰岛素，与依柯胰岛素相当。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">数据</span>
+            <span class="breaking-news-text">新华网刊发国产药质量调查：截至 2026 年 7 月底，累计 1781 个品种通过或视同通过一致性评价，约占常用药物三分之二；参比制剂目录已发布 107 批、2916 个品种；国家药品抽检合格率从十三五的 97.75% 升至十四五的 99.4%。</span>
+            <span class="breaking-news-time">12-09</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">监管</span>
+            <span class="breaking-news-text">九洲药业子公司生产的艾多沙班片被上海暂停采购资格，原因是未在集采申报截止前提交知识产权承诺书，公司称对业绩影响有限。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">审批</span>
+            <span class="breaking-news-text">中国生物制药 LM-302（维特柯妥拜单抗）拟纳入突破性治疗，这是 CLDN18.2 ADC，联合吉西他滨一线治疗 CLDN18.2 阳性不可切除局部晚期或转移性胰腺癌。</span>
+            <span class="breaking-news-time">12-08</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">爱博医疗控股子公司的脱细胞真皮基质进入创新医疗器械特别审查程序，这是国内首创的海洋生物脱细胞基质产品。</span>
+            <span class="breaking-news-time">12-07</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">昆仑万维发布 SkyAudio，把语音、音乐、音效和环境声放进同一个模型，覆盖 74 种音频编辑功能，支持 400 多种语言和 26 种中文方言。</span>
+            <span class="breaking-news-time">12-09</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">苹果开源 FastFrames 视频生成模型家族，14B 和 1.3B 两个版本，480p 分辨率，目标是 50 毫秒以内的交互延迟，单卡 B200 上小模型实测 36 毫秒。</span>
+            <span class="breaking-news-time">12-09</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：AI 开始扫档案库了</strong></p>
+        <div class="insights-highlight">
+            Claude 找到这颗矮行星候选，真正值得注意的不是速度，是它翻的是什么。TESS 的影像、Pan-STARRS 的影像，全都是公开数据，最早那张躺了 16 年。<strong>发现的门槛从「有没有数据」变成了「有没有人去翻」。</strong>MIT 团队盲搜 8 年，找到 11 个海王星外天体和 8 个候选；Claude 5 小时，锁定同一个目标。两条路径的方法不同，结果收敛到同一点，说明这片数据里确实有东西，只是人力和时间不够。<br><br>把这件事迁到医疗上很直接。医院里积累的影像、病历、随访记录、真实世界数据，绝大多数处在「采集完了、存着、但没被系统翻过」的状态。过去翻不动是因为成本，一个队列研究要几年。如果翻档案的成本降到小时级，很多结论不需要新做试验，只需要把已有数据重新看一遍。<strong>问题会从「要不要再做一个研究」变成「我们手上的数据里还有什么没被看见」。</strong>
+        </div>
+
+        <p><strong>趋势二：减重药的竞争变成自己打自己</strong></p>
+        <div class="insights-highlight">
+            礼来这次头对头的对照组，是自己家的替尔泊肽。25.7% 对 20.3%，赢的是自家上一代。<strong>这不是常规的临床试验设计，是一种自我替代的节奏管理。</strong>GLP-1 这条线的竞争维度已经换了三次：最早比有没有药，后来比减重幅度，现在比能不能在头对头里赢自己的上一代。<br><br>对礼来，好处是下一代上市的路径更顺，医生和支付方都有明确的数据可以对照。代价是现有产品的生命周期被自己提前压缩，替尔泊肽上市没几年，就要面对自家产品的替代压力。<strong>对还在做跟随的企业，难处在于标杆移动的速度。</strong>按现在的迭代节奏，等到产品做出来，对标的对象已经不是当初立项时那一款了。窗口不是变窄，是边跑边挪。
+        </div>
+
+        <p><strong>趋势三：欧盟拆掉证书五年一换，但高风险的不放</strong></p>
+        <div class="insights-highlight">
+            欧盟这次修订，把医疗器械证书每五年例行更新的义务取消了。对制造商是实打实的成本下降：一次公告机构复审，要排队、要备料、要重新走一遍技术文档。<strong>但豁免是有边界的，人工心脏瓣膜这类高风险产品，首次评估五年后仍要专项再评估。</strong>上市后监督机制一条没减。<br><br>这个思路值得对照看。简化的是行政流程，不动的是技术审查和真实世界表现。修订还专门处理了含 AI 的医疗器械，这一块恰恰最需要持续监督，因为模型会随数据更新而改变行为，一次认证管五年的逻辑在这里本来就站不住。<strong>中国的注册证也是五年一续，方向同样是简化流程、分类加严。</strong>对做外资器械的人来说，往后比的不是谁拿证快，是谁能在整个产品生命周期里持续交出数据。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第234期 · 2026年12月10日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-10.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
