@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月13日</span>
+        <span>|</span>
+        <span>第237期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/edRORiPS6SE/" alt="医保工作会议现场风格的示意图，桌面摊开药品目录与结算单据，一侧屏幕显示影像审核界面" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">医保明年三件事：107 个新药进目录、缴费还是 400 元、AI 开始查假影像</h2>
+    <p class="headline-summary">
+        12 月 12 日，2026 年全国医疗保障工作会议在北京召开。会上公布的一组数字是：2026 年国家医保药品目录调整完成，新增 107 个品种，调出 34 个，新版基本医保目录内药品总数达到 3331 个。同一天披露的还有商保创新药目录——品种增至 28 个，另有 2 个原商保目录品种转入基本医保。
+    </p>
+    <p class="headline-summary">
+        这是“双目录”第一次真正咬合。国家医保局明确，在个人充分授权和确保数据安全的基础上，将为符合条件的商业健康保险产品提供医保商保同步结算服务，优先对纳入商保创新药目录的产品提供支持。职工医保个人账户的使用范围也会再扩一层：可以购买符合条件的商业健康保险。配套的两个数字是，34 万家定点医药机构已配备协议期内谈判药品，超 1700 家配备了商保创新药目录药品。
+    </p>
+    <p class="headline-summary">
+        缴费端没有再涨。2027 年居民医保个人缴费标准定为 400 元，在财政补助继续增长的同时，实现居民医保个人缴费最低标准三年不涨。支付端则动得更细：按病种付费 3.0 版定于 2027 年 3 月底落地执行，按病种分值付费（DIP）地区的特例单议比例从不超过出院总病例的 5‰ 上调到不超过 1%，2027 年逐步取消定点医药机构的医保服务质量保证金。医疗服务价格方面，近期要对儿科、康复、精神、老年医学等薄弱专科专门调整。
+    </p>
+    <p class="headline-summary">
+        真正值得留意的是监管那一侧。2027 年起，国家医保局将探索运用 AI 开展医保影像、病理、基因检测和检查检验的真实性抽查，原话是让“假人、假图、假结果无处遁形”；2027 年底，各统筹区要实现全域数据统筹基础上的超量开药事前提醒。这套打法的成绩单也一起给了：截至 11 月底检查定点医药机构 65 万家，追回医保基金 312 亿元，其中 107 亿元是机构自查自纠主动退回、占 34.2%；事前提醒系统接入基本全覆盖，提醒 1.9 亿次、涉及金额 335 亿元；用药品追溯码治理倒卖“回流药”，处理违法违规机构 6.2 万家，涉案金额超 30 亿元。
+    </p>
+    <p class="headline-source">
+        新华社 / 央视新闻
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/rP-7c7NIsV0/" alt="核磁共振扫描仪与屏幕上重建出的电影画面并列的示意图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Meta 用 263 小时核磁数据，把“看到了什么”重新画了出来</h4>
+                    <p class="column-item-summary">12 月 10 日，Meta 首席人工智能官汪滔宣布，超级智能实验室旗下 FAIR 的大脑与人工智能研究团队推出“大脑感知解码器”，仅凭人观看画面时的功能性核磁共振（fMRI）数据，就能重建其所看到的内容。他称这是“一次真正的突破”。
+
+训练数据没有另招志愿者，用的是此前公开的 Courtois NeuroMod 数据集：4 名参与者躺在 3T 扫描仪里看《老友记》前六季、《谍影重重 2》《华尔街之狼》《隐藏人物》和 BBC《生命》片段，视听素材超 60 小时，fMRI 记录 262.5 小时，人均约 65.6 小时。解码器搭在 Meta 前一天发布的通用大脑模型上，一次处理最长约 30 秒的全皮层信号，输出同长度的连续视频、音轨和对话转录，17 项评估指标里有 16 项优于 8 个专用单模态模型。
+
+Meta 自己把边界画得很清楚：只有大意没有像素，认不出人物身份，台词无法逐字对应；换个人就几乎完全失效，受试者得先躺几十小时建个人专属“密码本”；解的是正在看和听的外部刺激，不是私密想法、记忆或意图，也不具备实时能力。团队说的落地场景是病房——评估那些意识清醒却无法反应的患者还能感知多少外界。</p>
+                    <p class="column-item-source">界面新闻 / 红星新闻 <a href="https://www.sina.cn/news/detail/5375041941276092.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/-u6utBlzr8Y/" alt="交易所大厅电子屏与上市敲钟场景结合的示意图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Anthropic 上市一个月后，OpenAI 把 IPO 摆到了 2027 年初</h4>
+                    <p class="column-item-summary">12 月 12 日消息，知情人士称，在 Anthropic 11 月 19 日上市之后，OpenAI 对 2027 年上半年完成上市持乐观态度，并力争最早在 2027 年初。首席财务官 Sarah Friar 和总裁 Greg Brockman 此前都公开表示过，公司很可能在 2027 年的某个时候上市。
+
+募资规模和目标估值都还没定。一个约束是：OpenAI 可能需要超越最近一轮融资时的 1.25 万亿美元估值，才能满足现有投资者的预期。
+
+这条时间表要和另外两件事放在一起看。一是 OpenAI 正在完成新一轮融资，此前已经下调过融资和估值目标；二是 2026 年一整年，OpenAI 都在精简产品组合，告诉员工优先做能提升近期营收的事，而不是扩大用户群。产品节奏也在配合：一个月内连发两代旗舰模型，Plus、Pro、Business 额度提到 3 倍，API 价格按住不动。</p>
+                    <p class="column-item-source">界面新闻 <a href="https://36kr.com/p/4108550207473416" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Qg-Bv9FyiWg/" alt="视频时间轴被拉长的抽象示意图，画面帧沿时间轴铺开" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">可灵把单条视频拉到 45 秒，同一天把公司改成了股份公司</h4>
+                    <p class="column-item-summary">12 月 11 日，《科创板日报》从多位参与内测的创作者处获悉，可灵 AI 全新 4.5 preview 模型已启动超前内测，支持单次直出 45 秒画面，在大动作表现、角色及空间理解上表现突出，或将于近期上线。此前 Kling 4.0 原生单次生成是 30 秒，字节 Seedance 2.5 也停在 30 秒。
+
+同一天，运营主体北京可灵智能科技有限公司完成工商变更，名称改为北京可灵智能科技股份有限公司，类型由港澳台投资的有限责任公司变为未上市股份公司。
+
+资本侧的账也基本走完。10 月 30 日快手公告本轮增资交割完成，投资者实际支付约 198.02 亿元，比 204.47 亿元上限缩减约 6.45 亿元——差额来自中东资方 bluefive 旗下两个主体未按期缴款退出，由金蝶软件（中国）、沐曦数智、共青城君可等承接。交割后快手通过 Lucky Labs 持有 66.68% 股权和 52.45% 表决权，投后估值约 180 亿美元。融资协议设了 IPO 约束：若未能在 2031 年 10 月 30 日前完成 IPO，投资方有权要求按年化 8% 单利回购股权。此前消息称可灵已选定中金、高盛、瑞银任香港 IPO 承销商，计划最早 2027 年赴港，募资不低于 10 亿美元，官方未确认。
+
+竞争同周压过来。12 月 8 日阿里发布 HappyWan，称是全球首个可一次性生成 45 秒视频的模型，支持 70 个全模态参考（50 张图片、10 段视频、10 段音频）；字节 Seedance 被曝先推 2.6 版本应战，同样对标 45 秒。</p>
+                    <p class="column-item-source">科创板日报 / 财联社 <a href="http://m.toutiao.com/group/7718032755468010019/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/jWXlYdkHMf0/" alt="量子光路与密钥符号交织的抽象示意图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">潘建伟：连“后量子密码”这个备选方案，地基也在松动</h4>
+                    <p class="column-item-summary">12 月 12 日，中国科学院院士潘建伟在 2026 量子科技和产业大会上作《量子信息与量子网络的现状与展望》主旨报告。他给出的判断比“量子计算威胁现有密码”更进一步：人工智能的发展不仅正对现行密码体系构成实质性威胁，也正在动摇后量子密码（PQC）的理论基础。
+
+依据是 11 月底 Anthropic 发布的一种新型量子算法，可在理论上更快求解 PQC 主要标准所依赖的部分数学问题。潘建伟的说法是，PQC 的安全根基存在不确定性。12 月初，OpenAI 与 Anthropic 还分别独立发现部分现有加密技术底层数学中长期存在的弱点。
+
+他的建议是尽早部署向抗量子计算的密码体系迁移，走量子保密通信与 PQC 的混合技术路线。理由是量子保密通信是迄今唯一达到“信息论可证”安全的通信方式——安全性由物理原理保证，不依赖对攻击者计算能力的假设。
+
+时间表方面，今年 10 月的一次小型闭门研讨会上，与会学者形成共识：2030 年有望实现规模化量子纠错，2035 年有望实现容错通用量子计算机，对现行公钥密码构成实质性威胁。同一天，北京量子信息科学研究院等单位披露在北京实地光纤网络中构建了长距离全连接相干量子通信网络，三个异地用户之间可两两同时生成安全密钥，密钥生成速率比此前同类网络提升超过三个数量级，链路拓展到 440 公里以上。</p>
+                    <p class="column-item-source">上海证券报 / IT之家 <a href="https://view.inews.qq.com/k/20261212A0DQSU00?no-redirect=1" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/oEq4A7glBgk/" alt="大型医疗影像设备与股权结构图结合的示意图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">西门子把手里 34.1% 的西门子医疗股份，全分给了股东</h4>
+                    <p class="column-item-summary">当地时间 12 月 10 日，西门子集团与西门子医疗联合发布公告，宣布双方正式签署分拆及转让协议，两家公司的管理委员会及监事会均已通过相关决议，分拆预计于 2027 年 4 月 30 日生效。
+
+方案是：西门子将直接向其股东分派所持西门子医疗 34.1% 的股份，股东每持有两股西门子股票，可获得一股西门子医疗股票。
+
+西门子的说法是，分拆旨在让两家公司分别聚焦核心业务。西门子医疗将专注于医疗技术及服务，重点应对心血管疾病、中风和癌症等非传染性疾病，并扩大现代医疗服务的可及性。
+
+对器械行业来说，这意味着全球影像与放疗巨头之一将彻底脱离工业母体，独立面对资本市场对医疗资产的估值逻辑。分拆完成后，西门子医疗不再有工业集团的交叉补贴，财报要独立经受医疗器械行业毛利与研发投入周期的检验。</p>
+                    <p class="column-item-source">新浪财经 <a href="http://m.toutiao.com/group/7717970433613562403/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/lJKkuGNeHMI/" alt="医生与 AI 界面并列的诊室场景示意图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">上海一批“超级医生”上岗了，但出事之后该找谁还没答案</h4>
+                    <p class="column-item-summary">12 月 13 日，上观新闻刊出“AI 浪潮之思”系列第二篇，把医疗人机协同的三条边界摊开讲。
+
+决策边界：上海近两年落地一批专科化“超级医生”——葛均波院士团队的“观心”智能体，在标准化病人演示中结合肺部 CT、右心导管、超声心动图和基因检测，给出遗传性出血性毛细血管扩张症Ⅱ型的诊断；红房子医院、儿科医院、龙华医院也分别发布了妇产科、儿童脑健康、中医方证方向的垂直大模型。专家反复强调的仍是同一句：AI 是辅助，决策权在人类手里。张文宏的说法是，医生经过专业训练，具备识别 AI 幻觉的鉴别能力。
+
+责任边界：文中举了两起美国案例——一人持续用 GPT-4o 咨询头晕，AI 后期省略就医提示、持续淡化风险，最终因大面积肺栓塞入院；另一人用 ChatGPT 自诊深静脉血栓后从不受监管的网店买华法林自行服用，8 个月不监测，因硬膜外血肿导致截瘫。按我国现行法律，AI 不具备承担医疗责任的主体资格，真人医生仍是担责方；但 AI 错误隐蔽、或医生过度依赖而未发现时，责任就落进灰色地带。2026 年 9 月世卫组织的《人工智能相关健康研究：伦理审查与监管》报告，点的也是透明度、偏倚、公平性、问责制这几个短板。
+
+伦理边界：金山医院落地全国首个“人机协同”上门诊疗场景，AI 机器人“金小医”跟护士一起上门，包揽消杀、宣教、物资收纳；上海老年医学中心上线“银龄智护”，把两三小时的老年综合评估压缩成聊天式交互。但医生强调，AI 擅长的是信息采集和规模化复制，专业判断的权重没有下降。</p>
+                    <p class="column-item-source">上观新闻 <a href="http://m.toutiao.com/group/7718564893905797686/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/R4pkta-79CI/" alt="血管内球囊导管与钙化斑块被击碎的医学示意图" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">史赛克花 8.35 亿美元买来的冲击波技术，拿到了 FDA 许可</h4>
+                    <p class="column-item-summary">2026 年 12 月 10 日，史赛克宣布其 Amplified IVL 外周血管内冲击波碎石系统获 FDA 510(k) 许可。这套技术来自今年 4 月以最高 8.35 亿美元对 Amplitude Vascular Systems 的收购，原名 Pulse IVL，收购前已在 POWER 试验中评估用于股浅动脉和腘动脉狭窄病变。
+
+技术上它走的是另一条路：把加压二氧化碳转化为高频液压压力波，击碎阻塞动脉里的硬钙化，而不是靠内置金属电极放电。这解决了电液压方案里电极占位导致导管柔顺性受限的问题，更适合下肢外周动脉这类走行弯曲的血管。
+
+对手是强生旗下的 Shockwave。强生在 2024 年 6 月以 131 亿美元收购了这家公司，是这个赛道的先发者。波士顿科学去年收购了 Bolt Medical 剩余股份，雅培也在做冠脉 IVL 系统的研究。
+
+拿到许可后，史赛克在外周血管的组合覆盖了钙化修饰、动脉取栓和深静脉动脉化三块。冲击波碎石这个方向的特别之处在于，它不是靠算法或软件迭代赢，而是靠底层物理路径的替换。</p>
+                    <p class="column-item-source">Medical Device Network / Stryker <a href="https://www.medicaldevice-network.com/news/stryker-snags-fda-clearance-for-peripheral-ivl-system/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/7W_fSEg3l_A/" alt="经导管主动脉瓣膜植入手术的示意场景" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">国产瓣膜在沙特做了台 20.5 毫米瓣环的手术</h4>
+                    <p class="column-item-summary">2026 年 12 月，沙特阿拉伯布赖代的 Qassim University Medical City 完成一例高难度 TAVR 手术，患者是 76 岁女性，瓣环直径仅 20.5 毫米，属于器械选择极困难的“小瓣环”病例。植入的是上海心泰医疗旗下的 ScienCrown 经导管植入式主动脉瓣膜系统（型号 TF23），这是该产品在沙特上市后的首例商业临床应用。
+
+小瓣环的临床难题有两个：一是患者-瓣膜不匹配，二是锚定不稳。ScienCrown 的应对是直筒型环上瓣结构以增大有效瓣口面积；全释放、全回收设计让术者可以在脱钩前重新定位，规避冠脉风险；短瓣架设计则降低对冠脉开口的遮挡，为后续介入保留通路。
+
+这个产品 2024 年 9 月获国家药监局批准上市，2025 年 4 月在智利完成海外首批植入，2026 年 11 月在伊拉克完成中东地区首批植入。对国产创新器械来说，能在极限解剖条件下完成植入，比进入多少个国家更能说明问题——它证明的不是价格优势，是复杂病例里的可用性。</p>
+                    <p class="column-item-source">动脉网 / 心泰医疗 <a href="https://www.vbdata.cn/intelAuthor" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">医保</span>
+            <span class="breaking-news-text">第三批参照药预沟通药品公示，共 24 个品种，其中 1 类治疗用生物制品 12 个、化药 1 类 9 个、中药 1 类 3 个，另有 CAR-T、胰岛素类似物、GLP-1 各 1 个</span>
+            <span class="breaking-news-time">12-10</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">爱博医疗子公司烟台德胜的海洋生物脱细胞真皮基质进入国家药监局创新医疗器械特别审查程序，为国内首创海洋源人工真皮，瞄准糖尿病足等慢性难愈合创面</span>
+            <span class="breaking-news-time">12-10</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">美国无创超声碎石公司 SonoMotion 完成 7600 万美元 D 轮，MVM Partners 领投，资金用于在美推广已获 FDA 批准的 Break Wave 碎石与 Stone Clear 排石系统</span>
+            <span class="breaking-news-time">12-10</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">医疗AI</span>
+            <span class="breaking-news-text">Oura 智能戒指获最高 200 万美元联邦资助，验证用心率、心率变异性（HRV）、体温、呼吸频率构建连续心衰预测指数，计划 12 个月入组最多 400 名患者</span>
+            <span class="breaking-news-time">12-10</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">OpenAI 推迟首款消费级硬件，从原计划 2026 年延后至 2027 年，未披露具体产品形态</span>
+            <span class="breaking-news-time">12-12</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">英伟达告诉美国国会，将停止直接向区域云服务提供商销售芯片</span>
+            <span class="breaking-news-time">12-12</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">博通上调 2027 财年 AI 芯片收入预期至 1250 亿美元</span>
+            <span class="breaking-news-time">12-12</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">Anthropic CEO 阿莫迪在 CBS《60 分钟》采访中称黄仁勋、扎克伯格这类领导者不懂 AI，习惯用传统软件工程思维看待 AI 安全，完整版 12 月 13 日播出</span>
+            <span class="breaking-news-time">12-11</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：双目录真正连起来之后，医保开始做“分层支付”的设计</strong></p>
+        <div class="insights-highlight">
+            这次会议最容易被“107 个新药”盖过去的一句，是“2 个原商保创新药目录品种转入基本医保”。它意味着两个目录之间不只是并列关系，还有通道。
+
+把三件事串起来看：基本医保目录 3331 个品种保基本；商保创新药目录 28 个品种接住高价创新药；职工医保个人账户可以购买符合条件的商业健康保险；在此基础上提供医保商保同步结算。这是一条从保基本到补充层的完整支付链条，而医保局坐在链条的枢纽位置上。
+
+对药企来说，准入策略要重写。过去是“进不进医保目录”的二选一，现在是“先进商保目录、再转基本医保”的路径设计——转入通道一旦稳定，商保目录就变成了创新药的过渡层，而不是终点。
+
+对医院来说，压力在结算端。同步结算要求数据打通和授权机制，这既是效率，也是一次数据治理能力的筛选。
+        </div>
+
+        <p><strong>趋势二：上海这批“超级医生”落地之后，缺的不是模型，是问责</strong></p>
+        <div class="insights-highlight">
+            上观那篇报道里最有价值的信息，不是“观心”诊断出了罕见病，而是那句“AI 尚不具备承担医疗责任的主体资格，真人医生仍是担责方”。
+
+这句话在 AI 能力弱的时候是保护，在 AI 能力强的时候就成了风险。当一个专科模型的判断接近甚至超过低年资医生，把责任全部压在签字的那位医生身上，等于要求他为一件自己未必理解的过程背书。医生过度依赖 AI 而没发现错误，责任算谁的——这个灰色地带目前没有答案。
+
+对比一下监管动作的时间线：欧盟 2024 年把医疗 AI 列为高风险系统，要求可解释性和事故报告；世卫组织 2026 年 9 月才发伦理审查与监管报告。而产品落地的速度，已经跑在前面。
+
+一个可操作的方向是把“人在回路”从口号变成流程节点：AI 输出必须给出可核验的依据链，医生的采纳动作必须留痕。这样至少事后能分清是模型的错、流程的错，还是判断的错。
+        </div>
+
+        <p><strong>趋势三：抗量子迁移这件事，时间表比想象中紧</strong></p>
+        <div class="insights-highlight">
+            把几个时间点排一下：谷歌将于 2029 年完成向后量子密码技术迁移；学界共识是 2035 年有望实现容错通用量子计算机；而 Anthropic 11 月底的新型量子算法，已经开始啃 PQC 标准所依赖的数学问题。
+
+这里暴露的是一个结构性矛盾：密码迁移的周期以十年计——要改算法、换证书、升级固件、改造存量设备，还要保证迁移期间新旧体系并行不出漏洞；而威胁的时间点也在十年内。中间几乎没有缓冲。
+
+潘建伟提“混合技术路线”，指的正是过渡期的现实：不能等量子计算机成熟了再一次性切换，只能在现有体系里逐步嵌入抗量子算法，用混合模式扛过中间这段。他把量子保密通信放进来，是因为它的安全性由物理原理保证，不依赖数学假设——而数学假设恰恰是现在被 AI 动摇的那一层。
+
+容易被忽略的一点是，瓶颈不在算法标准，而在存量基础设施。医疗设备、工业控制系统、车规芯片这类生命周期超过十年的硬件，才是迁移中最难啃的部分。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第237期 · 2026年12月13日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-13.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
