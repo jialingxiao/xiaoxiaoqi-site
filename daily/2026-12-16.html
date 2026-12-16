@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月16日</span>
+        <span>|</span>
+        <span>第240期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/1NZwxmjcOvg/" alt="FDA 批准首个多癌种血液筛查" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">一管血筛 100 种癌症，FDA 批了，但三分之二漏检</h2>
+    <p class="headline-summary">
+        12 月 15 日，美国 FDA 批准 Grail 公司的 Galleri，成为全球首个获 FDA 批准的多癌种检测血液测试。处方检测，适用于 50 岁及以上、尚未因疑似癌症接受诊断评估的成年人。走的是 PMA 路径，FDA 对高风险医疗器械最严格的审查程序。一次抽血，用新一代测序找游离 DNA 上的甲基化特征；检出信号时还能预测癌症可能来自哪个器官，给后续检查指路。
+    </p>
+    <p class="headline-summary">
+        数据摊开看。两项大型研究：PATHFINDER 2 在美加招募约 3.5 万人，12 个月敏感性 35%、特异性 99.85%、阳性预测值 77%、假阳性率 0.15%；NHS-Galleri 在英国招募超 14 万人，敏感性 31.6%、特异性 99.74%、假阳性率 0.26%。也就是说，研究期间确诊的癌症里约三分之二没被它查出来。敏感性还随分期上升，晚期比早期更容易检出。PATHFINDER 2 里被检出的癌症，49% 在 I-II 期、69% 在 I-III 期，其中 82% 接受了根治性治疗。
+    </p>
+    <p class="headline-summary">
+        争议在能不能救命。NHS-Galleri 三年随访显示，III 期和 IV 期合并计算，做检测组和对照组没有差异；单独看 IV 期，做检测的组更少，英国方面说 12 种高致死癌症的 IV 期确诊率降了 26%，但这不是主要终点。FDA 顾问委员会 9 月以 7 比 2、1 票弃权认为获益大于风险，同时承认缺乏降低死亡率的证据；FDA 在批准措辞里也没把它叫 early detection，只叫 multicancer detection。美国国家癌症研究所所长 Anthony Letai 和癌症预防部门主任 Philip Castle 都说，自己个人目前不打算做这个检测。
+    </p>
+    <p class="headline-summary">
+        商业侧是另一套逻辑。Galleri 从 2021 年就通过实验室自建项目的监管通道在卖，累计约 65 万份，多数自费，价格 949 美元。拿到批文当天 Grail 把自费价降到 799 美元。2026 年指引：检测量至少 23.9 万份、同比增至少 28.5%，但筛查营收只增至少 15%，量增价跌的剪刀差。Medicare 的实质性覆盖要等到 2028 或 2029 年初。批文落地当天 Grail 股价尾盘跌超 11%。
+    </p>
+    <p class="headline-source">
+        华尔街见闻 / FDA
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/O4vNN1p-Nrw/" alt="AI 工具 13 小时攻破 81 台美国政府服务器" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">13 小时，81 台美国政府服务器，干这活的是个 AI</h4>
+                    <p class="column-item-summary">12 月 9 日到 10 日，不到 13 个小时，一个说中文的攻击者在 81 台美国政府服务器上装了 web-shell 后门，其中 31 台拿到了系统级控制。安全公司 Infrawatch 的结论是，这活是一个叫 ARTEX 的 AI 渗透测试框架干的。受影响的是 65 个政府实体：7 个联邦机构、3 个联邦法院、10 个州机构、45 个市政府。漏洞是微软 IIS 上的 NemesIIS（CVE-2026-142748），CVSS 评分 9.8，不用凭据就能远程执行任意代码。微软 12 月 8 日发了紧急补丁，几个小时后野外利用就开始了。ARTEX 在那 13 小时里执行了至少 928 个任务，平均每分钟超过一个；攻击者在公开 PoC 基础上搭了 exploit harness，里面塞了 23 个变体专门绕防火墙和负载均衡。安全公司能发现这次攻击，是因为攻击者把自己的 ARTEX 系统暴露在了公网上。后果还在扩散：截至 12 月 11 日，Censys 扫到 554,431 个未打补丁的 ASP.NET 服务还挂在网上；到 12 月 12 日，Huntress 已确认至少 3,395 台服务器、3,066 个组织被利用。研究者 Anurag Sen 说，.gov 域内至少 1,800 台服务器还没打补丁，包括警察和 911 系统、紧急警报控制台、儿童抚养和健康门户、水质平台，还有数百个政府邮件服务器。</p>
+                    <p class="column-item-source">TechRadar / Infrawatch <a href="https://www.techradar.com/pro/security/attackers-use-artex-to-crack-microsoft-iis-zero-day-and-access-us-government-servers" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/SNyHVgNzxI8/" alt="Perplexity 估值达 350 亿美元，英伟达参投" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Perplexity 估值 350 亿美元，英伟达也投了</h4>
+                    <p class="column-item-summary">12 月 14 日，Perplexity CEO Aravind Srinivas 在 LinkedIn 上披露，公司完成新一轮融资，估值 350 亿美元，英伟达大力支持，具体融资金额和持股都没公开。上一轮是 2025 年 9 月的 200 亿美元，15 个月涨了 75%。Srinivas 给的重点不是估值，是结构变化：企业客户现在贡献 48% 的收入，财富 100 强里有 52 家在用；收入同比增 4.5 倍，现金消耗降了 47%，毛利率提升 19 个百分点，超过一半收入按用量计费。今年公司处理了超过一千万亿个 token，其中 74% 用在 Computer 和 Teammates 这两个产品的 agent 任务上。也就是说，这家公司从 AI 搜索转身成了企业 agent 供应商，收入结构跟着换了。这轮融资是在消费级 AI 浏览器热度降温的背景下完成的，资本还在往企业 agent 涌。要注意这些数字都是 CEO 自己披露的，未经审计。Srinivas 此前说过计划 2028 年 IPO，这一轮英伟达入股，把它的位置从挑战谷歌的搜索新秀，挪到了算力方盟友那一侧。</p>
+                    <p class="column-item-source">CXO Digitalpulse <a href="https://www.cxodigitalpulse.com/perplexity-reaches-35-billion-valuation-as-nvidia-backs-funding-round-accelerating-its-shift-towards-enterprise-ai-agents/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/ENsI7Wj7Nuk/" alt="Mistral 完成 30 亿欧元融资，估值约 210 亿欧元" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Mistral 拿了 30 亿欧元，欧洲要自己养一个前沿模型</h4>
+                    <p class="column-item-summary">12 月 15 日，法国 Mistral AI 完成 30 亿欧元 D 轮融资，投后估值超 210 亿欧元，创下欧洲科技公司融资纪录。领投方是三星电子，Scaleup Europe Fund 和 PSG Equity 联合领投。钱投向三块：前沿模型研究、算力基础设施扩张、加速商业化。Mistral 2023 年成立，主打主权 AI 和开源权重路线，2025 年 9 月 ASML 投 13 亿欧元拿下 11% 股份时估值约 117 亿欧元，一年多涨了近一倍。这次三星入局意味深长——欧洲的 AI 旗舰拿亚洲硬件巨头的钱，去撑一个不依赖美国闭源模型的叙事。同一时间，Mistral 和欧洲核子研究中心 CERN 签了战略合作意向书，要做一个对撞机物理的基础模型。CEO Arthur Mensch 对路透说新模型在某些方面超过中国模型，但没给具体对比和基准。欧洲在算力和资本上都拼不过美国和中国，能拼的是数据留在境内这件事：用监管确定性换市场份额。</p>
+                    <p class="column-item-source">TechShots / IT之家 <a href="https://www.techshotsapp.com/artificial-intelligence/mistral-secures-3-billion-in-major-boost-for-europes-ai-ambitions" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/YiEibFWKRxk/" alt="韩国发布免费公共 AI 服务 AI for All" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">韩国政府发了套免费 AI，能办证明、订火车票、查福利</h4>
+                    <p class="column-item-summary">12 月 15 日上午 10 点，韩国科学技术信息通信部联合 SK 电讯、KT、Kakao 推出的「全民 AI」（AI for All）正式上线，三家各出一个智能体：SK 电讯的 A.ll、KT 的 eeumcube、Kakao 的 Dr.TalkTalk。入口铺得很开——应用、网页、电话、短信、KakaoTalk、电视都能唤起，不用装新 App，也不用付费。能办的事也不只是聊天：经用户确认和身份核验后，可以代打电话、办公共证明、订 KTX 火车票、查自己能领哪些福利、预约公共设施。政府 2027 年预算为此安排了约 2500 亿韩元，其中 1700 亿用于 GPU 算力。李在明在视频致辞里说，要让这套东西长成能走向国际市场的产品；他还提了个「数据分红」构想，认为民众用 AI 产生的数据有价值，应该给使用者回报。上线首日不太顺利，KT 和 Kakao 的服务都出现了暂时性故障。韩国科学技术信息通信部 7 月的数据是，2300 万人用过生成式 AI，多数用的是境外免费平台。</p>
+                    <p class="column-item-source">财联社 / 韩国科学技术信息通信部 <a href="http://m.toutiao.com/group/7719102990506672680/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/xKC_2ZDrU1s/" alt="杭州数智医脑 190 万人加了家庭医生好友" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">杭州把家庭医生装进了微信，190 万人加了它好友</h4>
+                    <p class="column-item-summary">12 月 15 日《杭州日报》报道了杭州这套数智医脑的进展。最具体的是家医有约：贯通互联网医院、双向转诊、门诊诊疗等十余项业务平台，居民在微信里发消息，医生端能结合居民授权的健康档案、用药记录和上次随访记录回应。全市已有 190 万人与家庭医生成为好友，互动消息 8246 万条；仅西湖区就为超 40 万居民提供线上服务，日均咨询超 3.1 万条。平台累计上门服务超 3.5 万人次，今年线上加线下服务签约居民 490.67 万人，建立家庭病床超 1 万张。市级平台还接入了杭小育这类应用：42 万多名儿童做了居家发育自查，筛出 2.7 万多名发育风险儿童，确诊孤独症 496 例，平均确诊月龄从 47 个月提前到 43 个月。另一条线是早筛：脊柱侧弯多模态筛查大模型让老师拍几张背部照片就能秒级初筛，可疑的孩子再做 DR，AI 自动标注、测算角度、输出分级报告，测算耗时不到人工的十分之一；余杭区 CT+AI 一扫多筛做一次常规 CT 同步完成多癌种初筛，已完成影像预审 23.8 万人次，确诊恶性肿瘤及危重疾病 272 例。今年 10 月 20 日，国家发改委公布首批 136 项国家层面标志性重大应用场景，杭州城市级智慧普惠医疗一体化示范项目入列。</p>
+                    <p class="column-item-source">杭州日报 / 健康杭州 <a href="http://m.toutiao.com/group/7719553058477097526/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Fp9yySNkLRQ/" alt="美国六成医院用 AI 处理账单和理赔" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">美国六成医院用 AI 做账单，不是做诊断</h4>
+                    <p class="column-item-summary">KFF 12 月 15 日发布的报告显示，2025 年约六成受访美国医院用 AI 处理账单和保险理赔。具体用途：超过一半用 AI 自动化账单流程，45% 用来生成账单代码，30% 用来起草预授权申请。用 Epic 电子病历系统的医院，使用率是其他厂商的两倍多——这和此前 Epic 用户 AI 采纳率更高的研究一致。非营利医院、300 床以上、Medicaid 占比高的医院用得更多，部分原因是这些医院更可能用 Epic。90% 的受访医院在考虑把 AI 用于收入周期管理，三分之二在试点。争议在成本端：保险公司联盟 BCBS 的研究发现，2023 到 2025 年医院越来越多把就诊编码成更复杂的病例，多产生了近 10 亿美元的医疗支出，而实际提供的治疗并没有相应增加。医院和账单厂商的说法是，AI 编码让他们更准确地为已经提供的服务计费。CMS 局长 Mehmet Oz 9 月在一个活动上说，AI 对医疗成本的推升只是暂时现象，技术最终会把医院推向按结果付费的模式。</p>
+                    <p class="column-item-source">Healthcare Dive / KFF <a href="https://www.healthcaredive.com/news/most-hospitals-use-ai-for-billing-sparking-questions-about-healthcare-cost/877371/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/MSxfxsSbvEg/" alt="Rhythm AI 房颤标测软件获 FDA 许可" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">AI 标测房颤，采数据的时间从 30 秒压到 3 秒</h4>
+                    <p class="column-item-summary">12 月 15 日，英国公司 Rhythm AI 宣布其 STAR Mapping System 最新版本 1.9 获 FDA 510(k) 许可，商品名 STAR Artemis。这套软件在房颤消融手术中读心内多极电图的 3D 解剖与电学标测图，帮电生理医生定位房颤的驱动灶。约三分之一患者消融后需要二次手术，这类复发手术里医生常常要把目光放到肺静脉之外，STAR Artemis 针对的就是复杂心房图的解读。两个新功能：Fast Mapping 让系统动态判断需要采多久数据，节律更规整或已足够判定重复激动模式时，采集时间可从默认 30 秒压到最少 3 秒；RPA Grouping 自动在地图上标记 STARburst 模式的激动区域。它兼容雅培 EnSite X 和强生 CARTO 3 两个主流标测平台，医院不用换工作流就能用。有限上市已经开始，2027 年扩大在美国的推广。</p>
+                    <p class="column-item-source">PR Newswire / Rhythm AI <a href="https://www.morningstar.com/news/pr-newswire/20261215cg20206/rhythm-ai-announces-fda-clearance-for-star-artemis-mapping-system" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/SP1MCacLRaA/" alt="HighLife 完成 8000 万欧元融资推进 TMVR" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">巴黎这家做二尖瓣置换的公司，拿了 8000 万欧元</h4>
+                    <p class="column-item-summary">12 月 15 日，巴黎的 HighLife SAS 宣布完成超 9000 万美元、即 8000 万欧元融资，由 Andera Partners、Sofinnova Partners、Supernova Invest 和 Mérieux Equity Partners 联合领投，欧洲投资银行、BNP Paribas Développement、Capricorn Partners 等新投资方加入。钱用在两处：加速欧洲的商业扩张，推进美国的临床研究。HighLife 做经导管二尖瓣置换，系统由两部分组成——牛心包瓣膜，加一个放在自体二尖瓣下方的环，模拟外科成形环加瓣膜的金标准。今年它拿到了 TMVR 系统的 CE 认证并在欧洲开始商业化，7 月第二代 Clarity 瓣膜也拿了 CE，专门针对 TMVR 推广的最大障碍，也就是左室流出道梗阻风险。适应证是症状性中重度或重度二尖瓣反流、且被多学科团队判定不适合外科修复置换和经导管缘对缘修复的成人患者。这类病人的现实是，没有别的选项。</p>
+                    <p class="column-item-source">Medical Product Outsourcing <a href="https://www.mpo-mag.com/breaking-news/highlife-attracts-funding-for-its-pivotal-study-and-european-expansion/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">医疗</span>
+            <span class="breaking-news-text">国家药监局 12 月 15 日批准血管内超声治疗设备和一次性使用外周血管内超声导管上市，两个产品均为创新医疗器械，配合用于外周血管腔内影像与治疗</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">医疗</span>
+            <span class="breaking-news-text">国家药监局 12 月 15 日批准光固化创面敷料上市，为创新医疗器械，用于创面覆盖与保护</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">医疗</span>
+            <span class="breaking-news-text">威高骨科拟以约 5.58 亿元自有资金收购上海瑞邦 85% 股权，交易完成后上海瑞邦成为其控股子公司</span>
+            <span class="breaking-news-time">12-14</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">医疗</span>
+            <span class="breaking-news-text">百利天恒 HER2-ADC 新药 T-Bren 针对铂耐药复发上皮性卵巢癌等适应症，正式纳入突破性治疗品种名单</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">腾讯混元发布语音识别模型 Hy ASR 3.0，支持官话、粤语、闽语、吴语、客家话、湘语、晋语、赣语、徽语九大汉语方言区，官话再覆盖八个次片区</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">海光信息发布深算四号 DCU-4G 及配套超节点方案，采用多芯粒架构扩展显存容量与带宽，支持预填充与解码分离部署，已向重点客户送样验证</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">ClickHouse 完成 5 亿美元 E 轮融资，估值从 1 月的 150 亿美元升至 250 亿美元，客户超 5000 家</span>
+            <span class="breaking-news-time">12-14</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">AI</span>
+            <span class="breaking-news-text">德意志银行研报警告，AI 产业的核心约束很快将从芯片供应转向数据中心容量供给，基础设施搭建速度将决定整个产业的扩张上限</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：早筛的真正门槛不在检测，在检测之后</strong></p>
+        <div class="insights-highlight">
+            一项筛查技术的价值，不取决于它能不能发现问题，取决于发现之后有没有路径。Galleri 的数据把这个道理摊得很清楚：敏感性 35%，三分之二漏检；NHS 试验三年随访，III 期和 IV 期合并看没有差异；假阴性会让一部分人产生虚假安全感，从而放弃乳腺钼靶和肠镜这些已被证明有效的常规筛查；Medicare 的实质性覆盖要等到 2028 或 2029 年初。也就是说，即使技术、监管、支付三道门都开了，最后一公里的诊疗链条仍然是空的——检出阳性之后做什么检查、找谁看、费用谁出，这套东西没有跟着一起建起来。NCI 两位官员说个人不打算做这个检测，不是否定技术，是在说证据链还差一环：更早发现不等于活得更久。这个判断对国内的多癌种早筛领域同样适用，检测端的进展往往跑在支付端和诊疗端前面。
+        </div>
+
+        <p><strong>趋势二：AI 攻击把 13 小时打 81 个目标变成了常规操作</strong></p>
+        <div class="insights-highlight">
+            这次事件真正的变化不是漏洞有多严重，CVSS 9.8 的漏洞每年都有，是攻击的节奏变了。13 小时、81 台服务器、31 台系统级控制、928 个任务、平均每分钟一个。这个密度靠人做不到，ARTEX 把探测、利用、植入、取密钥整条链路自动化了，还在公开 PoC 上叠了 23 个变体专门绕防火墙和负载均衡。攻防的不对称从谁的人多变成了谁的算力便宜。更值得注意的两个细节：安全公司能发现这次攻击，是因为攻击者把 ARTEX 系统暴露在了公网上；而防守方这边，事发四天后还有 55 万个未打补丁的 ASP.NET 服务挂在网上。进攻方已经在用 agent 并行作业，防守方还在靠人一个个打补丁，这个速度差才是真问题。补丁发出来到被大规模利用之间，现在只剩几个小时。
+        </div>
+
+        <p><strong>趋势三：医院用 AI 最多的场景是账单，不是诊断</strong></p>
+        <div class="insights-highlight">
+            KFF 这份报告最有信息量的地方，是它排出了医院用 AI 的真实优先级。六成医院用 AI 处理账单和理赔，45% 生成账单代码，30% 起草预授权申请，这些都不碰临床判断，只碰钱。原因不难理解：账单和理赔是规则明确、结果可量化、出错可以回溯的场景，正好是当前 AI 最擅长的；而诊断要承担后果，没人愿意先在这里冒险。副作用已经出现：BCBS 说 2023 到 2025 年医院把就诊编码成更复杂病例，多产生近 10 亿美元支出，而实际治疗量没有相应增加。AI 编码让计费更准确了，但准确的方向是往上。CMS 局长说这只是暂时现象，技术最终会推动按结果付费。这个判断能不能成立，取决于支付方有没有能力识别 AI 辅助的编码膨胀——如果识别不了，AI 在医疗里跑得最快的这条线，跑的方向可能是成本上升。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第240期 · 2026年12月16日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-16.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
