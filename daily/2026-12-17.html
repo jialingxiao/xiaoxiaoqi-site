@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月17日</span>
+        <span>|</span>
+        <span>第241期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/F9UHOlsgpE0/" alt="OpenAI 自研芯片 Jalapeño 每瓦性能超英伟达 17 倍" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">OpenAI 自己造的芯片，在英伟达最强指标上赢了 17 倍</h2>
+    <p class="headline-summary">
+        12 月 15 日，半导体研究机构 SemiAnalysis 在 InferenceX 平台上放出了 OpenAI 首款自研推理芯片 Jalapeño 的 AgentX 成绩。在运行 Meta 开源模型 Muse Spark 816B、FP4 精度、P90 端到端延迟都约 4.4 秒的条件下，Jalapeño 每兆瓦供电能跑 2210 万个 token，英伟达 Vera Rubin NVL72 是 129 万个，差了 17.1 倍。这是 OpenAI 第一次把自研芯片送进智能体推理这个最贴近真实生产的场景，而且跑的还不是自家 GPT，是 Meta 的模型，通用性也是它想证明的一件事。
+    </p>
+    <p class="headline-summary">
+        这个数字的算法值得说清楚。AgentX 测的不是单芯片算力，是整座数据中心每兆瓦电力能产出多少 token，制冷和网络都算进去。每颗 Jalapeño 功耗 1.125 千瓦，Vera Rubin 是 3.3 千瓦，三颗 Jalapeño 才顶一颗 Rubin 的电。同样一度电，能装的 Jalapeño 数量接近 Rubin 的三倍。黄仁勋在台北电脑展上说过一句话：如果你有 1 吉瓦的电力，那么每瓦吞吐量就是收入。这次被这个指标比下去的，正是他自己的 Vera Rubin。
+    </p>
+    <p class="headline-summary">
+        但 17 倍只在最苛刻的低延迟点成立。延迟放宽到 8 秒，差距降到 3.21 倍；放宽到 13 秒只剩 1.41 倍；完全不看等待、只比峰值吞吐，两者都是约 5600 万 token/兆瓦，只是 Jalapeño 13 秒达到，Rubin 要 19 秒。而 agent 恰恰最怕等：一次任务几十个链式步骤，每步多等几秒，整个流程就拖成十几分钟。
+    </p>
+    <p class="headline-summary">
+        更值得注意的是这颗芯片怎么来的。2025 年初 OpenAI 就用 o3-mini 参与设计，一个乘法器经模型重设后单元面积减了约 15%，延迟从两个时钟周期压到一个；向量单元和矩阵单元的标准单元面积分别减了约 13% 和 10%。和博通合作，从设计到流片 9 个月。芯片年底开始初步部署，博通 CEO 陈福阳说量产要等 2027 年。SemiAnalysis 也提醒，数据主要由 OpenAI 提供，核验了实验室运行但没跑完全部套件。AI 设计芯片、芯片再拿来跑 AI，这个循环第一次真正合上了。
+    </p>
+    <p class="headline-source">
+        量子位 / SemiAnalysis
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/_E9oSBDVctQ/" alt="Google 发布 Gemini Titanium 网络安全模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Google 做出了最强的网安模型，然后决定不公开</h4>
+                    <p class="column-item-summary">12 月 16 日，Google 发布 Gemini Titanium，目前最强的网络安全模型，能找漏洞、验证漏洞能不能被利用、然后写出补丁。但它不对外开放：直接访问只给少数通过 Fairwind Beacon 计划的伙伴，这个计划有更严的背景审查和额外的安全控制；企业想用得通过产品，比如 Wiz 的 Red Agent，现在是私密预览。最直观的对比来自 Wiz（Google 320 亿美元收购的那家）：用通用模型 Gemini 4 Neon 把一个关键代码库扫了 400 多个小时，扫到扫不出新东西为止；换成 Titanium，10 小时内又挖出一批漏洞。另一组 48 小时测试里，5 名外部安全研究员用这个模型在开源软件和 Web 框架里找到 100 多个此前未知的严重漏洞，已经或正在披露。Google DeepMind 负责 Gemini 安全的 Raluca Ada Popa 说了句挺实在的话：对手用 agent 串起复杂攻击链，防守方必须堵住每一个洞，攻击方只要找到一个。有意思的是时机。Anthropic 和 OpenAI 反而在收紧，本月两家都把最强模型限制给特定伙伴，还禁止顶级模型协助探测广泛使用的加密算法，结果 300 多名密码学研究者（包括图灵奖得主 Martin Hellman 和 Bruce Schneier）联名发公开信要求解除限制，理由是限制防守方等于帮攻击方。</p>
+                    <p class="column-item-source">CNBC <a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/8Cqfp20oXgk/" alt="Databricks 融资 40 亿美元估值 2360 亿" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Databricks 又涨 460 亿，OpenAI 那轮没融完</h4>
+                    <p class="column-item-summary">12 月 16 日，Databricks 宣布完成 40 亿美元融资，估值 2360 亿，比 8 月那轮的 1900 亿涨了 24%。TPG 领投，Clearlake、摩根大通资产管理、T. Rowe Price 联合领投，a16z、贝莱德、加拿大养老金、GIC、淡马锡、Thrive 等一串名字跟投。撑起估值的是数字：Q3 年化营收突破 80 亿美元，同比增超 70%，8 月才刚宣布破 70 亿。20000 多家组织在用，含 70% 的财富 500 强。有个细节挺关键：这 80 亿里，转售 AI 算力 token 带来的收入占比不到 10%，也就是说它卖的主要还是数据平台本身，不是倒手算力。钱要花在两个地方：Genie，一个常驻后台、能自己跑长任务的企业 agent；Unity Ontology，一个给所有 agent 共用业务上下文的开放层，直接开源进 Unity Catalog OSS。CEO Ali Ghodsi 的说法是，你的数据和你的业务怎么跑，现在是你最值钱的 IP。同一天还有另一条消息：OpenAI 最新一轮融资还没完成。它想以 1.25 万亿美元估值融最多 200 亿，这个目标此前已从至少 1.4 万亿下调过；11 月初完成了 110 亿，剩下的不好筹，越来越多投资者开始怀疑这个估值。钱还在往 AI 里涌，但开始挑人了。</p>
+                    <p class="column-item-source">Databricks / 路透 <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/bz0t5WVvt7A/" alt="英伟达暂停对华供应 L20 等三款 AI 芯片" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">英伟达停了对华三款特供芯片，同一天曝出 12 亿美元走私</h4>
+                    <p class="column-item-summary">12 月 16 日，财新报道英伟达已通知中国客户，暂停供应几款符合美国出口管制的 AI 芯片，包括 L20、RTX PRO 5000 和 RTX PRO 6000D。一位互联网云厂商人士说，实际出货在美国商务部工业与安全局 11 月 16 日发新规之前就已经停了。同一天，CBS 独家披露了一份 2026 年 6 月的美国国务院电报。驻台机构发给华盛顿的这份六页文件里，有一节标题直接写着「美国不执法出口管制，就没人怕」。电报称过去 18 个月里，至少 12 亿美元的走私芯片和硬件经台湾周边网络流入中国，涉及数十家公司，实际规模可能还要多几十亿，走私清单里包括从未被合法允许出口中国的 Blackwell Ultra。电报还说，国务院官员整理了一份「几十家」可疑走私公司的名单，建议加进商务部的实体清单，怕商务部反弹，先砍到 12 家才正式提交。结果商务部一家都没动，而且连续 13 个月没往实体清单里加过任何个人或公司，是 2008 年以来最长的空档。商务部长 Lutnick 回应称这些指控完全虚假、是假新闻。</p>
+                    <p class="column-item-source">财新 / CBS News <a href="https://www.caixinglobal.com/2026-12-16/nvidia-suspends-supplies-of-several-ai-chips-to-china-102516235.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/m3_CGqDas5w/" alt="字节发布视频模型 Seedance 2.6" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">豆包一天 400 万亿 token，字节大模型收入过 500 亿</h4>
+                    <p class="column-item-summary">12 月 16 日火山引擎原动力大会上，总裁谭待发布新一代视频生成模型 Seedance 2.6，称其是覆盖能力最全面、表现最均衡的全球 SOTA，Seedance 3.0 明年发布。比模型本身更值得看的是他给的一组数：豆包大模型日均 token 调用量突破 400 万亿，字节大模型业务 ARR 超过 500 亿元，火山引擎的万亿 token 俱乐部成员超 500 家，豆包和飞书的万亿 token 俱乐部成员超 100 家。这些数字放在一起，字节已经不只是模型公司，更像一家在卖水电的：token 是计量单位，火山引擎是那块电表。谈到行业竞争，谭待说目前不存在价格战，核心是视频生成质量，质量不到位，价格再低也没用。他还提到版权保护已经是视频模型发展的核心问题，也是火山引擎的核心考虑因素。</p>
+                    <p class="column-item-source">每日经济新闻 / 火山引擎 <a href="http://m.toutiao.com/group/7720040745419260479/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/uUZ4l9RXVAU/" alt="微灵医疗数字脑电图机获批" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">首款脑机接口病房专用脑电图机获批，闭锁患者能抓水瓶了</h4>
+                    <p class="column-item-summary">12 月初，广东省药监局批准了深圳微灵医疗的数字脑电图机。据广州日报报道，这是首款专为脑机接口病房和植入式脑机接口短期临床研究设计的高通量颅内脑电图机，能支撑医生做脑病灶区精准定位、功能区解读和解码器扩展，三个型号的通道数分别是 256、512、1024。比批文更有分量的是临床结果：今年上半年，一名脑干损伤导致闭锁综合征的患者接入微灵的全植入式系统，发病已一年半，意识清醒但全身瘫痪、无法言语，只有眼球能微动。经过数月训练，他现在能独立抬小臂、抓握水瓶、移动鼠标，甚至坐起来，而且还在继续改善。微灵的路径选得挺务实：没拿技术门槛最高、询证周期最长的全植入系统当第一个商业化入口，而是先诊断、后治疗，用脑电图机这类部件级产品先打通医院合作、验证临床价值，同时在真实诊疗里沉淀高质量颅内脑电数据，为后面做通用治疗模型铺路。全植入系统已在重度脑卒中患者身上验证出修复疗效，正稳步推进注册临床，累计完成数百例临床实验。创始人李骁健是中科院生物物理所博士，在美国佐治亚医学院、西北大学芬博格医学院做过近十年视觉与运动功能神经环路研究，公司 2019 年成立。</p>
+                    <p class="column-item-source">36氪 / 广州日报 <a href="https://36kr.com/p/4113392932292360" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/ZKxIl6omY2Q/" alt="AI 制药 BD 交易 595 亿美元" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">AI 制药今年签了 595 亿美元，但二期临床没赢过传统药物</h4>
+                    <p class="column-item-summary">据美国 FDA、国家药监局、医药魔方等公开资料，2026 年前三季度 AI 制药相关 BD 交易披露总额 595 亿美元，超过 2025 年全年的 446 亿；首付款合计 29 亿美元，是 2025 年全年 8 亿美元的 3.6 倍。国内几笔大的：石药与阿斯利康总额 185 亿，英矽智能与礼来最高 27.5 亿，英矽智能上半年签约合作总额 73 亿美元。效率提升是真的：靶点到临床前候选化合物，传统要 4.5 年，AI 制药压到 18 个月，约三分之一；晶泰控股的 AI 驱动合成成功率从 30% 到 40% 提到 80% 以上。但成功率这块，数据不太好看。AI 药物 I 期临床成功率 80% 到 90%，传统制药是 40% 到 65%，看着很猛；到 II 期就回落到 40%，与传统行业均值相当。目前超过 100 个 AI 制药药物进了临床，真正推进到 III 期的只有几个。易观分析的结论比较克制：AI 改善的是发现效率，不是成药概率。一位券商分析师的说法更直白：蛋白表达、动物实验与临床入组的通量没变，瓶颈已经从分子设计转到了实验验证。</p>
+                    <p class="column-item-source">36氪 / 时代周报 <a href="https://36kr.com/p/4113245461808649" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/TjPxpnSCv98/" alt="羟吡非尼酮胶囊获批治疗乙肝肝纤维化" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">国内首个治乙肝肝纤维化的药批了，等了二十多年</h4>
+                    <p class="column-item-summary">12 月 16 日，国家药监局通过优先审评审批程序，批准北京康蒂尼药业的 1 类创新药羟吡非尼酮胶囊（商品名康先瑞）上市，用于成人慢性乙型肝炎显著肝纤维化和早期肝硬化患者，需联合标准抗病毒治疗。这是全球首个专门针对慢性乙肝患者显著肝纤维化的适应症。中国约有 7500 万慢性乙肝感染者，其中诊断出肝纤维化的大约 260 万人，这个病不治会进展成失代偿性肝硬化。羟吡非尼酮（研发代号 F351）是抗肺纤维化药物吡非尼酮的结构类似物，通过抑制肝星状细胞增殖和 TGF-β 信号通路来逆转肝纤维化。时间线拉得很长：2007 年批准临床，2021 年 3 月纳入突破性治疗品种，2026 年 3 月拿到优先审评，5 月 12 日申报上市，12 月获批。NMPA 给的是完全批准，没有上市后条件。母公司 Gyre Therapeutics 称，预计 2027 年上半年在中国商业化上市，现有近 400 人的商业团队会大幅扩充，2027 年夏天申请进医保。</p>
+                    <p class="column-item-source">国家药监局 / Gyre Therapeutics <a href="https://www.nmpa.gov.cn/zhuanti/zt2023/ypgzhlfzh/shypqxgg/ggjzcx/20261216163106168.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/N2whY2-rluA/" alt="十部门印发医药工业发展十五五规划" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">十部门发了医药工业十五五规划，把 FIC 写成了硬指标</h4>
+                    <p class="column-item-summary">12 月 16 日，工信部、发改委、自然资源部、农业农村部、商务部、卫健委、应急管理部、医保局、中医药局、药监局十部门联合印发的《医药工业发展「十五五」规划》发布解读。到 2030 年的目标里，几个数字值得单独拎出来：规模以上医药工业企业营业收入超 3.5 万亿元；创新药产业规模年均增速 20% 以上；全球年销售额超 10 亿美元的品种数量达 5 个以上；医药工业上市企业平均研发投入强度年均 10% 以上；首创新药（FIC）占全球比例达 25% 以上；创新医疗器械上市数量达 200 个以上。后两个是这次比较硬的地方，FIC 占比和创新器械数量都写成了明确指标，不是方向性表述。企业端的目标是年营收超 100 亿元的医药工业企业达 50 家，千亿级医药产业园区 20 个。重点任务里提到要建立服务加审评审批新模式，对重点品种提前介入、一企一策、全程指导、研审联动，集中资源支持新靶点、新机制和细胞与基因治疗。儿童药、罕见病药要建市场独占期制度。</p>
+                    <p class="column-item-source">工信部 / 中国非处方药物协会 <a href="https://www.cnma.org.cn/nd.jsp?id=4921" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">北京品驰的植入式脑深部电刺激电极固定装置获批，国产 DBS 的配套件又补上一块，注册证国械注准 20263122565</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">威高奋威的输尿管覆膜支架系统、乐普的外周血栓抽吸导管同日获批，同批还有可吸收人工骨和可吸收接骨板钉系统</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">北京连心医疗的放射治疗计划软件获批，放疗计划这个长期被进口软件占住的环节，又添了一个国产选项</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">融资</span>
+            <span class="breaking-news-text">复创智源完成种子轮，复旦科创领投、浦东创投共同领投，核心是抗体设计的 MOBIUS 生物智药大模型和自建 AURORA 实验平台</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">落地</span>
+            <span class="breaking-news-text">Breakthrough Genomics 在阿曼苏丹卡布斯大学医院本地部署基因组 AI，患者数据不出境，阿曼计划 2040 年前测完 10 万公民全基因组</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">落地</span>
+            <span class="breaking-news-text">Cognizant 联合 Google Cloud 做医疗保险 AI agent 优化，用 15000 名医生、护士、药师给模型纠错，先攻药品名识别和预授权</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">药品</span>
+            <span class="breaking-news-text">长春高新子公司金赛药业的伏欣奇拜单抗注射液临床试验申请获批，这款 IL-1β 抑制剂刚进 2026 年医保目录</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">模型</span>
+            <span class="breaking-news-text">DeepSeek-V4.1-Flash 上线阿里云百炼，1M 上下文、384K 输出，主打并行工具调用和 Computer Use，另有快手万擎直供版</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：芯片这件事，OpenAI 证明的不是能造，是能自己优化自己</strong></p>
+        <div class="insights-highlight">
+            Jalapeño 那个 17 倍，条件很苛刻：单一模型、单一精度、单一延迟点，延迟一放宽就掉到 3 倍甚至 1.4 倍。真正值得记的不是这个数字，是它怎么来的。2025 年初 OpenAI 就把 o3-mini 塞进了芯片设计流程，模型自己找出了乘法器的重设方案，单元面积减 15%、延迟从两个时钟周期压到一个。Brockman 说得很克制：这些优化人类设计师也想得到，只是排在待办列表第 20 位，还要再花一个月。AI 没发明人类想不到的招，它做的是把排在后面的活提前做完。设计周期因此压到 9 个月。这个循环一旦转起来，芯片迭代的速度就不再由人力的排期决定。
+        </div>
+
+        <p><strong>趋势二：网络安全 AI 的分发困境：能力越强，越不敢放开</strong></p>
+        <div class="insights-highlight">
+            Google 把 Titanium 藏起来，只给少数通过审查的伙伴，理由是保护关键基础设施需要通用模型无法安全提供的能力。这个理由站得住：10 小时挖出通用模型扫 400 小时都没找到的漏洞，48 小时让 5 个人找到 100 多个未知严重漏洞，这种能力流到外面就是另一回事。但另一面也在发生。Anthropic 和 OpenAI 本月同时收紧了最强模型，还禁止协助探测加密算法，结果 300 多名密码学研究者联名反对，逻辑是对手可以用别的模型找同样的洞，限制防守方等于帮攻击方。这个反驳很难正面回应。攻防不对称是结构性的：防守方要堵住每一个洞，攻击方只要找到一个。当工具本身具备双向能力时，谁来拿、拿多少，就变成了一个没有标准答案的政策问题，而不是技术问题。
+        </div>
+
+        <p><strong>趋势三：AI 制药的钱和证据，走在两条速度不同的路上</strong></p>
+        <div class="insights-highlight">
+            595 亿美元的 BD 交易、3.6 倍的首付款增长、从 4.5 年压到 18 个月的临床前周期，这些数字都在说 AI 制药已经跑起来了。但把 I 期和 II 期的成功率放在一起看，画面就变了：I 期 80% 到 90% 对传统 40% 到 65%，II 期 40% 对行业均值相当。这不是 AI 不行，是它擅长的那一段和决定成败的那一段不是同一段。分子设计、虚拟筛选、合成路线优化，AI 确实快得多；但蛋白表达、动物实验、临床入组的通量一步没变，瓶颈只是从设计不出来挪到了验证不过来。对做投资判断的人来说，这意味着 2027 到 2028 年那批管线读出数据时，才是真正定价的时刻。现在签下的 595 亿，本质上是市场对效率提升会传导到成功率的一次集体押注，而这个传导还没被证明。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第241期 · 2026年12月17日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-17.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
