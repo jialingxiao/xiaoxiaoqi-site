@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月18日</span>
+        <span>|</span>
+        <span>第242期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/0hb4M2fWfXs/" alt="OpenAI Skydive 被第三方开发者零样本用于控制实体机器人" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">OpenAI 做了个操控电脑的工具，结果机器人先用上了</h2>
+    <p class="headline-summary">
+        12 月 14 日，OpenAI 上线 Skydive，一个基于 GPT-6.1 Terra 的实时电脑操控功能。它把过去“截屏—推理—执行—再截屏”的循环拆了重建：整个桌面以视频流持续输入模型，用户的声音也直接以音频 token 进模型，不再先转成文字。同一底层模型下，默认模式响应速度是原有功能的 17 倍，最快模式 26 倍，每分钟能执行多达 300 次点击。在 OSWorld 2.1 基准上，单项任务耗时从约 11 分钟压到约 2 分钟，是人类中位数 96 分钟的 1/48。
+    </p>
+    <p class="headline-summary">
+        意外发生在发布第二天。12 月 15 日，工业机器人公司 Tutor Intelligence 的 CEO Josh Gruenstein 临时搭了个界面，左边四路实时摄像头，右边是控制机械臂移动、旋转、开合夹爪的按钮。他对着电脑说“把积木放进盒子”，Skydive 自己看画面、点按钮、调整位置，66 秒完成，视频未剪辑未加速。同一天开发者 Nikhil Abraham 用零样本方式让它控制双臂机器人组装礼盒，过程中它还能识别自己的错误并调整。到 12 月 16 日，GitHub 上一个叫 Awesome Skydive Robotics 的仓库已收录 77 项实验，64 项是机器人操作，涵盖单臂、双臂、人形、灵巧手，测试名单里有宇树 G1、银河通用 Galbot G1、节卡机械臂、原初智能 OpenArmX。
+    </p>
+    <p class="headline-summary">
+        为什么能跨过去。传统视觉—语言—动作模型要专门训练，Skydive 没为机器人做过任何训练。Gruenstein 的解释很朴素：如果一个模型能接收视频，并以每秒 5 次的频率生成操作指令，那它很可能也能控制机器人。机器人控制界面在模型眼里就是一个屏幕，点按钮和点像素是同一件事。这个仓库也没只记成功案例，传送带上移动物体的抓取没完成，Galbot G1 出现夹爪卡住、需要人工干预，都一并记着。
+    </p>
+    <p class="headline-summary">
+        反应分两派。新加坡国立大学助理教授、英伟达机器人研究科学家 Jiafei Duan 说，Skydive 第一次让他产生 AI 能通过“物理图灵测试”的感觉；科技记者 Mark Gurman 称这是 ChatGPT 发布以来最重大的新功能。另一边成本摆在那里：Pro 100 用户每周约 5 小时，Pro 200 约 10 小时，Pro 500 默认模式 25 小时、最快模式不足 3 小时，而且不说话只监听也在消耗额度。目前仅 macOS，Pro（欧洲经济区、英国、瑞士除外）和全球 Business Premium 可用。主导这个项目的 Ari Weinstein 是苹果“快捷指令”的核心开发者之一，2025 年 10 月 OpenAI 收购了他创办的 Sky。
+    </p>
+    <p class="headline-source">
+        每日经济新闻 / 36氪
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/RqVzRnFtAbQ/" alt="Mistral 发布 Nano 与 Flash 5 两款开源权重模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Mistral 发了两个开源模型，说别用中国模型了</h4>
+                    <p class="column-item-summary">Mistral 12 月 17 日发布两款开源权重模型。Flash 5 是 4220 亿参数，官方口径与 DeepSeek 本周刚发的新模型相当，在 Artificial Analysis 智能指数上超过亚马逊的 Ergo，但不如 Moonshot 的 Kimi K3.1 Pro。Nano 只有标准前沿模型的十分之一大小，比 Thinking Machines 的 Inkling 2 Small 参数少 6 倍却大幅领先，性能与 Claude Haiku 5.5 持平。部署门槛是重点：Nano 单张 H100 就能跑，Flash 5 需要 8 张 H100、4 张 H200 或 2 张 B200/B300。两款与英伟达合作训练，再由 Mistral 工程师精调。科学副总裁 Pierre Stock 说他们把注押在递归自我改进上——让这一代模型负责给下一代出更难的题。本周公司还宣布 2.29 亿欧元债务融资，扩建法国数据中心。Stock 的话不留余地：“没有好的理由再用中国模型了。”他补的一句更关键：“开源不等于安全。我们能保证的是，Mistral 的模型用我们或英伟达的数据训练，在欧洲自有基础设施上做后训练。”但数据站在另一侧：OpenRouter 显示开源权重模型现在占 AI 消费的 78%，去年底是 31%，其中中国模型占了开源权重使用量的 83%。开源权重整体落后前沿约 6 个月。Mistral 的野心写在时间表上：2027 年按自己的条件决定前沿节奏。</p>
+                    <p class="column-item-source">TechCrunch / WIRED <a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/WzLSCRBkTRw/" alt="OpenAI 最新一轮融资尚未完成，估值从 1.4 万亿下调至 1.25 万亿" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">OpenAI 那轮 200 亿没融完，对手已经上市了</h4>
+                    <p class="column-item-summary">《财富》12 月 16 日援引投资者和 OpenAI 前员工的说法，最新一轮融资仍未完成。OpenAI 正以 1.25 万亿美元估值寻求最多 200 亿美元，这个数字已从最初至少 1.4 万亿的目标往下调过一轮——更早的版本是想融 300 亿。一位投资者说，11 月初已完成其中 110 亿美元，剩下的很难募。压着这轮融资的有几件事：第四季度营收不及预期、现金消耗大、一款新模型反响平平，以及一个更直接的比较对象——Anthropic 现在是一家上市公司了。Anthropic 招股文件显示前九个月营收 332 亿美元，是去年同期的约 13 倍，10 月底年化营收约 810 亿，约为 OpenAI 的 1.6 倍；11 月的一份估算里，Anthropic 占企业 AI 支出 55%，OpenAI 是 31%。OpenAI 首席财务官 Sarah Friar 说公司有 12 亿周活用户，但 90% 不付费。11 月底年化营收约 500 亿美元，比内部对第四季度的预期低近 20%，企业收入比目标低 42%，广告收入低近 20%，10 月到 11 月营收只增长了 3%。按 1.25 万亿估值算，大约是年化销售额的 31 倍。也有相反的声音：Gradient Ventures 的 Darian Shirazi 拿 GPT-6.3 Astra 和 Skydive 举例，说第一名还没定；总裁 Greg Brockman 则强烈暗示公司仍盯着 2027 年 IPO。</p>
+                    <p class="column-item-source">Fortune <a href="https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/iASpfcf1sME/" alt="李飞飞长文讨论 AI 开放科学与前沿透明度下降" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">李飞飞：前沿透明度一年从 58 分掉到 40 分</h4>
+                    <p class="column-item-summary">12 月 15 日，李飞飞发表长文《你能为太阳申请专利吗？为什么 AI 必须保持为一门开放的科学，尤其是现在》。她用了两个引子。1955 年有人问脊灰疫苗的专利归谁，乔纳斯·索尔克回答：“我想应该归大家吧。其实这种疫苗没有专利。你能给太阳申请专利吗？”2000 年 6 月，克林顿站在两个人中间宣布人类基因组工作草图完成：一边是政府出资、成果即时免费公开的柯林斯团队，一边是数据锁在付费墙后的商业公司 Celera。几十年后，公共版本成了精准肿瘤治疗和新冠疫苗的地基，商业版本成了一款产品。她给出的当下证据是斯坦福基础模型透明度指数：前沿实验室的平均披露得分一年内从 58 分跌到 40 分（满分 100）。而最强的成果正在从公开视野里消失——9 月 OpenAI 报告了纳维-斯托克斯方程的证明进展，上个月 Anthropic 的数学家借 Claude 发布了黎曼猜想的证明尝试，两项都在等同行评议，也都诞生于外部学者碰不到的内部模型。另一侧是反例：开源模型 PRIMO 重新处理公开数据，锐化了首张黑洞照片；MIT 的开源模型 Chemprop 找到了能杀灭耐药菌的抗生素 halicin。她的主张不是取消闭源，而是“分层开放”：在商业开发之外，给大型实验室以外的研究者留一条能研究、能运行、能继续用的公共通道。</p>
+                    <p class="column-item-source">新智元 / 爱可可 <a href="https://m.weibo.cn/detail/5377137744021376" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/PnmfFLg8kXM/" alt="Uber 发布基于自家已合并 PR 的编码智能体基准 UberBench" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Uber 七成 PR 是 AI 写的，它自己出了张考卷</h4>
+                    <p class="column-item-summary">12 月 16 日，Uber 工程博客发布 Uber SWE Benchmark，也叫 UberBench。起因写在开头：现在 Uber 超过 70% 的 pull request 由本地或云端的编码智能体完成，周智能体请求量从 2 月到 10 月涨了 15 倍。每个会话背后都有人在选模型，而公开榜单答不了这个问题——它们的任务来自开源仓库，规模比 Uber 的 monorepo 小得多，不用他们的构建系统，大多也只看测试过不过。于是 Uber 自己造了一张卷子：1,075 个任务全部从自家 3 个 monorepo 的已合并 PR 里挖出来，34% 在 Go 代码库、39% 在 Java 代码库、28% 在 Python 代码库。每个任务在沙箱里从 base commit 重放一次真实改动，智能体交出的补丁必须能构建、能通过原 PR 里的隐藏测试。他们跑了 5 家厂商的 19 个模型，在 Go 代码库上扫了 60 多种模型与推理强度组合。最有意思的是呈现方式：每任务成本和分数放在同一张榜上比。这个设计针对的是一个现实问题——榜单第一名往往也是最贵的那个，而企业真正要选的是性价比。</p>
+                    <p class="column-item-source">Uber Engineering <a href="https://www.uber.com/us/en/blog/uber-swe-benchmark/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/jmR9RsiH-H4/" alt="北京昌平清华长庚回天医疗集团启动医联体加智能体融合模式" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">北京昌平把 AI 全科医生装进了医联体</h4>
+                    <p class="column-item-summary">12 月 17 日，昌平区两会新闻发布会上，区委卫生健康工委书记、区卫健委主任郑雪介绍，12 月 4 日由北京清华长庚医院和昌平区中西医结合医院双牵头组建的“清华长庚回天医疗集团”正式启动，这是昌平首家紧密型城市医疗集团，此前区里已有 4 个区域医联体、8 个专科医联体。动作是实的：牵头医院拿出不少于三分之一的门诊号源、四分之一的住院床位向集团内机构开放，经基层转诊的患者优先就诊、优先检查、优先住院；集团设上下转诊服务中心，专人对接、24 小时值守，转诊时病历、影像、检查资料同步流转；统筹建设区域检查检验和药学共享中心，落实结果互认，打通处方流转，让居民在家门口能开到所需药品。真正的新东西是“医联体+智能体”两体融合：搭一个“两体融合智联中枢”平台，AI 辅助诊疗和 AI 全科医生落地后，社区医生遇到复杂病例可以调用智能体辅助研判，也能用 AI 做健康早筛；AI 移动医疗车率先在回天地区跑起来；家庭医生这一端，AI 会自动推送慢性病风险预警、健康宣教和病情提醒。区里的说法是推动智能体能力持续下沉基层，把“小病在社区、大病到医院、康复回基层”做实。</p>
+                    <p class="column-item-source">央广网 <a href="https://m.sohu.com/a/1116386010_362042/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/uvCpKzXkn5I/" alt="2026 年中国创新药对外授权总额 1806 亿美元但多起交易终止" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">中国创新药今年卖出去 1806 亿美元，老交易在往回退</h4>
+                    <p class="column-item-summary">医药魔方的数据：截至 12 月 9 日，中国创新药对外授权交易总金额达到 1806 亿美元，2025 年全年是 1356.55 亿美元、157 笔，2024 年是 519 亿美元、94 笔。三年增长近三倍，中国首次超过美国，成为全球创新药对外授权交易金额最高的国家。但另一组数字同样值得看——终止。动脉网不完全统计显示，2020 年完成的 62 起对外授权交易中至少 25 起已明确终止，比例约 40%，2021 和 2022 年启动的终止比例在 20% 左右。差距从资金兑现看得更清楚：东方证券数据显示 2026 年上半年中国创新药对外授权首付款约 50 亿美元，平均首付款约 6000 万美元，平均交易金额约 10.6 亿美元，同比分别增长 38% 和 22%；2025 年首付款占交易总额的比例约 5.1%，高于 2024 年的 4.6%。Fierce Biotech 引用的 2025 年中期数据显示，达成里程碑事件的生物制药企业占比 22%，与 2023 年持平，低于 2021 年的 34% 和 2019 年的 33%。模式也在变：信达与武田就 IBI363 采用 60:40 分摊开发成本、共享商业化收益，恒瑞与百时美施贵宝的 Co-Co 合作涉及 13 款早期项目，NewCo 模式 2023 到 2025 年累计拿到 3.5 亿美元首付、137.4 亿美元潜在总额。西盟斯律所的李程说，截至 2025 年已出现 4 起大额 BD 争议，2026 到 2028 年可能成为纠纷集中期。</p>
+                    <p class="column-item-source">36氪 / 医药魔方 <a href="https://36kr.com/p/4114864466630277" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/C6KhZcBioGs/" alt="拜耳与瑞博生物就心脏靶向 siRNA 偶联药物达成全球许可协议" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">拜耳 3400 万欧元首付，买瑞博的心脏 siRNA</h4>
+                    <p class="column-item-summary">12 月 15 日，拜耳与瑞博生物（06938.HK）及其子公司 Ribocure Pharmaceuticals AB 签署合作及许可协议，12 月 16 日双方公布。协议针对心脏靶向 siRNA 偶联药物，首批两个项目，拜耳还有权按类似条款把合作扩大到最多六个新增项目，启动新增项目会触发不含在首付款内的额外财务条款。钱是这么分的：瑞博拿到 3400 万欧元首付款及近期付款，一次性、不可退还、不可抵扣；两个初始项目达成开发、注册审批和商业化里程碑后，最高还能拿 10 亿欧元，外加基于未来净销售额的个位至低双位数百分比分级提成。技术分量在甘黎明的一句话里——他是瑞博联席首席执行官兼全球研发总裁，说瑞博在肝脏靶向 siRNA 上已靠 FXI 基因沉默、血脂异常和 MASH 建立领先位置，这次是“在肝外递送领域迈出的关键一步”。把 siRNA 选择性送到心肌、直接在心脏组织里压住致病基因，正是非肝脏递送长期卡住的地方，而这两个初始项目目前还处在早期研究阶段。拜耳处方药业务发展与授权许可负责人 Jürgen Eckhardt 讲的是患者一侧的现实：很多心脏病患者接受了治疗，仍面临残存风险和终身用药负担，siRNA 的价值在于更有效地打疾病通路上的蛋白，同时减少给药次数。拜耳今年早些时候还与 Soufflé Therapeutics 签过一项心血管 siRNA 研究合作。背景是，心血管疾病仍是全球首位死因，死亡人数约占全球总死亡的三分之一。</p>
+                    <p class="column-item-source">制药网 <a href="https://www.zyzhan.com/news/detail/101138.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/yuhA98tvx_g/" alt="Caregility 与 Drive Health 合作将 AI 护士助手部署到病房床边" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Caregility 把 AI 护士送进病房，不加设备</h4>
+                    <p class="column-item-summary">12 月 17 日，Caregility 宣布与 Drive Health 合作，把 AI 护士助手 Avery 送进病房。关键不在 AI 本身，在部署方式：Avery 跑在 Caregility 已有的智能病房基础设施上，医院不需要新增设备、新增应用，也不给护士的日常流程添新的复杂度。交互是免提的，语音激活，授权的临床医生和患者都能在床边调用。干的活很具体：入院登记、出院前教育、患者回访这些常规任务交给 AI，床边护士的时间腾出来做需要动手的护理。查房也接了进去——Avery 按设定间隔询问患者的舒适度、疼痛、如厕等需求，把需要人工处理的诉求升级给护理团队。床边护士还能用语音请它协助记录、调取和显示患者信息、调整病房设置，或者接通远程临床医生、翻译和家属做床边会诊。Caregility 首席战略官 Pete McLain 的说法是：“连接护理的下一个前沿不只是远程医疗，而是用智能病房技术管理常规的行政和护理活动，同时提供实时患者监测和患者参与。”他提到的一个背景变化是，医院的技术战略正在从一堆独立的 AI 应用，转向智能的、互联的护理环境。</p>
+                    <p class="column-item-source">PR Newswire <a href="https://smb.irontontribune.com/article/Caregility-and-Drive-Health-Bring-Clinically-Evaluated-AI-Nurse-Assistant-to-the-Hospital-Bedside/6b24391195886b8aded63d60" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">药品</span>
+            <span class="breaking-news-text">雷珠单抗注射液两家同日获批，杭州中美华东和杰科天津的批件日期都是 12 月 15 日，批准文号连号</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">药品</span>
+            <span class="breaking-news-text">上海凯宝的桃红四物汤颗粒获批，中药创新药，批准文号 C20260027，12 月 15 日拿的证</span>
+            <span class="breaking-news-time">12-15</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">药品</span>
+            <span class="breaking-news-text">福建广生中霖的阿泰特韦片/利托那韦片组合包装获批，批件日期 12 月 16 日，为口服小分子抗病毒组合</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">临床</span>
+            <span class="breaking-news-text">加拿大 St. Michael's 医院启动该国最大规模 AI 临床试验，用 AI 识别有谵妄风险的患者，背后是 2.2 亿美元研究资金</span>
+            <span class="breaking-news-time">12-17</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">落地</span>
+            <span class="breaking-news-text">韩国首尔圣母医院签 5 年合同上 Medicus 的数字病理平台，把徕卡、飞利浦、罗氏等扫描仪收进一个界面</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">资本</span>
+            <span class="breaking-news-text">Ramp 融 30 亿美元、估值 780 亿，两个月涨了 30%；同期全球金融科技三季度融资同比降 21% 到 106 亿美元，轮数降近 31%</span>
+            <span class="breaking-news-time">12-16</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">资本</span>
+            <span class="breaking-news-text">瑞思普利完成 C3 轮超 6000 万元，C 轮累计 1.5 亿元，深度智耀、广州科金、深圳果合参投</span>
+            <span class="breaking-news-time">12-17</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">调研</span>
+            <span class="breaking-news-text">中青报 1333 人调查：92.0% 用过 AI 查病情，00 后 95.9%；55 岁以上人群 33.9% 会先问健康 AI</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：能操作屏幕的东西，大概率也能操作世界</strong></p>
+        <div class="insights-highlight">
+            Skydive 最值得记的不是 17 倍速，是它跨过去的方式。过去做具身智能，路径是先有专门的视觉—语言—动作模型，再针对具体机器人、具体任务采数据、做训练，门槛在数据。Skydive 走的是另一条：它没为机器人训练过一天，靠的是把“屏幕”这个抽象层吃透——机器人控制界面在它眼里和 Photoshop 的工具栏没有本质区别，都是像素，都是要点的地方。77 项实验里成功和失败都有，传送带上抓移动物体没成，Galbot G1 夹爪卡住要人干预，说明它不是万能。但它提示了一件事：通用的视觉—动作接口可能比专用的动作模型更值钱。如果这条路成立，机器人公司的壁垒会从“我攒了多少条操作数据”，转向“我的界面有多容易被通用模型读懂”。
+        </div>
+
+        <p><strong>趋势二：开源赢了使用量，但没赢信任</strong></p>
+        <div class="insights-highlight">
+            Mistral 说没理由再用中国模型，OpenRouter 的数据说开源权重占 AI 消费 78%、中国模型占其中 83%。这两句话不冲突，因为 Mistral 卖的不是更强的模型——Flash 5 明确不如 Kimi K3.1 Pro。它卖的是可追溯：数据是我们的或英伟达的，后训练在欧洲自有基础设施上，模型拒绝恶意请求的比例高于所有开源竞品。这是把供应链安全当卖点，客户画像也很清楚，是要把模型放在自己机房里的企业。李飞飞那篇长文讲的是同一件事的另一面：前沿透明度一年从 58 分掉到 40 分，最强的成果正在从公开视野里消失。开源权重落后前沿约 6 个月，这 6 个月就是分界线——能开源的永远不是最强的，但用的人越来越多。开放和安全不是一道选择题，是两条同时收紧的线。
+        </div>
+
+        <p><strong>趋势三：医疗 AI 开始动组织，不动工具了</strong></p>
+        <div class="insights-highlight">
+            三条新闻放在一起看很有意思。昌平把 AI 全科医生放进医联体，动的是转诊、号源、床位、处方流转这些组织流程；Caregility 把 AI 护士装进已有的智能病房，一台设备不加，动的是护士的时间怎么分配；加拿大 St. Michael's 花 2.2 亿美元做谵妄预测试验，动的是临床决策路径。三个都不是“给医生一个更好用的工具”，而是“把某一段流程重新交给机器”。这个转向的分量不一样。工具出问题，医生不用就是了；流程出问题，病人已经在里面了。所以真正的门槛不在模型准不准，在谁对结果负责——昌平把智能体放在社区医生手边当参谋，签字的还是人；Caregility 把需要动手的诉求升级给护理团队，动手的也还是人。这个边界守得住，医疗 AI 才走得远。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第242期 · 2026年12月18日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-18.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
