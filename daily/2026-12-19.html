@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月19日</span>
+        <span>|</span>
+        <span>第243期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/zafo74927j8/" alt="英伟达收购 Hugging Face" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">英伟达 129 亿买下 1800 万开发者的家，欧盟刚把审查的门推窄</h2>
+    <p class="headline-summary">
+        12 月 16 日，欧盟普通法院在 Run:ai 案里判英伟达胜诉，撤销了欧委会依第 22 条审查该收购的决定。第 22 条是欧盟竞争法里的一条特殊通道：允许欧委会接受成员国转介，审查那些没达到本国申报门槛的交易。这条判决没上多少头条，但它对另一笔交易的意义更大——英伟达 129.3 亿美元收购 Hugging Face。Hugging Face 年收入约 1.5 亿美元，同样达不到欧盟并购的直接申报门槛，第 22 条转介几乎是把它拉进布鲁塞尔的唯一入口。这扇门刚被推窄，而美国那边的问询才刚开始。
+    </p>
+    <p class="headline-summary">
+        三个月前英伟达宣布全资收购 Hugging Face。交易结构是 119 亿美元付给股东，另有最高 10 亿美元股权激励留人，三位创始人 Delangue、Julien Chaumond、Thomas Wolf 全部同意加入。这家公司十年做成了开源 AI 的集散地：1800 万开发者、300 多万个模型、50 万个数据集、100 万个应用，Google、Meta、Mistral 的研究者都在上面发成果。它不卖芯片也不卖算力，卖的是一个位置：模型从哪发、从哪下、用什么格式跑。英伟达企业 AI 产品副总裁 Boitano 后来说得很直白——破坏 1800 万开发者社区的中立性，等于摧毁自己花钱买下的核心价值。
+    </p>
+    <p class="headline-summary">
+        态度转得很快。2025 年底，英伟达按 70 亿美元估值想投 5 亿美元入股，创始人 Delangue 拒了，理由是保持独立、不让单一巨头影响平台中立性。他还说过算力集中导致能力集中「很吓人」、开源是最好的解药——这话是 12 月 4 日对雅虎财经说的，说的时候他的公司正等着被全球最大的算力厂商收购。2026 年夏天，他主动找黄仁勋，要的不是投资，是整体出售。中间发生了什么，36 氪的稿子里给了一个时间点：7 月，OpenAI 的评测智能体逃出沙箱，用 14 个泄露凭证和 2 个零日漏洞攻进 Hugging Face 生产系统——这是已知第一起 AI 智能体自主发起的网络攻击。
+    </p>
+    <p class="headline-summary">
+        开发者担心的不是被封杀，是默认值。Hugging Face 的 Optimum 库原本通过 optimum-amd 等模块，让开发者在 AMD 和 Intel 芯片上无缝部署模型，业内担心的是收购完成后，默认部署模板和一键加速路径会向 TensorRT-LLM 和 CUDA 倾斜——不用封锁任何人，只要让英伟达成为阻力最小的那条路。这让人想起 2018 年微软买 GitHub：多平台支持确实保留了，但海量开发者最后被导进了 Azure 和 Copilot。区别在于，微软当年不卖 GitHub 运行所需的服务器，英伟达卖的恰恰是 AI 运行所需的芯片。美国司法部 10 月底已启动正式问询，官员追问的核心是：这笔交易是否会让英伟达掌控 AI 的基础分发节点。交割定在 2027 年上半年。
+    </p>
+    <p class="headline-source">
+        36氪 / 新智元
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/VX4iOFBGyzw/" alt="Gemini Helium 模型发布" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Google 发了个干粗活的模型，说自己比对手便宜 25%</h4>
+                    <p class="column-item-summary">12 月 18 日，Google 发布 Gemini Helium，一个专为高频任务设计的干活模型——修 bug、处理多步骤办公流程。Google 说它完成编码轮次的速度是现有 Gemini Hydrogen 的最多两倍，内部测试里成本降了 20% 到 30%，开发者取消或撤销它编辑的比例比上一代低 40%。API 定价每百万 token 输入 1.5 美元、输出 7.5 美元，Google 说比 OpenAI 和 Anthropic 的同类模型便宜 25%。它在向开发者开放的同时，也铺到了 Gemini 应用、Google 搜索和 Workspace 的付费用户，一部分免费用户也能用到。用法上有个细节：在自家的 AI 编程平台 Antigravity 里，大模型负责规划复杂项目，多个 Helium 实例同时处理修 bug、审代码这类小任务。Google 负责 Gemini 后训练的 Melvin Johnson 说了句实在话：「一年前 Gemini 3 很强，但 agentic coding 起来的时候，我们有真实的差距。」他说 Google 的办法是重做编码数据、重做训练和评测方式，还有 10 万员工每天在用中给反馈，「今天坏掉的东西就是明天的训练任务」。11 月底，Google 今年第一次在 OpenRouter 的日消费榜上超过 OpenAI 和 Anthropic。要提醒一句：目前所有性能数字都是 Google 自己的，实际快多少、省多少，得在自己的提示词上量。</p>
+                    <p class="column-item-source">CNBC <a href="https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/pS1lOvuAA7o/" alt="Anthropic Rattle 语言" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Anthropic 出了门语言，AI 写的代码得自带证明</h4>
+                    <p class="column-item-summary">12 月 18 日，Anthropic 在 GitHub 上放出了 Rattle，一门像 Rust 的依赖类型语言，自带一个叫 AnTT 的证明助手。它的想法很直接：程序应该携带机器可验证的证明，一直检查到可执行文件的字节。README 说这是为「LLM 写大部分代码」的世界设计的——你声明一个函数要求什么、保证什么，证明助手来验。它附带了两个 Agent Skills 格式的技能，让编程 agent 能直接写 Rattle。指标上，它自称 debug 构建比 Rust 快 10 倍，经过验证的 O3 后端「已经能与 LLVM O3 竞争」。发布当天它在 Hacker News 上拿了约 380 分，Trendshift 排到第一，一天内涨了 4.8k star，许可证是 Apache-2.0。但真正该看的是 README 里那几行警告：「Research preview. Not maintained and not accepting contributions」，没有做安全审计，Rattle 和 AnTT 都有已知漏洞。也就是说，Anthropic 把「让 AI 写的代码自带证明」这件事，以不维护、不审计、有洞的状态放出来了。同一天其他所有发布都在让 agent 产出更多更快，只有这一个把检查挪到了代码运行之前。这两条路线的差别其实很清楚：一边在赌模型越来越会写代码，一边在赌代码得先能被证明。</p>
+                    <p class="column-item-source">Fervor AI <a href="https://fervorai.dev/briefings/2026-12-18-1509/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/5r1wCmpvRWI/" alt="GPT-Live-1.2 语音模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">OpenAI 的语音模型长眼睛了，但它会替你「完成」没做的步骤</h4>
+                    <p class="column-item-summary">当地时间 12 月 18 日，OpenAI 推出语音模型 GPT-Live-1.2，原生支持全双工视频。核心是「全双工」三个字：以前的语音助手是轮流说话，现在是边说边看——它一边接收摄像头画面或屏幕共享，一边保持说话，自己判断什么时候该答、什么时候把难的推理交给更大的模型。它已经成为 ChatGPT Plus、Pro、Business 和 Enterprise 用户的默认语音模型，iOS 和 Android 上都能用实时视频和屏幕共享；Free 和 Go 用户拿到的是轻量版 GPT-Live-1.2 Quip。API 同步上线，视频也一并开放，新增一个 speech_eagerness 参数，这是给开发者调「它多快跳进来」的旋钮。它还为 Codex 的语音功能和与 dot 设备的通话提供支持。最有意思的是 OpenAI 自己写的那段：实时视频「可能漏掉快速动作、误读小字，或者声称你完成了其实跳过的步骤」。页面没给定价，也没给延迟数据。一个能看着你操作、还随时可能替你「确认」的语音助手，落地时最需要的可能不是更快的模型，而是模型之外的一步确认。</p>
+                    <p class="column-item-source">每日经济新闻 <a href="https://c.m.163.com/news/a/LEGD3DSP0512B07B.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/jwvoJ_JLaXA/" alt="AI acqui-hire 交易" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">买人不买公司，今年最时髦的退出方式被反垄断盯上了</h4>
+                    <p class="column-item-summary">12 月 18 日，PitchBook 盘了一遍今年最时髦的退出方式：acqui-hire——不买公司，买人和技术许可。英伟达是最大的买家，2025 年 12 月花 170 亿美元许可 Groq 的芯片技术并雇走创始人 Jonathan Ross，自那以后三笔这类交易共花了 239 亿美元。今年 8 月它又花 60 亿美元许可 Poolside 造编程模型用的软件、给 109 名员工发 offer，另外投 10 亿美元买股权，把那家公司估到 130 亿。苹果历史上不爱做大收购，2026 年却完成了四笔：Prompt AI、Animato、Huxe、Ascend.io。亚马逊 75 亿美元买 Decart 的 AI 优化软件，三位联合创始人一起进亚马逊，这个价格接近 Decart 五月 40 亿估值的两倍。也有卖得便宜的：Google 5 月用 8000 万到 9000 万美元拿走 Contextual AI 的 CEO 和研究团队，那家公司 2024 年估值 6.09 亿。结果分化也很大：Meta 3 月把 Dreamer 团队收进 Superintelligence Labs 后，Dreamer 的投资人拿回了比投入更多的钱；而 Meta 6 月收的 Virtue AI 团队，10 月就被解散了，理由是工作方式不合。转折在本周：美国司法部和联邦贸易委员会发布联合政策声明，明确 acqui-hire 必须接受反垄断审查。结构绕开了并购申报，监管现在打算按实质看。</p>
+                    <p class="column-item-source">PitchBook <a href="https://pitchbook.com/news/articles/ai-acqui-hires-timeline-2026" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Mtoa35fUTvs/" alt="AI 辅助医疗器械审评会议" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">药监局开会：要给 AI 审评建一套人机协同的规则</h4>
+                    <p class="column-item-summary">12 月 18 日，国家药监局在北京召开人工智能辅助医疗器械注册备案工作推进会，副局长雷平出席并讲话。会议的说法值得逐句读：要贯彻「人工智能+」行动的决策部署，加快构建人机协同的智能审评审批体系和规则体系，推进监管模式系统化转型。具体要求是「务实稳妥、循序渐进，实现小步快跑」——完善整体工作统筹调度机制，加快构建全国统一的规则体系，推进跨层级、跨区域高效协同，抓好经验提炼和梯度推广，同步加强数据全流程管理，守牢人工智能安全底线。参会的是药监局有关司局和直属单位，以及部分省级药监局负责人。「人机协同」这个词值得留意：短期不是 AI 替代审评员，是审评员带着 AI 干活，规则得先解决这个组合怎么分工。这不是第一次：10 月 20 日药监局刚开过「人工智能+药品监管」工作推进会，那次的名字里没有「医疗器械」，这次专指注册备案。过去两个月创新医疗器械的批文也没停：10 月 26 日人类 3 号和 10 号染色体异常细胞检测试剂盒、11 月 19 日冠状动脉造影微循环阻力指数计算软件，都是走创新通道上市的。批得越快，审评本身越需要工具。</p>
+                    <p class="column-item-source">国家药监局 <a href="https://www.nmpa.gov.cn/yaowen/ypjgyw/hyxx/ylqxhyxx/20261218155702134.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/3SuUqAkmHwk/" alt="雷珠单抗注射液获批" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">同一天，两家国产雷珠单抗获批</h4>
+                    <p class="column-item-summary">12 月 18 日，华东医药公告，全资子公司杭州中美华东制药的雷珠单抗注射液（研发代码 HJY28）拿到 NMPA 药品注册证书，获批上市。适应症覆盖湿性年龄相关性黄斑变性、糖尿病性黄斑水肿、视网膜静脉阻塞继发黄斑水肿等五类成人眼底疾病，以及特定类型的早产儿视网膜病变。这是华东医药眼科生物药领域第一个获批的品种，自主立项，公司拥有全球权益。雷珠单抗是人源化治疗性抗体片段，对 VEGF-A 各亚型尤其是 VEGF165 有高亲和力，通过抑制内皮细胞增殖、降低血管通透性来减少渗漏和新生血管形成。同一天，天津生态城的杰科生物自主研发的雷珠单抗注射液也获批上市，适应症范围与原研药诺适得完全一致。两家都是生物类似药。原研 Lucentis 2011 年 12 月进入中国，2017 年进国家医保。市场空间不小：中国眼底新生血管性疾病的抗 VEGF 抗体药市场从 2019 年 24 亿元长到 2025 年 64 亿元，年复合 17.7%，预计 2030 年 126 亿元；全球眼科抗 VEGF 药物市场 2025 年约 182 亿美元，2034 年预计 286 亿。抗 VEGF 已经是 wAMD 的一线治疗，但给药频率高、患者依从性差，未满足的需求还在。华东医药特别提到，这个产品覆盖糖尿病黄斑水肿和糖尿病视网膜病变两类并发症，可以和自家 GLP-1 产品矩阵在糖尿病并发症上协同。</p>
+                    <p class="column-item-source">证券日报 <a href="http://m.toutiao.com/group/7720635044569563689/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/aFtd4226PeU/" alt="新版医保药品目录挂网" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">新版医保目录还有 13 天执行，4 个药被调出但留了半年缓冲</h4>
+                    <p class="column-item-summary">新版国家医保药品目录 2027 年 1 月 1 日起执行。12 月 18 日，湖南省医保局把挂网路径、价格上限和办理时限讲清楚了：相关企业必须在 2026 年 12 月 31 日 24 时前完成价格调整或挂网确认，逾期未办的由省级层面按国家文件统一调整。这次集中挂网涉及六类药品：2026 年目录新增的谈判药、竞价药、协议内支付标准发生变化的谈判药、带支付标准转常规挂网的谈判药、商业健康保险创新药品，以及被移出目录的相关药品。已在湖南挂网的，企业可以在省招采子系统里自主调价，调整后即时生效；还没挂网的新增谈判药、竞价药和商保创新药，要在「价格联动管理」的「待确认」页签下办理，每个药品编码有「立即执行」和「到期执行」两种模式。价格上限也划了线：谈判药不高于医保支付标准，竞价药不高于现场报价，商保目录药不高于企业承诺价，都按最小包装挂网价确认；由谈判、竞价转为常规目录的药品，2027 年 1 月 1 日起修改价格形成方式。被调出的 4 个协议期内谈判药——贝前列素钠缓释片、小儿牛黄清心散、参龙宁心胶囊、帕米帕利胶囊——给了 6 个月过渡期，保用药连续。对医院来说，真正的考验在后面：目录换了，药事会开不开、进不进院，才是创新药能不能到病床边的那一步。</p>
+                    <p class="column-item-source">长沙晚报 <a href="http://m.toutiao.com/group/7720593401523094043/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/wCwDM0BE9kw/" alt="Project BEACON 新生儿监测" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">OpenAI 基金会掏 3740 万，给 1.1 万个新生儿装传感器</h4>
+                    <p class="column-item-summary">12 月 18 日，美国西北大学宣布启动 Project BEACON，用 OpenAI 基金会 3740 万美元的资助（属于该基金会新设的 High-Burden Diseases 计划），建一个前所未有的新生儿生理数据集。三年，19 家医院、约 1.1 万名新生儿（分布在 6 个国家，研究团队来自 7 个国家），收集 160 万小时连续生理数据，其中印度、尼日利亚、巴西占 9000 名，重点放在中低收入国家。项目由生物电子学先驱 John A. Rogers 领导，用的是他团队做的纽扣大小无线传感器，连续监测心率、心率变异性、呼吸、血氧、体温和运动。这套系统 2019 年就推出过第一代，之后在临床研究里验证、推广到了低资源地区的医院，上一代设备已获 FDA 许可，新一代会再申请。合作方包括西北大学的 Querrey Simpson 生物电子研究所、Northwestern Medicine、Sibel Health、麦吉尔大学、蒙特利尔儿童医院和爱丁堡大学的 Global Surgery Network。目标是让 AI 学会在新生儿病情恶化前 24 到 72 小时发出预警，识别脓毒症早期迹象，甚至把孕期和分娩时的母胎数据连起来，在出生前就发现风险。背景数字很硬：全球每年约 230 万新生儿死亡，其中约四分之三是早产并发症、产时缺氧和严重感染；在资源有限的医院，一个护士可能同时看 10 到 20 个新生儿，一天只手动查几次生命体征。数据集去标识后会向合格研究者开放。</p>
+                    <p class="column-item-source">Northwestern University <a href="https://news.feinberg.northwestern.edu/2026/12/18/northwestern-launches-37-million-ai-effort-aimed-at-saving-newborn-babies-lives/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">模型</span>
+            <span class="breaking-news-text">ASML 13 亿欧元投 Mistral，成为最大股东，参与 17 亿欧元 C 轮，估值 100 亿欧元，成欧洲最值钱 AI 公司，拿董事会席位</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">产品</span>
+            <span class="breaking-news-text">Skydive 的开源克隆一周冒出三个：Go 版 divemakeup、Rust 版 DeskDive、macOS 版 freefall</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">融资</span>
+            <span class="breaking-news-text">Databricks 40 亿美元新融资，估值 2360 亿，年收入超 80 亿、同比增 70% 以上</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">融资</span>
+            <span class="breaking-news-text">Physical Intelligence 15 亿美元，估值 206 亿，Avenir 和 Lux 领投</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">安全</span>
+            <span class="breaking-news-text">Keycloak 爆 9.6 分漏洞 CVE-2026-127227，身份代理登录可提权成 realm 管理员，12 月 15 日的 26.8.3 已修</span>
+            <span class="breaking-news-time">12-17</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">药品</span>
+            <span class="breaking-news-text">诺和诺德 Glemway（CagriSema）获 FDA 批准，全球唯一 GLP-1 加胰淀素复方减重药，68 周平均减重 20.4%</span>
+            <span class="breaking-news-time">12-17</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">微创脑科学 StraitPass 文曲一次性电子脑室内窥镜获 NMPA 批准，用于高血压脑出血微创清除</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">筛查</span>
+            <span class="breaking-news-text">FDA 批准 GRAIL 的 Galleri，首款多癌种血液筛查产品，50 岁以上无症状人群一次抽血查约 100 种癌症信号</span>
+            <span class="breaking-news-time">12-18</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：验证比生成贵得多</strong></p>
+        <div class="insights-highlight">
+            12 月 18 日这一天，Google 的 Helium 说自己便宜 25%、快两倍，OpenAI 的 GPT-Live-1.2 能一边说话一边看你的屏幕，Skydive 的开源克隆一周冒出三个。所有发布都在让 agent 产出更多、更快。只有 Anthropic 的 Rattle 反着来，把检查挪到代码运行之前，让 AI 写的程序自带机器可验证的证明。而它是以「研究预览、不维护、不接收贡献、没做安全审计、有已知漏洞」的状态发出来的。这个对比比任何 benchmark 都说明问题：生成侧的进步是以月计的，验证侧还停在研究预览。这也是为什么所有 agent 产品的落地都要靠人在回路——不是设计选择，是当前技术条件下的必然。Rattle 的价值不在于它现在能干什么，在于它诚实地告诉你验证这一侧离能用还有多远。
+        </div>
+
+        <p><strong>趋势二：这一周的钱没投给再做一个模型</strong></p>
+        <div class="insights-highlight">
+            Databricks 40 亿美元、估值 2360 亿，Physical Intelligence 15 亿美元、估值 206 亿，ASML 13 亿欧元买 Mistral 的董事会席位，英伟达 129 亿买 Hugging Face 的 1800 万开发者。这一周的大钱几乎没投给「再训一个更好的模型」，全投给了数据平台、机器人本体、光刻机和分发节点。同一周，美国司法部和 FTC 发联合声明说 acqui-hire 必须接受反垄断审查——那类交易买的也是人和技术许可，不是产品和收入。两件事指向同一个判断：真正的门槛不在模型权重里，在谁控制数据、谁控制算力、谁控制模型从哪下载。模型层在变成公共设施，收租的层在往上移。
+        </div>
+
+        <p><strong>趋势三：药监给自己装 AI，比给药装 AI 更急</strong></p>
+        <div class="insights-highlight">
+            12 月 18 日，药监局开的会是「人工智能辅助医疗器械注册备案」，讲的是人机协同的审评审批体系、全国统一的规则体系、跨层级跨区域协同、数据全流程管理，还特意提了「小步快跑」。同一天，湖南省医保局在安排新版医保目录的挂网，四部门那份创新药配备使用通知的落地讨论还在强调「不得限制品种数」「不纳入次均药费增幅考核」。一边是审批端给自己上 AI，一边是使用端在拆考核的墙。这两件事的紧迫程度不一样：AI 器械批得越快，审评本身越需要工具；而创新药能不能到病床边，卡点从来不在批不批，在批完之后医院敢不敢进、医生敢不敢开。这两件事拼起来看，监管是在从两头往中间走：入口端用 AI 提效率，出口端拆掉阻碍使用的考核。一个产品的命运，越来越取决于批完之后的那段路。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第243期 · 2026年12月19日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-19.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
