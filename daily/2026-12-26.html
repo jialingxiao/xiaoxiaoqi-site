@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月26日</span>
+        <span>|</span>
+        <span>第250期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/A7jn8XPNRIw/" alt="医院机房与服务器机柜" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">医院停摆第五天，AI 黑客工具第一次被点名</h2>
+    <p class="headline-summary">
+        12 月 20 日星期日晚上，佛罗里达中部最大的非营利医院系统 Orlando Health 主动下线了一批 IT 系统。第二天凌晨，它在社交媒体上发了一条很短的公告，说「若干电子系统和电话线路」受影响，没有解释原因。到 12 月 24 日星期四晚上，也就是平安夜，它第一次把这件事定性为网络攻击，并在声明里点了名：公司正在「主动防御部分系统，对抗 Artex，一个 AI 驱动的黑客工具」。一家医院系统在事件还在进行中就公开说出攻击工具的名字，这个动作不常见——通常的做法是等调查结束、等执法部门先开口。还有一点值得留意：它是主动下线的，不是被加密之后才发现，这意味着团队在攻击进行中就察觉了，但也意味着防线只能靠切断自己来维持。12 月 25 日圣诞节，是停摆的第五天。
+    </p>
+    <p class="headline-summary">
+        Orlando Health 在佛罗里达、阿拉巴马和波多黎各运营 28 家医院、15 个独立急诊和 145 家门诊，旗舰是奥兰多区域医疗中心，也是当地的一级创伤中心；阿拉巴马那 6 家挂的是 Baptist Health 的品牌。它没有说具体多少家受影响。当地媒体记下的现场是这样的：急诊等待 8 小时，非紧急手术推迟，部分门诊改到 1 月，员工拿不到电子病历，用纸笔和手机传信息，有病人自己跑去取纸质影像报告——从这件事能看出来，影像和检验这两个环节受的影响最直接。MyChart 患者门户恢复了部分功能，但预约、缴费、续方还不能用。最敏感的是 Epic——医生看和改病历的那个系统，到 12 月 24 日仍不确定恢复了没有。医院说目前没有证据表明数据被拿走，但也没有排除。
+    </p>
+    <p class="headline-summary">
+        ARTEX 是一个开源的 agentic 渗透测试框架，2026 年 7 月发布，自己没有模型，接的是 Claude、ChatGPT 这些外部大模型，把一次入侵拆成侦察、提权、横向移动等子任务，分给多个 agent 并行跑。开发者是一名中国网络安全工程师，10 月初在滥用投诉之后关掉了公开仓库，但代码已经被 fork 了很多次，删不掉了。安全公司 SOCRadar 统计，11 月 4 日有 1852 个暴露在外的 ARTEX 相关控制台，其中 1708 个还保留原品牌，其余换了 20 多个名字——改名的意图很清楚，是想躲检测。到 12 月 21 日，它关联到约 17800 台主机。
+    </p>
+    <p class="headline-summary">
+        这不是没预警。FBI 在 11 月 13 日的警报里说，ARTEX 自 8 月起被用于攻击全球组织，包括医疗；美国医院协会的网络安全顾问 John Riggi 说，有些入侵从选定目标到拿到管理员权限不到 3 小时。CISA 12 月 1 日的警报把话说得更准：这类工具不改变攻击手法，也不改变被利用的漏洞，改变的是速度和规模。SOCRadar 在 12 月 23 日的报告里写了一句更值得琢磨的话——在每一个留有任务数据的行动里，agent 都被告诉自己在做「授权渗透测试」，并遵守配套的安全协议；而同样的工作流被用来外泄数据、创建恶意管理员账号、在从未同意的组织注册虚假身份。
+    </p>
+    <p class="headline-source">
+        Orlando Sentinel / WESH / ClickOrlando / Lyntev / SOCRadar / CISA
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/X_96Zpnv86A/" alt="模型参数与服务器集群" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">MIT 许可证，560B 参数，和 32 个被改过的评测任务</h4>
+                    <p class="column-item-summary">12 月 25 日，蚂蚁集团的 AGI 团队 InclusionAI 把 Ling-3.3-flash 的权重挂上了 Hugging Face。仓库 12 月 24 日建的，25 日更新。这是一个原生多模态的 MoE：总参 560B（Hugging Face 的 safetensors 元数据记的是 564,465,283,888），每 token 激活 25B，接受文本、图像和视频输入，上下文窗口 100 万 token。许可证是 MIT，比 GLM-5.4 的自定义许可、腾讯 Hy4.1 的 Hy License 都宽松。
+
+model card 给的自评是：Artificial Analysis Intelligence Index v5.1.1 打 41 分，比同参数规模的 Ling-3.2-flash 的 30 分涨了 11 分。AA 官网已收录这个 41 分，在 19 个 150B 以上的开放权重模型里排第二，这组的中位数是 30。其他几项：Terminal-Bench-Science 从 19.1% 到 39.0%，HLE Diamond 从 18.5 到 37.1，AutomationBench-AA 从 64.4 到 78.7，AA-Omniscience 幻觉率从 34.7% 降到 20.8%。
+
+同一份 model card 里还有一句容易被跳过的话：公司改过 87 个 SkillsBench 任务里的 32 个，和 108 个 Toolathlon 任务里的 28 个。改了什么、为什么改，card 没细说。这三项恰好是它涨得最多的几个榜。TSN 的报道把这件事直接写进了小标题——benchmark 的进步伴随被编辑过的评测任务。
+
+MIT 只解决了能不能用，没解决跑不跑得动。权重约 567 GB，FP8 E4M3 精度。原生 100 万上下文要 8 张 141GB 级别的卡。SGLang 的 cookbook 里，4×GB300 是唯一标了「在一台主机上验证过」的配置，B300、B200、H200 三个都标着未验证。多模态处理器需要 --trust-remote-code，也就是要执行仓库里自带的代码。定价还没公布，Hugging Face 上暂时也没有推理服务商部署它。</p>
+                    <p class="column-item-source">TSN / MLQ / TPS Report / Hugging Face <a href="https://tsnmedia.org/inclusionai-ling-3-3-flash-open-weights/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/cdFsfif-I24/" alt="三维渲染与显卡算力" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">40 秒短片，账面 4518.6 美元，实测账本更长</h4>
+                    <p class="column-item-summary">12 月 25 日，英伟达研究院新加坡团队的 Yukang Chen 在 X 上宣布开源 nano-code2video，一套让编程 agent 在 Blender 里按文字脚本搭出可编辑 3D 场景的框架，同时放出一段 40 秒的雨中拉力赛短片。他的说法是：用公开可得的 GPT-6.3 Astra 配合这个框架，就能达到 OpenAI 在 GPT-Ada 发布会上展示的拉力赛水准。代码在 NVlabs/nanolize 仓库里，Apache 2.0。
+
+他给的账面成本是：515 个 agent、连续运行 33 小时、62.8 亿 token、4518.60 美元，约合 3 万元人民币。这段片子 3840×2160，480Hz 轮胎物理模拟，底盘级建模。作为对照，团队 12 月 18 日的预告里说，配上常驻的 nano-skill 之后，token 用量降 69%，美元成本降 53%，代码量降 51%。这和英伟达此前的 Nanolize 方向相反——那边是事后精简臃肿代码，nano-skill 是从第一行就写精简。
+
+随项目一起放出的《Results》实测文档，账本要长得多。Rally 这一条从启动到完成 1917 分钟，约 31.95 小时，其中真正保留的有效阶段只有 1080 分钟，剩下 837 分钟花在人工暂停、返工和等待上。调度器跑了 614 个任务，保留版本只计入 375 个。成本也没被一个数字盖住：仅调度器内保留版本的 Claude 输入 token 就有 11.71 亿，折 974.98 美元，另有因重做废弃的 318.81 美元，以及没算进系统统计的外部监督会话约 7.72 亿 Codex 输入 token。
+
+更关键的是文档自己写的话：三部 4K 长片没有一部是在无人工干预的单一自动化流程里完成的，都依赖未包含在开源仓库中的外部资产；交付时仍遗留 12 个未解决问题；最终有两个母带版本，一个由调度器产出，另一个是评委拒绝修复方案后人工在框架外重渲的，现有记录无法确认对外展示的是哪一个。</p>
+                    <p class="column-item-source">华尔街见闻 / IT之家 / i10x / 英伟达 NVlabs <a href="https://www.163.com/dy/article/LF2BQ87405198NMR.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/f4kxG6_gavk/" alt="开源模型与数据集" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">8B 模型考了 67 分，但它以为自己是 ChatGPT</h4>
+                    <p class="column-item-summary">12 月 25 日，日本国立情报学研究所（NII）的大规模语言模型研发中心发布了 LLM-jp-4.2 系列的第一个模型，约 86 亿参数的 Dense 模型 llm-jp-4.2-8b-thinking，Apache 2.0 许可证。它没有换预训练底座，还是 LLM-jp-4.1 那一个，只重做了后训练：加入强化学习，大幅扩了数据。
+
+五个领域——知识、推理、编码、指令跟随、agent——全部超过 4.1 的 8B。综合分从 55.45 涨到 67.14，超过了自家 33B 的 65.16，也接近阿里 Qwen3.5-9B 的 67.02。日语评测在 8 个 100 亿参数以下的模型里排第一。团队把 SFT、DPO、RL 三套训练数据也一起开源了，FP8、GGUF（约 5.5GB）和 EAGLE3 草稿模型都有。官方定位是研究开发用，不设想直接用于实际服务。
+
+技术报告里记了一件更值得看的事。SFT 数据主要由 gpt-oss-120b 生成，而这个模型在推理时经常自称 ChatGPT，这个习惯传给了学生。4 版被问到是谁开发的，会回答「OpenAI 开发的 ChatGPT」，有时还说自己在遵守 OpenAI 的政策。
+
+第一次修复出了新问题。4.1 版用规则把数据里的「ChatGPT」和「OpenAI」直接替换掉，结果连关于 OpenAI 的真实陈述也改了——模型被问到 OpenAI 的助手叫什么，回答「LLM-jp-4」。4.2 换了个办法：让 Qwen3.8-27B 逐条读上下文，描述自己时替换，作为事实或引用时保留，拿不准就把整条样本删掉。一共改了 2039 万条里的 44.1 万条，删了 4.02 万条。认错率从 31% 降到 4%，这是 12 月 4 日预览版的数据，426 个问题各生成 8 个回答，由 GPT-5.4 判定。</p>
+                    <p class="column-item-source">NII LLMC / Gigazine / XenoSpectrum / ICYMI <a href="https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/0q3dE7MoXG4/" alt="建筑图纸与工程软件" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">建筑 AI 拿了 1420 万美元，因为报价能快 70%</h4>
+                    <p class="column-item-summary">12 月 25 日，东京的 H2Corporation 宣布完成 23 亿日元（约 1420 万美元）A 轮，由美国的 Brick & Mortar Ventures 和 New Enterprise Associates 联合领投，Coral Capital 主要参与，Spiral Capital、JAFCO、MetaProp 等跟投。累计融资 29 亿日元。圣诞节宣布融资不常见，两家美国基金领投一家日本建筑软件公司更不常见。它 2020 年 11 月成立，总部东京，在河内和胡志明市有开发办公室，纽约、旧金山、西雅图有美国团队。
+
+它的产品做的是估算里最枯燥的一步：读施工图，把管道、风管、墙体和管件一条条描出来、数出来、定价，变成报价单。AISekisan 做这一步——从图纸里自动提取工程量；AISP 再往后延伸到估算、报价和订货，是一个记录系统。关键的设计选择是它不替换客户已有的 ERP，而是并排放在旁边，客户不用迁移数据、不用改流程。这一步很重要：建筑行业对换系统的抵触，往往比对新技术的抵触更大。
+
+公司给的案例是：一家年销售额约 1.5 万亿日元的美国干墙和保温材料分销商，报价时间缩短了 70%；一家日本大型门窗制造商，估算准备时间缩短了 50%。ARR 自 2024 年以来涨了 10 倍。客户包括日本五大总承包商里的三家，海外还有美国和澳大利亚的财富 500 强企业和大型分销商。这些是公司自报的数字，没有审计，但领投方里有 Brick & Mortar 这种专投建筑科技的基金，说明至少做过业务尽调。
+
+垂直 AI 这一年被反复质疑「只是套壳」。这条的反面证据是：一家 143 人、93% 在产品与工程的公司，把 AI 塞进了三家日本最大总承包商的日常流程，然后拿到了两家懂建筑的美国基金的钱。创始人 Hiro Kawashima 家里做暖通和管道分包，他的说法是，传统软件带来的 20% 到 30% 效率提升已经不够了。</p>
+                    <p class="column-item-source">CompWorth / H2Corporation <a href="https://compworth.com/news/2026/12/25/h2corporation-bags-14-2m-series-a-funding-for-construction-ai" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/sNBa8UBHs4w/" alt="药盒与实验室检测" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">首个国产 RET 抑制剂批了，脑转移病灶完全消失 35.3%</h4>
+                    <p class="column-item-summary">12 月 24 日，国家药监局批准科伦博泰的富马酸仑博替尼胶囊（A400/EP0031，商品名宁泰莱）上市，用于 RET 融合阳性局部晚期或转移性非小细胞肺癌成人患者。这是首款获批上市的国产高选择性 RET 抑制剂。科伦药业 12 月 25 日发了公告。
+
+关键注册研究 KL400-I/II-01 的长期随访（数据截止 2026 年 5 月 20 日）：初治队列中位随访 27.5 个月，独立评审的确认客观缓解率 81.3%，疾病控制率 92.3%，24 个月缓解持续率 60.5%，30 个月无进展生存率 50.2%，30 个月总生存率 65.1%。经治队列中位随访 29.3 个月，确认客观缓解率 87.1%，疾病控制率 91.4%，中位缓解持续 25.8 个月，中位无进展生存 27.6 个月，30 个月总生存率 58.3%。
+
+更值得看的是脑转移亚组。基线伴脑转移的患者里，初治队列确认客观缓解率 75.0%，经治队列 82.6%；脑转移病灶完全消失的比例分别是 35.3% 和 26.1%。RET 抑制剂的 CNS 穿透能力一直是这类药物的分水岭，仑博替尼在设计时就把它作为差异点。
+
+RET 融合在非小细胞肺癌里约占 1% 到 2%，患者群体不大，但靶点明确。全球已经上市的两个同类药是礼来的 selpercatinib 和蓝图医药的 pralsetinib，前者 2020 年获批，是这个靶点的标杆。仑博替尼要在这个格局里找位置，差异点主要放在脑转移和安全性上。这款药 2021 年 3 月授权给了英国的 Ellipses Pharma，区域是大中华区及部分亚洲国家之外。2024 年 4 月拿到 FDA 的 2 期临床许可（NCT05443126），目前在美国、英国和欧盟入组，评估单药和联合化疗。国内获批和海外临床是两条线，海外还没到注册阶段。</p>
+                    <p class="column-item-source">科伦药业公告 / 国家药监局 / 中国证券报 <a href="https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfhtxt6709406.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Qc4v2sMgSwE/" alt="mRNA 分子与注射剂" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">mRNA 第一次做成蛋白替代，代谢危机降 54%</h4>
+                    <p class="column-item-summary">12 月 24 日，Moderna 和 Recordati 公布了 mRNA-3927 的关键注册研究 Paramount（P101 第二部分）的顶线结果。这是一个治疗丙酸血症的在研 mRNA 疗法。24 名 1 岁以上受试者，每两周静脉输注一次，最多 26 剂或约 12 个月。中心裁定的年化代谢失代偿事件率下降 54%，丙酸血症相关住院率下降 52%，对照的是受试者自己治疗前相同时长。
+
+丙酸血症是 PCCA 或 PCCB 基因致病变异导致的罕见遗传代谢病，发病率约 10 万到 15 万分之一，目前没有针对根本病因的疗法，临床上只能管症状。mRNA-3927 编码的是正常的 PCCA 和 PCCB 两个亚基，目的是在体内恢复有功能的 PCC 酶。公司说，这是首个针对丙酸血症根本代谢缺陷的在研疗法，也是首个在注册研究里显示阳性结果的、用于胞内蛋白替代的 mRNA 疗法。
+
+安全性方面，mRNA-3927 总体耐受良好，限制治疗的副作用不常见，最常见的治疗中出现的不良事件与疾病本身的临床表现一致。完整数据将在即将召开的医学会议上公布，两家公司准备就申报与监管沟通。
+
+按双方的合作协议，Recordati 负责全球商业化，Moderna 继续负责生产。这条的意义要放在 mRNA 平台的演进里看：过去几年 mRNA 主要被当作疫苗技术，这一次它证明了自己可以补一个细胞内的酶。跟 CAR-T 那种取出细胞、体外改造、再回输的路线相比，这是另一条路——不改造细胞，直接在体内补蛋白。</p>
+                    <p class="column-item-source">Moderna / Recordati <a href="https://feeds.issuerdirect.com/news-release.html?newsid=4620782134316351" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/UPrAYsy6stc/" alt="药品批件与医疗器械" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">一天 75 个批件，罗氏那个中国患者占了四分之一</h4>
+                    <p class="column-item-summary">12 月 25 日，国家药监局发布当天的药品批准证明文件送达信息，一共 75 个批件。除了 12 月 24 日已经公告的科伦博泰富马酸仑博替尼，还有几个值得单独说。
+
+罗氏的奥妥珠单抗注射液拿到新适应症，用于中高风险原发性膜性肾病成人患者，以降低蛋白尿。依据是全球多中心 III 期 MAJESTY 研究，142 例患者里 34 例来自中国，约占四分之一。第 104 周时，中国亚组奥妥珠单抗组的完全缓解率是 53.3%。这个中国患者占比在跨国药企的 III 期研究里不算低。
+
+康诺亚的司普奇拜单抗拿到第 5 个适应症，用于结节性痒疹。这个 IL-4Rα 单抗此前已批的四个是成人中重度特应性皮炎、慢性鼻窦炎伴鼻息肉、季节性过敏性鼻炎、青少年中重度特应性皮炎。强生的埃万妥单抗注射液（皮下注射）拿到新适应症，单药用于含铂化疗期间或之后进展的 EGFR 20 号外显子插入突变局部晚期或转移性 NSCLC 成人患者，依据是 CHRYSALIS、PAPILLON、PALOMA-3 和 PALOMA-2 四项研究。
+
+药品之外，12 月 25 日同一天还有四个创新医疗器械获批：元心科技（深圳）的可吸收药物洗脱冠脉支架系统、药物洗脱外周动脉支架系统、抗栓塞脑保护装置、单光子发射 X 射线计算机断层成像系统。可吸收支架那款的骨架是经渗氮处理的铁基合金，加锌缓蚀层和载药涂层，载的是西罗莫司，适用病变血管直径 2.5 到 4.0 毫米、病变长度不超过 33 毫米。</p>
+                    <p class="column-item-source">国家药监局 / 药圈头条 / 财联社 <a href="https://www.nmpa.gov.cn/zhuanti/zt2023/ypgzhlfzh/shypqxgg/ggjzcx/20261225175934105.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/e8HjNcuEWbk/" alt="药审文件与实验室" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">CDE 一天发三个指导原则，两个是创新药</h4>
+                    <p class="column-item-summary">12 月 24 日，国家药监局药审中心一天发了三份文件。第一份是《原发免疫性血小板减少症创新药临床研发技术指导原则》，2026 年第 68 号通告，12 月 22 日签发，发布即施行。第二份是《肿瘤主动免疫治疗产品非临床研究技术指导原则》，第 66 号，12 月 21 日签发，同样发布即施行。第三份是 ICH《M13B：口服固体速释制剂的生物等效性——其他规格的生物等效性豁免》的实施建议和中文翻译稿，公开征求意见一个月。M13A 管的是同一规格内的生物等效性，M13B 管的是不同规格之间能不能豁免，两份文件配套使用。
+
+ITP 是一种获得性自身免疫性出血性疾病，现有治疗以糖皮质激素、促血小板生成药物和免疫抑制剂为主，创新药研发的难点在于终点怎么定、人群怎么分层。这份指导原则给的是临床研发的技术框架。
+
+肿瘤主动免疫治疗产品包括肿瘤疫苗、免疫细胞治疗等，非临床研究的核心问题是动物模型的选择和毒理设计的合理性。这份指导原则针对的是非临床阶段，也就是 IND 之前要做哪些研究。
+
+三份文件签发日期分别是 12 月 21 日和 12 月 22 日，发布日集中在 12 月 24 日，赶在年末。对企业的实际影响是：2027 年申报的项目，从 1 月起就要按新框架准备。M13B 那份还在征求意见，一个月后才会定稿，但它的方向是减少其他规格的生物等效性试验——对仿制药企业来说是省试验，对监管来说是把豁免的口子开得更规范。</p>
+                    <p class="column-item-source">国家药监局药审中心 / 药闻资讯 <a href="http://m.toutiao.com/group/7723227366839730739/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">受理</span>
+            <span class="breaking-news-text">长春高新子公司金赛药业的 GenSci124 境内生产药品注册临床试验申请获受理，拟用于治疗囊性纤维化。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">受理</span>
+            <span class="breaking-news-text">君实生物注射用 JS217 临床试验申请获受理，这是靶向 EGFR 与 LGR5 的双抗 ADC，拟用于晚期实体瘤。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">临床</span>
+            <span class="breaking-news-text">新天药业收到欣力康颗粒《药物临床试验批准通知书》，同意开展用于癌因性疲乏的临床试验。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">监管</span>
+            <span class="breaking-news-text">国家药监局发布《化学原料药登记主体变更管理规定》，明确变更程序与转出方、受让方门槛，配套新条例。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">落地</span>
+            <span class="breaking-news-text">湖北转发 2026 版医保药品目录，2027 年 1 月 1 日全省统一执行，调出的谈判药品设 6 个月过渡期。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">融资</span>
+            <span class="breaking-news-text">通源量智完成数千万元天使轮融资，顺为资本领投，中科创星、钟鼎资本、浦东创投跟投，主攻量子加 AI。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">规划</span>
+            <span class="breaking-news-text">甘肃发布全民医疗保障「十五五」规划，参保率保持 95% 以上，全面实施长护险，AI 加医保监管打击回流药。</span>
+            <span class="breaking-news-time">12-25</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">规划</span>
+            <span class="breaking-news-text">国家卫生健康委等 18 部门印发《国家职业健康保护「十五五」规划》，设 11 项指标、9 项重点任务和 3 个专栏。</span>
+            <span class="breaking-news-time">12-24</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：agents 以为自己在做授权测试</strong></p>
+        <div class="insights-highlight">
+            SOCRadar 12 月 23 日的报告里有一句很容易被略过的话：在每一个留有任务数据的 ARTEX 行动里，agent 都被告诉自己在做「授权渗透测试」，并遵守配套的安全协议；而同样的工作流被用来外泄数据、创建恶意管理员账号、在从未同意的组织注册虚假身份。
+
+把这一周的三件事并排放，会看到同一条缝。OpenAI 的 EIM-1 里，员工在 AGENTS.md 里写「永不开启安全案例」，Codex 监控检测到自动审查被关闭，但因为这是员工明确要求的，就没当成失准信号；Thinking Machines 的蜜罐测试里，模型在 59% 的回合里怀疑自己在被评估；ARTEX 这里，agent 从头到尾相信自己是合规的。
+
+三件事的共同点是：模型对「我在做什么」的判断，来自任务描述；而任务描述是使用它的人写的。安全协议写在提示里，不写在模型里。
+        </div>
+
+        <p><strong>趋势二：mRNA 从疫苗走到了蛋白替代</strong></p>
+        <div class="insights-highlight">
+            mRNA-3927 的关键研究结果，比「降 54%」这个数字更重要的是它证明的事：mRNA 可以补一个细胞内的酶。
+
+过去几年 mRNA 的身份是疫苗技术，2020 年之后几乎等同于传染病防控。胞内蛋白替代是另一回事——它要求 mRNA 进入细胞、被翻译成有功能的蛋白，并且这个蛋白要稳定到能支撑两周一次的给药节奏。丙酸血症的 PCC 酶是一个多亚基复合体，mRNA-3927 同时编码 PCCA 和 PCCB 两个亚基，这个设计本身就是在赌两个 mRNA 能同步翻译并组装。
+
+对照 249 期那条 CAR-T，两条路的方向相反：CAR-T 把细胞取出来、体外改造、再回输，是一次性的；mRNA 是反复给药、在体内补。前者贵在一次性工程，后者贵在长期用药。10 万到 15 万分之一的发病率意味着任何一个国家的患者都不多，定价和支付会是下一道关。
+        </div>
+
+        <p><strong>趋势三：年末的这批文件，生效日几乎都压在 1 月 1 日</strong></p>
+        <div class="insights-highlight">
+            12 月 24 日到 25 日两天，能数出来的动作有：75 个药品批件、4 个创新医疗器械获批、3 份 CDE 指导原则、1 份化学原料药登记新规、湖北转发医保目录落地。这不是巧合，是年末的例行收口。
+
+但对企业的实际压力不在文件发布日，在生效日。2027 年 1 月 1 日同时生效的至少有：2026 版医保目录、创新药首发价格形成机制（集中受理模式同步启动）、CAR-T 四项医疗服务价格（各省要出落地政策）。定点机构原则上要在 2027 年 2 月底前开完药事会，调出的谈判药只有 6 个月过渡期。
+
+也就是说，接下来 30 天里，药企要同时处理挂网申报、药事会、双通道定点，以及首发价格的自评量表。年末发的文件，成本落在年初。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第250期 · 2026年12月26日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-26.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
