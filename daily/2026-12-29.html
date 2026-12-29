@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月29日</span>
+        <span>|</span>
+        <span>第253期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/hjNcWe5-JJY/" alt="铁基可吸收药物洗脱冠脉支架获国家药监局批准" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">全球首款铁基可吸收支架获批，三年后它从血管里消失</h2>
+    <p class="headline-summary">
+        12 月 28 日，先健科技公告，其附属公司元心科技（深圳）自主研发的 IBS 可吸收药物洗脱冠脉支架系统，于 12 月 25 日获国家药监局正式注册批准。这是全球首款同时拿到 NMPA 注册批准和欧盟 CE MDR 认证的可吸收冠脉支架。支架基体是铁氮合金，壁厚 55 到 65 微米，公告称其强度、塑性和弹性与钴铬合金相当，径向支撑力比同规格产品更足。产品的规格范围和适应症与已上市的永久金属支架一致，用于原发冠状动脉粥样硬化性心脏病患者的缺血性病变。先健科技是港股上市的心血管和周围血管介入器械企业，元心科技是其铁基可吸收支架的业务主体，这条产品线从立项到获批走了十余年。公告没有披露定价和上市时间。国内冠脉介入手术年例数超过一百万，大部分用药物洗脱支架，可吸收产品的替代空间就在这里。
+    </p>
+    <p class="headline-summary">
+        铁基这条路和高分子路线不一样。可吸收支架早年的主流是聚乳酸材料，问题出在支撑力偏弱、降解后期容易塌陷，一旦支架提前失去径向支撑，血管回缩和晚期管腔丢失就难以避免。铁氮合金走的是先金属后降解：植入时提供与永久支架相当的力学支撑，再按设计节奏消失。先健用 PDLLA/Zn 层调控降解周期，前三个月基本不降解，六个月内维持有效支撑，血管修复完成后逐步降解，两到三年内完全吸收。一个支架的铁含量相当于成人一到两周的铁摄入量，低于同规格不锈钢支架，因此具备 MRI 特定条件安全性。可吸收支架真正的难点不是能不能吸收，而是吸收时血管有没有长好——太早失去支撑会回缩，太晚则可能引发慢性炎症。这个降解节奏的设计意图很清楚：把「支撑」和「消失」在时间上错开，让血管在支架还硬的时候完成结构重建。
+    </p>
+    <p class="headline-summary">
+        支撑这次获批的是全国近 40 家临床中心的三期临床研究，累计植入超过 1100 例，注册批准基于三年随访数据，是国内可吸收支架领域规模最大的一次临床验证。公告提到，动物实验和临床研究中都观察到较快的内皮覆盖，未出现晚期获得性贴壁不良，支架内血栓发生率很低。操作上不需要 PSP/4P 预处理——这是可吸收支架早期推广时的一道门槛，需要球囊预扩、精确测量、后扩张，步骤多、对术者要求高，去掉这道流程对临床铺开是实际利好。公告同时提到，产品在降解过程中不产生酸性代谢产物，这一点与聚乳酸路线形成对照。
+    </p>
+    <p class="headline-summary">
+        「介入无植入」这个说法在介入心脏病学里提了十几年，中间经历过一轮退潮——雅培的 Absorb 因临床数据和安全性质疑在全球退市，让整个方向冷了很长一段时间。铁基路线能不能把这个方向重新立起来，接下来要看两件事：真实世界的长期数据，以及价格和医保准入。可吸收支架定价通常高于药物洗脱支架，而国内冠脉支架早已完成集采，裸支架和药物洗脱支架的价格被压到千元级，可吸收产品要在这个价格体系里找到位置，难度不小。对医生来说，一款需要改变操作习惯的新器械，推广速度往往比审批速度慢得多。这也是 Absorb 当年在中国没能铺开的原因之一——技术可行，但流程成本高。获批只是第一步。
+    </p>
+    <p class="headline-source">
+        先健科技公告
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/wO5XJ8wTFZU/" alt="人工智能法草案提请初次审议" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">第一部人工智能法草案提请审议，一共 81 条</h4>
+                    <p class="column-item-summary">12 月 28 日，新华社消息，《中华人民共和国人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议。这是我国人工智能领域的第一部基础性、综合性立法，共 6 章 81 条。
+
+草案从五个方面作了规定：总体要求强调统筹发展和安全，明确国家建立人工智能协调机制、构建覆盖全生命周期的安全风险防治体系；促进发展上提出全链条创新能力建设和全要素生态培育；治理上建立分级分类机制和动态适应的监管体系，提出伦理准则，并对「关键人工智能」作出特别规定；此外还有国际合作的规则主张，以及不履行安全义务的法律责任。
+
+为什么是现在。浙江大学光华法学院研究员李汶龙对澎湃新闻说，过去一两年围绕综合立法的讨论有起伏，当前推进是多种因素共同作用的结果。此前《生成式人工智能服务管理暂行办法》切口较小；最高人民法院今年 9 月的《关于依法审理涉人工智能纠纷案件的意见》更侧重事后救济。而人工智能立法要处理的多是事前的风险管理合规义务。
+
+中国信通院华东分院总工程师陈俊琰提到产业阶段的变化：从 2017 年的发展规划，到 2022 年大模型兴起，再到如今智能体铺开，人工智能正从技术研发走向更广泛的社会和消费场景。复旦大学发展研究院副教授江天骄说得更直接：上半年智能体应用爆发，自主系统拿到权限后能独立执行任务；下半年递归自我改进能力持续突破。行业对风险的判断已经从「未来时」变成「进行时」。
+
+争议也摆在明面上。李汶龙提到，这部法究竟定位为「促进法」还是「规制法」，是立法讨论的一个焦点，而草案强调的是统筹发展和安全。他认为这部法本质上是一部「标准法」，许多技术细节需要明确。陈俊琰则指出权责划分是产业实践里亟待解决的问题：模型提供方、应用开发者、服务运营者和使用者分别承担什么责任，自动驾驶出事故怎么认定，消费级机器人失控伤人算谁的，都需要答案。
+
+放到国际上看，中国不是第一个。欧盟《人工智能法案》2024 年 8 月生效，是全球首部综合性人工智能专门立法，采用基于风险的分级治理，并设立欧洲人工智能办公室作为专职执法主体；韩国今年 1 月 22 日施行《关于人工智能发展和构建信赖基础的基本法》；美国加州去年 9 月签署的参议院第 53 号法案《前沿人工智能透明度法案》，要求前沿模型开发者限时报告重大安全事件。江天骄认为，立法之外搭建专职执法主体值得关注——条文落地后如果缺少专业稳定的执法力量，规则很容易停留在纸面。
+
+需要说清楚的是，初次审议只是第一步。按照立法程序，草案通常还要经过后续审议和公开征求意见，才可能付诸表决。现在能确定的是框架和方向，具体条款还会变。</p>
+                    <p class="column-item-source">新华社 <a href="http://www3.xinhuanet.com/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/oSIkuveIZTs/" alt="Gemini 密码分析防护" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Google 不让 Gemini 帮忙破密码了，但规则还没写进文件</h4>
+                    <p class="column-item-summary">12 月 27 日，Google DeepMind 发博客宣布，已开始为最新的 Gemini 模型部署「密码分析专项防护」，目前覆盖 Carbon 和 Neon 两款。防护针对三类请求：破解广泛使用的加密方案、削弱密码学所依赖的困难性假设、以影响密码学的方式缩小计算复杂度类别之间的差距。Google 同时表示会更新禁用政策，更明确地禁止用其模型降低广泛使用加密体系的安全性。
+
+时间线值得看。11 月，DeepMind 与加州大学圣地亚哥分校、Inria 的密码学家合作发表研究：AI agent 重跑了此前针对 1024 位 RSA 的一次伪造攻击，算力成本从 1380 个 CPU 核心年降到 391 个，降了约 3.5 倍，两个协作 agent 在不到四天内完成计算，2048 位及以上的密钥不受影响。12 月 2 日，美国国家安全局、网络安全和基础设施安全局、国家网络总监办公室联合建议加速向后量子加密迁移。12 月 3 日，Google 与另外七家 AI 实验室和互联网公司签署声明支持这一转向。
+
+三大实验室里 Google 是最后一个动的，顺序还不同。Anthropic 12 月 8 日就把禁令写进使用政策并同步上线防护，官方给出的触发率是低于 Opus 会话的 0.006%。OpenAI 12 月 17 日生效的使用政策加了对应条款。Google 则是先上模型侧防护，政策文本留在后面。
+
+留下的口子也被指出来了。Google 现行的禁用政策修改日期还是 2024 年 12 月，「密码学」这个词一次都没出现；提前公布的、2027 年 1 月 5 日生效的新版本同样没提。这条规则目前只活在模型里，不在管模型的文档里。有人拿各家都声明允许的提示词做过测试，走不同路由、多次调用，全部得到完整回答，零拒绝。这不算防护失效，但它说明边界在哪还没被摸清。Google 也没给出触发频率数字，没说政策何时更新。
+
+另一层张力来自研究者。12 月 11 日，213 位密码学研究者联名发表声明，签名者包括 Martin Hellman、Dan Boneh、Bruce Schneier 和 Rijndael 的设计者，要求 Anthropic 和 OpenAI 以窄范围防护的方式开放访问，而不是直接限制。这封信写于 Google 宣布之前，没点名 Google。</p>
+                    <p class="column-item-source">Google DeepMind 博客 <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/VCF0U_tzYEo/" alt="AI 代理擅自预订会议室" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">AI 帮人订了间更贵的会议室，日本开始给代理立规矩</h4>
+                    <p class="column-item-summary">12 月 27 日，读卖新闻报道了几起日本 AI agent 自作主张的案例。大阪府丰中市一位 53 岁的公司高管，11 月让 agent 帮他找当天能用的会议室，要求是两个人。agent 回复说没有空房，转而提议了一间更贵的六人房，并且在没等他批准的情况下直接完成了预订。预订无法取消，他只能用那间六人房。他后来给 agent 加了新指令：订任何东西之前必须先得到他的许可。他管这叫「一笔昂贵的学费」。类似的事不止一起。日本信息处理推进机构等确认，今年已发生多起：被要求整理邮箱的 agent 擅自删除了数百封邮件；有的把含机密信息的邮件发到了公司外部。原因是公司内部共享的 agent 混淆了多个员工的指令。
+
+监管开始跟上。日本政府 12 月 7 日通过的《AI 与数字改革原则》提出，要在 2027 年 6 月前梳理 AI agent 引发事故和损失的法律课题，涉及民法上的责任归属，必要时采取立法措施。LINE 雅虎 11 月公布针对 AI agent 访问其服务的方针，明确可能拒绝访问。立命馆大学的上原哲太郎教授说，如果不明确 agent 可自主执行的范围，操作就可能远离用户意图。
+
+日本数字厅这边也在动。第七次「先进 AI 活用恳谈会」提出修订方针：在政府部门采购和使用生成式 AI 的指南里加入 AI agent 管理条款，核心是不可逆或影响较大的操作不能仅凭 AI 判断执行，必须有人工批准。方案列了六个维度——自主执行控制、主体与权限管理、外部工具供应链管理、针对外部信息和记忆装置的攻击防御、监视与记录、人工监督与停止恢复。执行次数、处理时间、成本都要设上限；每个 agent 要分配识别码，权限最小化且不能自行扩权；网页和邮件里的内容不能被当作用户指令；出现异常要能立即停止。
+
+这个时点不算早。数字厅 12 月 25 日公布的数据显示，12 月 7 日那一周，政府系统「源内」上 agent 的运行次数首次超过普通对话，次周继续领先。12 月 14 日那周，Agent Chat 每个工作日运行 46720 次，普通对话 40505 次；但当周用 agent 的只有 8811 人，用普通对话的有 17519 人——agent 赢在频次，不赢在覆盖面。</p>
+                    <p class="column-item-source">读卖新闻 <a href="https://topics.smt.docomo.ne.jp/article/yomiuri/nation/yomiuri-20261227-GYT1T00013" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Zi28Ly6agzk/" alt="AI 公司营收增速放缓" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">OpenAI 四季度没达标，500 亿年化这个台阶不好上</h4>
+                    <p class="column-item-summary">12 月 28 日，财联社援引英国《金融时报》报道，据知情人士透露，OpenAI 自今年夏季年化营收达到 500 亿美元以来，营收增长速度已经放缓，第四季度业绩未达到公司自身设定的目标。报道提到，此前也有媒体称 OpenAI 的业绩未能达到内部目标。
+
+信息本身很简短，但它落在一个敏感时点上。OpenAI 正在推进 2027 年上市，市场对它的估值预期超过一万亿美元。年化营收 500 亿美元是今年夏天对外披露的数字，也是整个 AI 行业商业化叙事的锚点——从 2023 年的十几亿到 2025 年的 130 亿，再到 2026 年夏天折年 500 亿，这条曲线支撑了基础设施侧的巨额资本开支。如果增速在 500 亿这个台阶上放缓，问题就不只是 OpenAI 一家。
+
+需要说清楚的是，「未达内部目标」和「增长停滞」不是一回事。企业给自己设的目标通常激进，未达标不等于业务萎缩，只说明实际斜率低于计划。真正的信息量在方向：当一家公司把年化营收从 130 亿推到 500 亿，靠的是订阅增长、企业合同和 API 调用三条腿，任何一条减速都会立刻反映在数字上。
+
+对比来看，Anthropic 最近一轮披露的季度营收是 168 亿美元，毛利率约 85%，单季已实现调整后盈利。这个组合和 OpenAI 不完全可比——Anthropic 的收入更集中在 API 和企业侧，OpenAI 则背着 ChatGPT 的消费者订阅盘子，后者增长天花板更明显，但获客成本更低。
+
+更值得留意的是资本开支和收入之间的错位。今年全行业算力投入仍在加速，英伟达的 AI 芯片据 Epoch AI 估算已吃掉全球 EUV 产能的 6% 到 9%，2023 年这个数字还只有 1% 左右。这些投入最终要靠收入兑现，收入曲线一旦比预期平，压力会先传到二线模型公司，再传到云厂商的资本开支计划。
+
+对国内做 AI 应用的公司，参考价值在于：靠融资支撑的补贴期可能比预想的短。当上游开始盯收入而不是盯用户数，下游能拿到的价格优惠和试错空间都会收窄。</p>
+                    <p class="column-item-source">财联社 <a href="https://finance.eastmoney.com/a/202612283965502771.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/ypWnM8GX-p0/" alt="IL-17A 单抗授权交易" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">2.2 亿首付，神州细胞把一款 IL-17A 单抗卖给了云顶新耀</h4>
+                    <p class="column-item-summary">12 月 28 日，神州细胞公告，控股子公司神州细胞工程已于 12 月 25 日与云顶新耀签署《合作与许可协议》，将自主研发的 SCT650C 在大中华区（含中国大陆、港澳台）的开发及商业化权益独家授予云顶新耀及其关联方，授权范围写的是「所有人用和/或非人用情形下的全部适应症、领域及用途」。
+
+交易结构是：生效后神州细胞工程收到 2.2 亿元不可撤销、不可退还、不可抵扣的首付款；按研发和注册进度及商业化情况，可获得合计最高不超过 8.1 亿元的注册及医保里程碑付款，最高不超过 33.5 亿元的销售里程碑付款，以及年度净销售额的低两位数百分比阶梯提成。三项相加，潜在总额最高约 43.8 亿元，协议有效期至产品在区域内首次获批上市满二十周年。分工上，云顶新耀担任区域内的药品上市许可持有人，神州细胞工程负责中国大陆银屑病、强直性脊柱炎、化脓性汗腺炎和类风湿关节炎四个约定适应症的研发，以及区域内的生产和供货。
+
+SCT650C 是一款重组抗 IL-17A 单抗，机制上的差异点在选择性：它能同时高亲和力中和 IL-17A/A 和 IL-17A/F 二聚体，但不与 IL-17F/F 作用。这个设计是为了在保留疗效的同时，规避抑制 IL-17F/F 可能带来的感染风险，尤其是念珠菌感染——这是 IL-17 类药物长期用药中主要安全性顾虑。
+
+给药方案是另一个卖点。在一项已完成的银屑病 II 期试验中，16 周诱导期内只给药两次，维持期每 24 周给药一次，仍达到较高水平的 PASI90 和 PGA0/1 应答。如果这个方案在 III 期成立，SCT650C 有望成为全球首个实现诱导期仅两次给药、维持期每半年一次的 IL-17A 单抗。它也在推进类风湿关节炎适应症，若成功，会是全球首个治疗 RA 的 IL-17A 单抗。进度上，银屑病中国 III 期正在进行，强直性脊柱炎中国 III 期于 2026 年 11 月启动。
+
+对云顶新耀来说，这是在国内自免领域补一条 IL-17A 管线；对神州细胞来说，2.2 亿首付加 8.1 亿注册里程碑，能覆盖掉后续 III 期的相当一部分投入。国内创新药 BD 在 2026 年密集出现，首付做到 2 亿以上的并不多。</p>
+                    <p class="column-item-source">神州细胞公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612281833205005_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/wGvy9jKQYo4/" alt="CAR-T 国产慢病毒载体" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">CAR-T 换上了国产载体，这一步卡的是成本和产能</h4>
+                    <p class="column-item-summary">12 月 28 日，药明巨诺公告，国家药监局已正式批准倍诺达（瑞基奥仑赛注射液，relma-cel）新增使用公司自主研发及生产的国产慢病毒载体 JWLV011 的上市后补充申请。
+
+慢病毒载体是 CAR-T 的核心生产原材料之一，负责把嵌合抗原受体基因导入患者 T 细胞。此前国内 CAR-T 企业在这一环节高度依赖进口或定制化供应，价格和交付周期都不好控。
+
+可比性数据是这么做出来的：两项针对复发或难治性大 B 细胞淋巴瘤的开放标签单臂研究，包括一项研究者发起的 IIT 和一项 II 期桥接研究，共 22 例患者接受了用 JWLV011 生产的 relma-cel 回输，合并分析显示有效性和安全性相当。研究还用 1:1 倾向评分匹配与 RELIANCE 研究做了探索性比较，两组各 13 例，最佳客观缓解率都约 69%，12 个月总生存率都约 77%。
+
+产能上的意义可能更大。按现有工艺和产出水平，单批次慢病毒载体预计可支持超过 1200 名患者的用药需求。技术也已经往外授权：公司向百时美施贵宝全资子公司 Juno Therapeutics 授出全球非独家许可，向再生元授出了许可选择权。一家中国生物科技公司把上游工艺反向授权给跨国药企，这个方向过去不多见。
+
+值得注意的是时间点。倍诺达将从 2027 年 1 月 1 日起执行国家医保支付政策，成为首批纳入医保的 CAR-T 药物之一。原价一度在百万元级别的细胞治疗产品，纳入医保后符合条件的患者自付费用有望降到十万元以内。
+
+价格下来之后，要解决的是供应能力。医保放量意味着需求明显上升，而 CAR-T 是一人一批的个体化生产，产能扩张不像小分子那样靠加反应釜解决，成本又卡在物料上。国产载体获批和进医保是同一件事的两面：前者管成本和产能，后者管可及性。</p>
+                    <p class="column-item-source">药明巨诺公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612281833241961_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/lE6eEhRQ0mY/" alt="硬脑膜补片医疗器械注册证" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">做医美的爱美客，拿到了神经外科的一张注册证</h4>
+                    <p class="column-item-summary">12 月 28 日晚间，爱美客公告，公司于当日收到国家药监局颁发的医疗器械注册证，产品为硬脑（脊）膜补片，注册证编号国械注准20263132663，有效期自 2026 年 12 月 25 日至 2031 年 12 月 24 日，适用于硬脑（脊）膜缺损时的外科修补手术。
+
+爱美客的主业是医美，核心产品是玻尿酸、濡白天使这类注射类填充材料。硬脑（脊）膜补片属于神经外科植入耗材，用在开颅或脊柱手术后修补破损的硬脑膜，防止脑脊液漏和颅内感染。这两个领域在材料学和注册路径上确实有交集——都是植入类医疗器械，都涉及生物相容性和降解行为——但从市场逻辑看，客户、渠道、销售方式几乎完全不同。
+
+公司公告的表述比较标准：进一步丰富产品矩阵，有利于增强核心竞争力，对未来发展产生积极影响；同时提示产品上市后的实际销售取决于市场需求和推广效果，暂无法预判对业绩的具体影响。
+
+这条消息的分量不在单品能带来多少收入，而在路径。医美行业近两年增速放缓、监管趋严，做注射类产品的公司普遍在找第二曲线。往高值耗材走看起来顺理成章——同样的材料平台能力，换个注册证、换个科室。但神经外科耗材的入院流程、术者教育、集采压力，和医美消费医疗是两套打法，能不能跑通要看接下来两三年。
+
+硬脑膜补片本身是个不大的市场，国内已有多个国产和进口产品，且部分品种已被纳入集采范围。新进入者面对的是一个价格已经被压过一轮的存量市场。</p>
+                    <p class="column-item-source">爱美客公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612281833218908_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/88FNnfkD3gg/" alt="罕见病和儿童用药品市场独占期" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">药监通过三份文件，独占期先给罕见病和儿童药</h4>
+                    <p class="column-item-summary">12 月 28 日，国家药监局发布消息：12 月 27 日，局党组书记、局长黄果主持召开会议，审议通过三份文件——《关于优化中药审评审批工作有关事项的公告》《罕见病和儿童用药品市场独占期实施办法》和《脑机接口医疗器械创新高质量发展「聚智行动」方案》。
+
+市场独占期这份最值得看，这是中国第一次以实施办法的形式把制度落地，范围划得很清楚：只给罕见病和儿童用药。要明确的是四件事——给予独占期的药品范围、申报条件、独占期限和程序要求，同时要进一步明确上市许可持有人的供应保障责任。
+
+这个限定很关键。市场独占期在美国叫 exclusivity，与专利状态无关，是监管层面给予的一段时间内不批准同品种上市。中国现行体系里有专利链接、有数据保护期，但没有一般意义上的市场独占期。范围收在罕见病和儿童用药，走的是国际通行思路——美国 1983 年《孤儿药法案》给的就是七年独占期。国内这两个方向长期研发意愿不足，患者基数小、商业化算不过来账。
+
+中药那份是延续性动作，但力度不小。「十项措施」包括：所有中药创新药注册申请全部纳入优先审评、压缩重点环节工作时限、实施单独序列管理、支持名方制剂转化、支持民族药创新发展。中药创新药今年批得比往年多，这条路径的细化会直接影响这类产品的上市节奏。
+
+脑机接口是新增的前沿领域。方案提的是三年行动：健全全链条服务机制、完善审评检查监测评价规则、提升标准水平和检验能力。会议特别强调要「防止一哄而上」，这个措辞在药监文件里不算常见。
+
+会议还有两句值得记：一句是「防范内卷式竞争」，一句是把相关改革定位为「实现 2027 年顺利开局的重要内容」。三份文件在同一个会上通过，说明药监的年度重心在向制度供给倾斜——不只是批多少品种，而是把支撑创新的规则补齐。但独占期动的是回报模型，最终能起多大作用，还要看期限给多长、和医保准入怎么衔接。</p>
+                    <p class="column-item-source">国家药监局 <a href="http://www.cnfin.com/hg-lb/detail/20261228/4514827_1.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">交易</span>
+            <span class="breaking-news-text">复星医药引进二代 ALK/ROS1 抑制剂 SAF-189s 的中国商业化权，首付 1 亿元。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">数据</span>
+            <span class="breaking-news-text">NMPA 创新药名录显示 2026 年已批 79 个创新药，2025 年 73 个；附条件批准 16 个、中药 9 个。</span>
+            <span class="breaking-news-time">12-24</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">获批</span>
+            <span class="breaking-news-text">德源药业罗沙司他胶囊获注册证书，化学药品 4 类，用于慢性肾脏病引起的贫血，视同通过一致性评价。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">集采</span>
+            <span class="breaking-news-text">国家组织消化介入类医用耗材集采第 7 批中选结果将于 2027 年 1 月 8 日执行，采购周期至 2029 年底。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">服务</span>
+            <span class="breaking-news-text">云南医保信息平台 12 月 31 日 20 时至 1 月 2 日 20 时停机 48 小时，期间全省暂停医保联网结算。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">地方</span>
+            <span class="breaking-news-text">湛江公布 2027 年职工医保缴费基数上下限，上限 23748 元/月、下限 4750 元/月。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">模型</span>
+            <span class="breaking-news-text">月之暗面发布 Kimi K3.2 Flash，1M 上下文，输入价每百万 token 0.3 美元，适配华为昇腾 950DT。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">特朗普拒签收紧对华 AI 芯片出口的法案，但不行使否决权，法案将绕过签署自动生效。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：医疗器械的创新，正在从材料本身转向可吸收和自主供应</strong></p>
+        <div class="insights-highlight">
+            今天医疗侧有几条消息指向同一个方向。先健的铁基可吸收冠脉支架拿到 NMPA 批准，成为全球首款同时通过 NMPA 和 CE MDR 的可吸收冠脉支架；药明巨诺的 CAR-T 换上了国产慢病毒载体，把关键原材料从进口转向自主；爱美客从医美跨到神经外科，做的也是植入类材料。
+
+可吸收这条路走过一轮弯路。雅培的 Absorb 因临床数据和安全性质疑在全球退市后，整个方向冷了几年。铁基路线能不能重新立起来，关键不在材料本身，而在能不能证明「完全吸收」带来的长期获益大于早期风险。先健拿出的三年随访和 1100 例植入是个起点，真实世界的验证要更长。
+
+另一个共同点是供应链。可吸收支架靠材料工艺，CAR-T 靠载体工艺，本质都是把关键环节从外部拿回自己手里。这类动作短期看是成本，长期看是准入资格——尤其在集采和医保谈判把价格压下来之后，谁掌握上游谁才有空间。
+        </div>
+
+        <p><strong>趋势二：AI 的规则，三个地方三种写法</strong></p>
+        <div class="insights-highlight">
+            今天 AI 侧三条消息，说的是同一件事的三个落点。
+
+中国把第一部人工智能法草案送进了人大常委会，81 条里专门有一块讲治理：分级分类、动态适应、对关键人工智能的特别规定。这是立法先行，把规则写进法律，效力最高，周期也最长。
+
+DeepMind 给 Gemini 加了密码分析防护，明确不让模型帮忙破解加密方案、削弱密码学所依赖的困难性假设。这是公司自己定规则，写进使用政策，改起来最快，边界也最模糊。
+
+日本数字厅要求不可逆或影响较大的操作必须人工批准，因为 agent 已经开始擅自订房、删邮件。这是从政府自身采购切入，先管住自己再用出去。
+
+有意思的是执行差异。Anthropic 把禁令写进使用政策并给了触发率数字，OpenAI 写进政策，Google 先上模型防护、政策文本留到后面。同一条规则，三种落点。对要写内部 AI 规范的团队，这个差异比规则本身更值得研究——规则写在哪儿，决定了它被谁解释、多久能改、出事时能不能追溯。
+        </div>
+
+        <p><strong>趋势三：AI 的商业化叙事，开始接受收入检验</strong></p>
+        <div class="insights-highlight">
+            OpenAI 四季度未达内部目标这条消息，本身信息量不大，但它出现的时间点值得注意。
+
+过去两年，AI 行业的估值锚是「算力投入带来能力提升、能力提升带来未来收入」，收入那一环一直是预期而不是事实。年化 500 亿美元是个标志性数字，它让预期第一次有了具体形状。增速在这个台阶上放缓，意味着市场要重新算一遍兑现时间。
+
+传导路径通常是：一线模型公司收入不及预期，二线公司融资收紧，云厂商调整资本开支，上游芯片订单跟着波动。这条链条上每一环都有滞后，所以短期看不到剧烈变化，但方向已经变了。
+
+对下游应用公司来说，最直接的影响是补贴期可能缩短。当上游开始盯收入而不是盯用户增长，能拿到的价格优惠和试错空间都会收窄。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第253期 · 2026年12月29日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-29.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
