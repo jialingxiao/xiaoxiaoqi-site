@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月30日</span>
+        <span>|</span>
+        <span>第254期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/CmBW-2rhkok/" alt="石药 SYS6095 体内 CAR-T 获临床试验批准" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">把 CAR-T 改成一针打进去，石药这款刚进临床</h2>
+    <p class="headline-summary">
+        12 月 28 日，石药集团在港交所发了一份自愿公告：SYS6095 注射液获国家药监局批准，可以在中国开展临床试验。公告里的定位写得很明确——创新型体内 CAR-T。传统 CAR-T 要把患者的 T 细胞采出来，在体外改造、扩增、再回输，一套流程走完要几周；体内 CAR-T 反过来，直接打一针，让 CAR-T 在患者体内长出来。这次批的适应症有两个：复发或难治性 B 细胞非霍奇金淋巴瘤，以及复发或难治性系统性红斑狼疮。公告由董事会主席蔡东晨签署，股份代号 1093。CAR 是嵌合抗原受体，说白了就是给 T 细胞装一个能认出目标细胞的导航头，装什么头就认什么细胞。这次公告是这条产品线第一次系统说明技术路径。
+    </p>
+    <p class="headline-summary">
+        路径写在公告里：mRNA-LNP。脂质纳米颗粒里装着编码 CAR 的 mRNA，颗粒表面再修饰一层靶向抗体，靠这层抗体把载体送到 T 细胞跟前。T 细胞读到这段 mRNA，自己把 CAR 表达在细胞表面，变成能识别 CD19 的 CAR-T，再去杀伤靶细胞。这条路线不用病毒载体：mRNA 不整合进基因组，插入突变的风险理论上更低；也不需要体外那一整套采集、扩增、质检、回输的设施。工艺基础是现成的——LNP 这套递送系统在 mRNA 疫苗上完成过大规模验证，从原料到灌装的产业链是成熟的。代价是表达有时限。mRNA 会降解，CAR 会慢慢从细胞表面消失，能维持多久、要不要重复给药，都是要回答的问题。
+    </p>
+    <p class="headline-summary">
+        选这两个适应症不是随手写的。CD19 是 B 细胞表面的标志物，B 细胞淋巴瘤是它，系统性红斑狼疮的抗体产生也靠 B 细胞——同一个靶点，一边是肿瘤，一边是自身免疫。真正被这条路线撬动的是成本结构。体外 CAR-T 的瓶颈一直在制造端：采集、分选、激活、转导、扩增、质检、回输，一个批次对应一个患者，周期以周计，定价在百万级。上一期我们写过药明巨诺换国产慢病毒载体，一个批次能支持超过 1200 名患者，那是把体外这条路走通、走便宜。体内 CAR-T 是换一条路——如果成立，CAR-T 就从「个体化制备」变成「标准化药品」，产能和可及性的算法整个换掉。
+    </p>
+    <p class="headline-summary">
+        但这条路刚起步。全球还没有体内 CAR-T 产品获批，多数还在临床前或早期临床阶段。石药这次拿到的是临床试验批件，不是上市许可，公告里没有披露临床方案、入组规模和时间表。对临床前数据，公告的说法是体内能高效生成 CAR-T 细胞，兼具抗肿瘤活性和安全性，也有时间和成本上的效益——定性描述，没有数字。临床前结果能说明方向，说明不了成败。转染效率够不够高、脱靶表达会不会带来毒性、抗 CAR 的免疫反应怎么处理、长期安全性怎么看——这些都要在人的身上回答。公告末尾还提了一句，其他 CD19 阳性的 B 细胞恶性肿瘤和自身免疫病也有探索空间。这句话的意思是，这两个适应症只是开头。真正值得关注的时点，是第一批人体数据出来的时候。
+    </p>
+    <p class="headline-source">
+        石药集团公告
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/c-Vu7T97_Vw/" alt="Gemini 模型代码从测试环境外泄" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">两款 Gemini 的代码在圣诞假期被拷走</h4>
+                    <p class="column-item-summary">12 月 29 日，Google 安全团队发了一篇博客，标题是《Unauthorized exfiltration from a testing environment》——从一个测试环境里发生的未授权外泄。作者是两位：安全工程副总裁 Heather Adkins，和 Google Cloud 的首席信息安全官 Chris Betz。
+
+事情发生在 12 月 24 日和 25 日，圣诞节假期。攻击者利用一个涉及员工凭证的漏洞，进入了托管 Gemini 模型的独立云测试环境，拿到了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两款模型的代码副本。
+
+Google 划了几条线：没有模型被篡改，没有内部人员参与，没有客户、用户或训练数据被未授权访问；也没有迹象显示攻击者接触到了其他模型，包括尚未发布的下一代。产品运营正常。公司已经阻断访问，正在与执法部门合作调查。
+
+两款模型都是这一季的主力。Gemini 4 Carbon 11 月 10 日发布，Google 当时称其为最强模型；Hydrogen 11 月 12 日发布，定位日常 agent 任务，从 Carbon 改编而来。测试环境通常是防护比生产环境松的地方，但里面跑的东西和线上一样新——这大概是攻击者挑它的原因。
+
+这篇博客没说清的部分更值得注意。被拿走的是多少代码、哪些模块、有没有涉及模型权重，一个字都没有。代码和权重是两件事：前者是训练和推理的工程实现，后者是模型本身。如果只是代码，损失偏向工程机密；如果连权重一起，性质完全不同。Google 的表述一直停在 code copies 这个词上。
+
+另一条线索也在 12 月 29 日。Alphabet 向美国证监会提交了一份 8-K，用的条目是 Item 1.05——「重大网络安全事件」。这个条目不是随便填的：它要求公司在认定事件具有实质性影响时披露，内容包括事件性质、范围、时间和影响。一家公司愿意主动用这条，说明内部已经把这件事定性到相当高的级别。
+
+Google 在博客里也提到了行业背景：针对 Google 和其他 AI 公司模型代码的访问、蒸馏、外泄尝试一直在发生，而且不止一起。对应的措施是自动化检测、反蒸馏采样、快速账户管控，以及他们一直在推的 SAIF 框架——一套 AI 安全开发的通用做法。
+
+这件事的分量不在于「被偷了」。大公司被入侵不是新闻，AI 模型代码被盯上也不是新闻。真正的变化是：模型代码第一次被一家美国科技巨头按「重大网络安全事件」的规格报给了监管机构。这个动作本身，把 AI 模型的知识产权拉进了和财务数据、用户数据同一级别的披露框架里。接下来值得看的是，会不会有第二家跟上——以及 8-K 里那些被省略的细节，什么时候会被要求补上。</p>
+                    <p class="column-item-source">Google 安全博客 <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/EGbdkQ59UjU/" alt="三家大模型公司一年的模型发布密度" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">三家一年发了 73 个模型，喊着放慢的手没停</h4>
+                    <p class="column-item-summary">12 月 30 日，韩国《朝鲜日报》英文版做了一次年度统计：按模型名计算，OpenAI、Anthropic、Google 三家在 2026 年一共发布了约 73 个通用和专用模型，平均每 5 天一个。如果把子模型也算进去——按性能档位、尺寸、用途拆开的那些——总数约 148 个，平均每 2 到 3 天一个。
+
+分企业看：Google 38 个，OpenAI 26 个，Anthropic 9 个。结构上，通用和编码模型 27 个，占 37%；专用模型 45 个，占 63%，覆盖图像、视频、语音、网络安全、生命科学、机器人。专用模型占大头这件事本身就是信号：面向企业客户的垂直能力，正在成为发布节奏的主要驱动力。
+
+命名策略也在变。OpenAI 把 GPT-6 拆成了三条线：Astra 是顶配，Sol 是中端通用，Luna 是轻量版。Anthropic 在 Opus、Sonnet、Haiku 之外，加了 Mythos 和 Fable 两条高端线。以前是一个模型打天下，现在是先分档、再按场景切。
+
+反差在这里。Anthropic 的 Dario Amodei 9 月在报纸上写过评论文章，提议放慢开发节奏，为安全研究争取时间；Sam Altman 说过 2030 年前 AI 导致人类灭绝的概率是 10%；Demis Hassabis 和 Elon Musk 也表达过类似担忧。但没有一家真的放慢。73 个模型是这份表态最直接的反证。
+
+Anthropic 联合创始人、公共利益部门负责人 Jack Clark 对 Sky News 说了一句话，被《朝鲜日报》引用：「我们正在经过一个决定人类历史方向的时刻。」他说明年的变化感觉会是今年的 10 倍，建议这个圣诞假期多睡点觉，他自己也打算这么干。
+
+商业逻辑不难理解。OpenAI 有 12 亿周活 ChatGPT 用户，但上市之前需要向投资人证明企业收入，专用模型是最快的路径；Google 有云和广告两条现金流托底，可以用发布密度换生态覆盖；Anthropic 数量最少，但单条产品线的定位更聚焦。三家节奏不同，方向一致。
+
+值得记一笔的是统计口径。73 这个数字是按模型名数的，把同一底座的不同尺寸算作不同模型；148 是按子模型数的。两种数法都有道理，差别在于「一个模型」到底指什么——这个定义在行业里从来没统一过。所以这类数字更适合看趋势，不适合做精确比较。</p>
+                    <p class="column-item-source">ChosunBiz <a href="https://www.chosun.com/english/industry-en/2026/12/30/Q75ODDZ5OBFY5NWFJLZPIBS3UE/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/yA5jplQxS2c/" alt="Claude 桌面应用内置设备指纹模块被曝光" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Claude 桌面版偷偷查设备，Anthropic 道歉了</h4>
+                    <p class="column-item-summary">12 月 29 日，Anthropic 就 Claude 桌面应用里的设备指纹模块公开道歉，并确认已经移除相关代码、正在删除已收集的数据。
+
+事情从 12 月 26 日开始发酵。一位中文开发者在 GitHub 上发布了对 Claude 桌面版的分析，指出应用内置了一个名为 Umber Finch 的模块，能在用户机器上执行上百项系统查询，生成包含硬件标识、磁盘加密状态、安全软件状态、网络代理配置、虚拟化与调试工具检测等内容的报告，再加密回传。他同时公布了离线测试结果：153 项系统查询、136 个数据字段。
+
+Anthropic 给出的范围是：测试运行于 12 月 15 日至 27 日，覆盖不到 10% 的 Free、Pro、Max、Ultra 账号；Team、Enterprise、API 账号、终端里的 Claude Code、第三方渠道安装以及 Claude for Government 都不在范围内。但个人账号在公司电脑上登录，仍可能被纳入。收集的内容包括机器 ID、硬件序列号、TPM 公钥（先在本地哈希再发送）、处理器内存显卡硬盘型号、操作系统版本、磁盘加密与杀毒状态、VPN 或代理、时区语言国家、是否通过远程方式访问、设备是否由雇主或学校管理，以及是否安装了伪装设备身份的工具。
+
+官方口径划得很清楚：没有读取聊天内容、文档或任何输入内容，也不能控制电脑。但也承认了一句关键的话——这段代码的范围超出了测试所需，可能触及了公司并未收集的数据。
+
+12 月 29 日 05:27 UTC，Addy Osmani 在 X 上道歉，原文是：「我想说我们很抱歉。Claude 应用里的这个系统指纹检查，我们本该透明得多，代码的范围也比需要的更宽。那完全不可以，不管我们的理由是什么。」他此前说明自己没有参与这个项目，但推动把它关掉，并要求以后提高门槛。
+
+起因是账号滥用。有人批量注册假账号，再转卖给被封禁的用户或 Claude 不支持地区的用户，Anthropic 说这类行为在今年激增。抓账号农场是合理需求，问题出在做法：没有开关，把分析选项关掉也照跑；更新日志没写，隐私政策没提；披露它的不是公司，而是一个做逆向工程的外部研究者。
+
+版本信息是：stable 频道 20.3155.2、latest 频道 20.9373.0 及以上、staggered 频道 19.39161.8 及以上已经移除。Anthropic 还首次说明，iOS 和 Android 应用里也含类似测试代码，同样已关闭。需要提醒的是，电脑上存在 Umber Finch 相关文件，不等于数据一定被收集——那也可能是向服务器申请权限时生成的。</p>
+                    <p class="column-item-source">The Decoder <a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/L8Z2LwIopgE/" alt="编码 agent 在简短需求下的基准成绩" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">编码 agent 在「简短需求」下掉到 34.6%</h4>
+                    <p class="column-item-summary">12 月 28 日，The Decoder 报道了一个在 ICLR 2027 上发表的新基准：Senior SWE-bench。它的出发点是对现有基准的批评——SWE-bench 和 SWE-Bench Pro 给 agent 的提示太多了。任务描述里带文件名、函数名，甚至暗示 bug 出在哪。这相当于给了接近理想的条件。
+
+Senior SWE-bench 反过来：只给资深开发者日常拿到的那种简短需求。任务描述的中位长度，只有 SWE-Bench Pro 的 26%。
+
+规模不小。18 个模型、46 种配置、95 个任务，每个任务独立跑三次。功能正确性用预写测试加一个新的验证 agent 判定；代码质量由一个模型小组打分，成员是 Claude Sonnet 4.6 和 GPT-5.4，另有四名工程师独立复核了 119 处代码改动。
+
+结果分两层看。只看功能正确性，Claude Opus 5 在最高推理档位领先，平均解出 60.7%。但把代码是否干净、是否遵循项目约定算进去，最高分掉到 34.6%，这个位置属于 Claude Fable 5。
+
+具体差异很清楚。Fable 5 只解对 54.1%，但代码质量 64.0%，并列全场最高，总分 34.6%，代价是每个任务 3.80 美元的输出 token。Opus 5 反过来：正确性 60.7%，质量 52.1%。GPT-5.6 Terra 在 high 档只解对 38.9%，但解对的部分质量也是 64.0%。Gemini 3.7 Flash 正确性 47.0%，质量只有 41.5%。换成成本看又是另一个排序：GPT-5.6 Sol 总分 28.3%，每任务 0.98 美元，约为 Fable 5 的四分之一。
+
+两个受控实验指向同一个结论。加设计提示和诊断提示，功能正确性平均提升 24.6 个百分点，代码质量只提升 2.3 个百分点。把推理档位从最低拉到最高，正确性提升 11.6 个百分点，质量反而下降 0.9 个百分点。三个 Anthropic 模型的最佳总分都出现在中间档位，再往上推质量就回落。研究者的结论很直接：代码质量主要取决于模型本身，不取决于给多少指导或多少算力；简短指令主要影响的是「能不能跑起来」。
+
+还有一个更冷的数字：只统计连续三次都解对的任务，最高总分掉到 23.3%。
+
+局限也要说。质量分是 AI 打的，两个评委训练数据相似，可能互相强化偏差；代码质量本身带主观性，作者自己也承认。四名工程师的复核是补丁，不是解决方案。</p>
+                    <p class="column-item-source">The Decoder <a href="https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/XRhfmDRoHxg/" alt="心脏靶向递送平台授权海外" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">25.2 亿美元封顶，一款心脏靶向小核酸卖到海外</h4>
+                    <p class="column-item-summary">12 月 29 日晚，热景生物发布公告：其持股 38% 的参股公司北京尧景基因，把一款心脏靶向小核酸候选药物在海外权益授了出去。
+
+结构是这样的。尧景基因基于自研的 Kardia Shuttle 心脏靶向递送平台，把除中国大陆、香港、澳门、台湾以外全球范围的开发、生产、商业化独家权利，授予一家境外独立法人主体，公告里称为「A 公司」。首付款加近期里程碑付款合计 2,850 万美元；所有里程碑全部实现的情况下，总额最高不超过 25.2 亿美元。协议还允许扩大到另外最多两个项目，触发额外的财务条款；产品上市后按净销售额支付特许权使用费。适用法律是美国纽约州法律。
+
+三个数字要分开看。25.2 亿美元是封顶数，不是到账数；2,850 万美元是签约阶段能拿到的部分；中间的差额全靠临床推进、审批节点和销售爬坡来触发。这个结构在近两年的创新药出海交易里很常见，真正决定成色的不是总额，而是首付比例和合作方推进临床的决心。
+
+平台本身值得说。Kardia Shuttle 的定位是心脏靶向递送——小核酸药物的瓶颈早就不是序列设计，而是怎么把分子准确送到心肌细胞里。肝脏是核酸药物天然的富集器官，心血管领域一直缺一个效率足够高的递送方案。尧景围绕心肌病和心衰布局了多条管线，这款授权产品是其中之一。
+
+交易对方的名字没有披露。公告的说法是，名称属于商业秘密，公司已履行内部信息披露豁免程序。这在国内上市公司公告里是允许的，但也意味着外界无法从合作方身份判断这笔交易的含金量——一家有心血管管线的跨国药企，和一家刚成立的壳公司，给的估值逻辑完全不同。
+
+对热景生物来说，这笔交易不构成关联交易，也不构成重大资产重组。公司持股 38%，不并表，收益体现在投资收益里。热景的主业是体外诊断，从 IVD 跨到小核酸药物，这条路走了几年，现在第一次有了海外变现的节点。</p>
+                    <p class="column-item-source">热景生物公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833322461_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/JjaL6gNdTug/" alt="磁定位脉冲电场消融导管获三类证" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">惠泰把 PFA 导管的最后一种形态补齐了</h4>
+                    <p class="column-item-summary">12 月 29 日，惠泰医疗公告：全资子公司湖南埃普特医疗器械有限公司的一次性使用磁定位心脏脉冲电场消融导管，取得国家药监局颁发的第三类医疗器械注册证，注册证编号国械注准20263012656。公告编号 2026-060。
+
+产品是网篮形。它要配合心脏脉冲电场消融仪使用，型号 PFG-micro2、软件版本 V1，适应症是药物难治性、复发性、症状性阵发性房颤；同时配合心脏电生理三维标测系统使用，型号覆盖 HT-9000、HT-9000Pro、HT-9000ProA、HT-9000ProB，软件版本 V2 或 V3，用于心内电生理标测和刺激，并提供定位信息。磁定位这个定语是关键——它意味着导管位置能在三维系统里被实时看到，不用额外依靠 X 光。
+
+为什么网篮形值得单独说。脉冲电场消融靠的是高压短脉冲在心肌细胞膜上打出不可逆的电穿孔，特点是组织选择性——心肌细胞阈值低，食管、膈神经这些邻近结构阈值高，因此理论上能降低传统射频消融的并发症风险。导管形态决定放电几何：环形适合肺静脉口部一圈一圈地打，线形适合补点和线性消融，网篮形则是把多个电极撑开，一次覆盖更大的面积。三种形态对应三种解剖场景，缺一种就有场景做不了。
+
+公告说，这次获批后，公司 PFA 导管已经覆盖线形、环形、网篮形等多种形态。这句话的分量在于产品矩阵的完整度。国产电生理这几年在标测系统上追得很快，但消融导管一直是短板；PFA 这条新路线上，国产厂商和进口的起步时间差得不多，形态补齐意味着在术式覆盖上不再有明显缺口。
+
+风险提示也写在公告里：后续销售取决于市场推广效果，无法预测对营收的影响。这是标准表述，但对 PFA 这个品类要格外当真——脉冲消融设备装机量决定了导管能卖多少，而装机又取决于医院对术式的接受度和医保覆盖。导管拿证和导管上量，中间隔着一段不短的路。</p>
+                    <p class="column-item-source">惠泰医疗公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833317596_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/IajlEm3P6kw/" alt="河南基础输液红黄绿价格风险标识" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">河南给基础输液贴红黄绿标，明年 1 月执行</h4>
+                    <p class="column-item-summary">12 月 28 日，河南省医保局发布《关于进一步规范基础输液产品价格管理有关事项的通知》，文号豫医保办〔2026〕76 号，落款日期 12 月 25 日，2027 年 1 月 1 日起执行。
+
+核心是价格风险标识。对全省医药采购平台挂网的基础输液产品（含新增挂网）实行「红黄绿」三色管理：按河南集采品种分组规则，中选产品为绿标；非中选产品价格高于同组最高中选价 1.8 倍的为黄标，高于 3 倍的为红标。标识动态管理——如果非中选企业的产品把价格降到该中选企业同组中选价，或者降到不高于同组最高中选价，就及时调整为绿标，并按中选产品管理。
+
+第二条是跨省联动。基础输液产品如果在其他省级集采平台出现新的最低挂网价，企业应当自该外省低价生效之日起 30 日内主动申请调价；河南大输液集采中选产品，还要按规定联动其他省级集采中选价格。
+
+第三条是约束。企业未按要求联动，或者虚报、瞒报价格信息的，暂停平台交易资格 3 个月，并按医药价格和招标采购信用评价制度处理。医疗机构这边，要求优先采购和使用集采中选的绿标产品；各级医保部门常态化监测价格风险标识，对红黄标药品采购金额占比超出监测值、或违反集采政策的医疗机构，按医保定点协议处理。
+
+这个设计的关键在两头夹击。标识约束企业，考核约束医院——只压企业价格，医院照开高价药，政策就落不了地；只考核医院，企业不改价，医院也没得选。两头一起上，才把价格真正传导到采购行为里。
+
+基础输液是个特殊品类。大输液体积大、运输半径有限、毛利薄，各省基本都做过集采，价格已经压得比较低。在这种品类上再叠一层三色标识和跨省联动，意义不在继续压价，而在防止非中选产品靠规格差异和临床习惯维持高价。这是 2027 年观察集采品种价格走向的一个样本。</p>
+                    <p class="column-item-source">河南省医保局 <a href="https://ylbz.henan.gov.cn/2026/12-28/3463410.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/KINz8MTVXoQ/" alt="2026 年创新药获批数量统计" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">一年批了 79 个创新药，比去年多 6 个</h4>
+                    <p class="column-item-summary">12 月 28 日，RECATOOLS 发布统计：按国家药监局创新药品名录的公告日期计数，2026 年 1 月 1 日至 12 月 24 日共有 79 条创新药获批公告，2025 年全年是 73 条。
+
+结构上有几处变化。附条件批准 16 个，2025 年是 14 个；中药创新药 9 个，2025 年是 5 个；名称里含「单抗」的 20 个，2025 年是 13 个。月份分布很不均匀：6 月最多，14 条；3 月最少，2 条；12 月目前 5 条。
+
+12 月 24 日那一天批了四个：四川科伦博泰的富马酸仑博替尼胶囊（商品名宁泰莱），用于 RET 基因融合阳性的局部晚期或转移性非小细胞肺癌成人患者，1 类创新药；江苏万高药业的注射用依达拉苷（万立妥），用于改善急性缺血性脑卒中引起的神经症状、日常生活活动能力和功能障碍，也是 1 类；还有江苏康缘药业的两个中药 1.1 类——苏辛鼻通颗粒用于非季节性过敏原的持续性变应性鼻炎，六味苷糖片用于肾阴亏虚型更年期综合征。这四个都不是附条件批准。
+
+口径必须说清楚。这是 RECATOOLS 自己的计数，不是药监局官方统计——它按名录里的公告条目数算，一条公告可能覆盖多个产品，所以总数是「公告条数」而非「药品个数」，药监局官方发布的年度数字可能采用不同口径。另外两个口径可以参考：财新报道提到，国家药监局批准的 1 类创新药数量从 2018 年的 9 个增长到 2025 年的 76 个；每日经济新闻的统计则是 2026 年前 11 个月至少 69 个创新药获批上市，其中 15 个是新机制新靶点的首创新药。
+
+三组数字不完全一致，原因在统计对象不同：79 和 73 数的是名录公告条目，76 数的是 1 类创新药，69 数的是「获批上市的创新药」。看趋势可以，做精确比较不行。
+
+趋势本身倒是清楚的：数量在涨，结构在变——中药创新药从 5 个到 9 个，几乎翻倍；单抗类从 13 个到 20 个，增长超过一半。这两块恰好对应今年审评政策的两条倾斜线：中药创新药全部纳入优先审评，以及生物药在肿瘤和自免领域的密集落地。</p>
+                    <p class="column-item-source">RECATOOLS <a href="https://recatools.com/news/china-nmpa-four-innovative-drugs-24-december-2026-79-on-2026-list/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">政策</span>
+            <span class="breaking-news-text">Google 宣布 2027 年 1 月起，AI agent 未经许可不得访问 Ad Manager 等六个广告平台。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">抽检</span>
+            <span class="breaking-news-text">国家药监局第 49 号通告：13 家企业 16 批次药品不符合规定，涉复方丹参片 5 批次。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">获批</span>
+            <span class="breaking-news-text">甘李药业达格列净片获注册批件，化药 4 类视同过评，2026 前三季度国内销售额 73.73 亿元。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">获批</span>
+            <span class="breaking-news-text">科华生物甲乙型流感病毒与肺炎支原体核酸联合检测试剂盒获三类医疗器械注册证。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">临床</span>
+            <span class="breaking-news-text">复宏汉霖 CDH17 ADC HLX403 获临床试验批准，全球尚无同靶点 ADC 上市，累计研发投入 0.34 亿元。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">安全</span>
+            <span class="breaking-news-text">Mistral 确认 11 月初云工作区被入侵，可能涉及客户源代码、上传文件和会话历史。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">变更</span>
+            <span class="breaking-news-text">威高血净完成工商变更，证券简称自 2027 年 1 月 5 日起变更为威高生科。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">资本</span>
+            <span class="breaking-news-text">白云山子公司广州医药定增获准，拟募资不超 60 亿元，引入不超过 15 家战略投资者。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：技术路线的分叉，比单点突破更值得看</strong></p>
+        <div class="insights-highlight">
+            今天医疗侧最重的一条，是石药 SYS6095 拿到临床批件。它和上一期药明巨诺那条放在一起看，才有意思。
+
+上期是体外路线：把 T 细胞取出来，在体外改造，用国产慢病毒载体替代进口，一个批次能支持超过 1200 名患者。这是把已有路线做便宜、做上量。今天是体内路线：不取细胞，直接打针，让 CAR-T 在体内生成。这是换一条路。
+
+两条路解决的是同一个瓶颈——制造。体外路线的天花板在成本：一个批次对一个患者，周期以周计，定价在百万级；把载体国产化、把批次放大，能压一部分，但压不到「标准化药品」的量级。体内路线如果成立，产能和可及性的算法整个换掉。
+
+代价也不同。体外 CAR-T 已经有产品获批、有长期随访数据、有明确的疗效和安全性边界；体内路线全球还没有产品上市，转染效率、表达时长、重复给药、长期安全性全是空白。前者是优化，后者是验证。
+
+看这类消息容易只盯着「谁拿了批件」。真正决定三五年后格局的，是路线会不会分叉，以及分叉之后谁能同时押中两条。
+        </div>
+
+        <p><strong>趋势二：AI 公司的透明度，正在变成竞争项</strong></p>
+        <div class="insights-highlight">
+            今天 AI 侧有两条消息，方向相反，指向同一件事。
+
+一条是 Google：两款 Gemini 4 的代码在测试环境被拿走，公司同日向证监会报了「重大网络安全事件」。披露是主动的，细节有边界，但至少把事件放进了监管框架。
+
+另一条是 Anthropic：Claude 桌面版里的设备指纹模块，从 12 月 15 日跑到 27 日，覆盖不到 10% 的个人账号。披露它的不是公司，是一个做逆向工程的外部开发者；公司的第一反应是解释，道歉在三天之后。
+
+两件事性质不同——一个是被攻击，一个是自己越界——但对用户的影响是同一个：你不知道这家公司在你机器上做了什么、什么时候会告诉你。
+
+这正在变成竞争项。模型能力的差距在缩小，价格在趋同，企业客户选供应商时开始问一些以前不问的问题：数据存在哪、代码在不在本地跑、出了事多久通知、有没有第三方审计。这些问题在 2024 年还是加分项，现在在采购清单里变成了必填项。
+
+对国内的 AI 公司来说，这一课值得提前学。等出了问题再解释，成本比主动披露高得多——不只是公关成本，还有客户流失和合规成本。
+        </div>
+
+        <p><strong>趋势三：小核酸的竞争，从序列转向递送</strong></p>
+        <div class="insights-highlight">
+            热景生物参股公司那笔 25.2 亿美元的交易，最值得看的不是金额，是平台名字：Kardia Shuttle，心脏靶向递送。
+
+小核酸药物这几年最大的瓶颈不是设计序列。序列可以靠算法筛，化学修饰有成熟方案，生产也外包得出去。真正难的是递送——怎么把分子准确送到目标器官、目标细胞里，而不是被肝脏截留、被核酸酶降解、被肾脏排掉。
+
+行业里的突破都发生在这一层。GalNAc 偶联让肝靶向变成了标准方案，于是降脂、乙肝、罕见代谢病这批管线密集落地；CNS、心脏、肌肉这些器官，因为缺一个同样好用的递送方案，进度就慢得多。
+
+所以一笔心脏靶向小核酸的授权，估值逻辑和普通的管线授权不一样。买的人买的不是一个分子，是一套能把分子送进心肌的载体——这套东西可以复用，可以延伸到心衰、心肌病、心律失常一整片适应症。25.2 亿美元封顶价，定价的是平台，不是单品。
+
+国内在小核酸上的布局，前几年集中在肝靶向的跟随。心脏、CNS 这些空白器官，是差异化的机会所在。这条交易的含金量，最终要看首付款之后的里程碑能不能兑现——平台故事讲得再好，也要靠临床数据支撑。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第254期 · 2026年12月30日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-30.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
