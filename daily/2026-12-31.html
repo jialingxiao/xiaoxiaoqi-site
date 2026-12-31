@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2026年12月31日</span>
+        <span>|</span>
+        <span>第255期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/1dTn7trW5js/" alt="全国单抗集采在合肥开标" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">340 亿单抗集采开标，原研在 8 个品种里中了 6 个</h2>
+    <p class="headline-summary">
+        12 月 29 日上午，安徽合肥蜀山区长江西路 1 号，全国药品联盟集中带量采购的单克隆抗体类专场开标。这是国内第一次把单抗做成全国集采。范围是 7 个通用名、8 个品种、15 个品规：阿达木单抗、贝伐珠单抗、地舒单抗、利妥昔单抗、曲妥珠单抗、托珠单抗、英夫利西单抗。当天上午 8 点开始收材料，9 点 30 分截止。25 家企业投了 50 个产品，45 个拟中选，涉及 24 家企业——8 个品种全部有产品中选。报量的医疗机构超过 7000 家，总量超过 1460 万支。2025 年这些品种在全国的销售额合计约 340 亿元。采购周期从执行日起算，到 2030 年 6 月 30 日。
+    </p>
+    <p class="headline-summary">
+        原研这次没有站到外面。8 个品种里有 6 个是参照药中选，罗氏的赫赛汀、安维汀、美罗华——曲妥珠、贝伐珠、利妥昔三个单抗——都进了拟中选名单。罗氏制药中国助理副总裁丁侠在现场的说法是：「我们也拿出了罗氏的所有诚意。」价格降幅的官方测算是这样的：以贝伐珠单抗治结直肠癌为例，按每月 6 支计算，集采前月费用约 6600 元，集采后降到约 2500 元；医保报销 70% 之后，患者自付 700 多元。但原研进得并不轻松。罗氏的曲妥珠单抗是第二轮报价才进去的，齐鲁的贝伐珠单抗也是第二轮，安进的地舒单抗 60mg 同样是第二轮。第一轮没进、靠第二轮补位——这个细节说明一件事：想进的人比想象的多。
+    </p>
+    <p class="headline-summary">
+        竞争最挤的是贝伐珠单抗。12 家企业符合申报资格，最后 10 家中选：博安生物、贝达药业、信达生物、上海生物制品研究所、罗氏、正大天晴、神州细胞、复宏汉霖、苏州盛迪亚、齐鲁制药。报量上齐鲁最多，100mg 规格报了 232.99 万支，信达 182.38 万支，罗氏 61.69 万支。顺位是博安第一、贝达第二、信达第三。其余品种的格局差得很远：阿达木单抗 7 家，地舒单抗 120mg 5 家、60mg 6 家，利妥昔单抗 5 家，曲妥珠单抗 6 家，托珠单抗 4 家，英夫利西单抗 2 家。安科生物当天发了公告：曲妥珠单抗（商品名安赛汀）拟中选，2023 年 10 月上市，2025 年这个产品占公司营业收入的 12.49%。公示期从 12 月 29 日到 2027 年 1 月 4 日。
+    </p>
+    <p class="headline-summary">
+        这次规则里有两个设计值得记。一是中选分两层：80% 的品牌量直接中选，另外 10% 通过第二轮报价补进去——这解释了为什么大厂也会掉到第二轮。二是采购周期给到 2030 年 6 月，比化药集采常见的两三年长得多。生物药换供应商要重新做一致性、重新铺渠道，周期太短没人敢投。对患者来说，变化是直接的：贝伐珠单抗自付从几千块变成七百多。对做类似药的企业来说，方向就没那么舒服了。博安生物的代表在现场说了一句话：「能开发的类似药已经相对有限，未来创新药的空间更加广阔。」一家靠生物类似药做到上市的公司说这话，分量不太一样。340 亿的市场，五年周期，这是第一批。后面还有第二批、第三批，规则会一场一场地试出来。
+    </p>
+    <p class="headline-source">
+        经济观察报
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/lPZwO5729PY/" alt="深夜数据中心的机柜走廊" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">SpaceX 拿 Claude 训了一年多 Grok，被切断访问</h4>
+                    <p class="column-item-summary">12 月 30 日，纽约时报刊出一篇调查，标题是《How Elon Musk Copied Anthropic's A.I. and Got Caught》——马斯克怎么抄了 Anthropic 的 AI，又怎么被抓住。报道援引六名 SpaceX 现任和前任员工。
+
+核心事实：SpaceX 的工程师秘密用 Anthropic 的模型训练自家的 Grok。用一家模型的输出去训另一家，行业里叫蒸馏。技术上不稀奇，稀奇的是它违反服务条款，而且被当场发现。
+
+一年多来，SpaceX 的工程师和数据标注团队一直在把 Grok 的回答和 Anthropic 模型的回答做对比；五名知情人士说，有时直接把 Anthropic 的回答上传进 Grok。
+
+今年 1 月，SpaceX AI 业务联合创始人 Tony Wu 在内部备忘录里告诉工程师，Anthropic 已切断访问。次月，马斯克在 X 上写道，Anthropic「misanthropic and evil」。
+
+绕过的办法一层接一层：部分工程师改用个人账号；账号被封后转向第三方服务，比如 Blackbox AI。再往后，SpaceX 启动专门项目，用 Anthropic 训 Grok 的编程模型——计划收集 100 万个分步示例，收到 10 万个就停了。
+
+4 月关系缓和：SpaceX 首次同意把算力租给 Anthropic，合同可提前 90 天取消。同月 30 日，马斯克在加州联邦法院作证，被问到 xAI 是否对 OpenAI 的模型用过蒸馏，他答「部分」。
+
+10 月，马斯克宣布 Grok Bot 会把任务交给表现最好的模型，包括 Claude。Claude 很快成了 Grok Bot 背后的主力之一——但每次调用都要付钱。
+
+不到一个月，Anthropic 高管向 SpaceX 领导层提出担忧。理由比「违反条款」更具体：让 Grok Bot 把任务外包给 Claude，等于给 SpaceX 一份 Claude 怎么一步步完成任务的完整记录。
+
+11 月，SpaceX 和特斯拉的工程师收到通知，访问「立即停用」，数百名数据标注人员被要求停用外部 AI 模型。几天后特斯拉恢复，部分 SpaceX 工程师也恢复，但参与训练 Grok 的人被永久切断。Anthropic 还拿到了审计权。
+
+马斯克 12 月 30 日回应了报道。据凤凰网科技，他说是他下令暂停的，起因是双方对「经 AI 工具处理的数据归谁」有分歧；Grok 用约 130 万亿 token 训练，少量 Claude 生成的编程样例无关紧要；企业用 AI 工具处理工程数据，工具供应商不应因此取得这些数据的所有权。他说双方几天内就解决，特斯拉上周已与 Anthropic 签长期协议。
+
+有个反差很难忽略。SpaceX 自己给 Grok 定的企业条款 3.2 节写着：客户不得「使用任何输出训练任何基础模型、大语言模型或其他人工智能系统」——比 Anthropic 和 Google 都宽，后两家只禁「竞争性」模型。同一家公司，一边要求客户别拿自己的输出，一边拿别人的输出。
+
+两家还是生意伙伴：Anthropic 预计每月向 SpaceX 支付约 30 亿美元租算力，合同到 2029 年，总额最高 1205 亿美元；彭博社说 Anthropic 是 SpaceX 最大的单一客户，2026 年第三季度贡献超过三分之一营收。Anthropic 11 月 18 日的招股书也写得很坦白：竞争对手、客户和其他方「过去曾尝试、未来很可能继续尝试复制、蒸馏、提取」其模型能力；被认定违规的客户，贡献了截至 9 月 30 日九个月收入的 5% 到 7%。</p>
+                    <p class="column-item-source">纽约时报 <a href="https://gvwire.com/2026/12/30/how-elon-musk-copied-anthropics-ai-and-got-caught/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/LgUKkxNI5x8/" alt="国会听证会的木质长桌与麦克风" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">明年 2 月 9 日，五家 AI 公司的 CEO 一起坐进听证席</h4>
+                    <p class="column-item-summary">12 月 29 日，美国众议院能源和商业委员会候任主席帕隆公布了一份名单：2027 年 2 月 9 日，五家 AI 公司的掌门人将一起出席国会听证会作证。五位是 Anthropic 的达里奥·阿莫代伊、OpenAI 的山姆·奥尔特曼、Meta 的马克·扎克伯格、SpaceX 与 xAI 的埃隆·马斯克、Google 的桑达尔·皮查伊。
+
+帕隆的表态很直接：「美国人民希望国会为 AI 确立规则，我们已准备好拿出强有力、可执行的护栏。」这是五家公司的掌门人第一次同场作证。
+
+同一天，另一条线也在推进。参议员伯尼·桑德斯致信这五个人，外加微软的萨提亚·纳德拉，邀请他们到参议院健康、教育、劳工和养老金委员会作证。桑德斯的措辞比帕隆重得多：他警告 AI 可能「摧毁数千万个工作岗位」、侵蚀隐私、损害儿童心理健康、危及退休保障，最终可能脱离人类控制。信里有一句话被广泛引用：「你们以及许多科技寡头同行，似乎正在公开为世界末日做准备。」
+
+这两件事不是孤立的。12 月 16 日，候任议长杰弗里斯和众议院民主党 AI 与创新经济委员会发布了一份约 5 页的《AI 权利法案》框架，列了 10 项权利：前沿模型部署前的强制有时限审查、对递归自我改进的监管、模型层面的急停开关、人类决策者请求权、社区对数据中心选址有最终决定权、禁止面向未成年人的角色型 AI 伴侣、对 AI token 收费以补充社保基金。计划在 120 届国会早期交付表决。
+
+12 月 9 日，参议院民主党党团投票推进成立 AI 联合专责委员会——18 名成员，10 名民主党、8 名共和党，仿照 1946 年成立的原子能联合委员会。提案人是斯洛特金，霍利公开质疑，杰弗里斯没有背书。
+
+各家立场也不一致。阿莫代伊今年 9 月和 11 月写了两篇《我们必须放慢前沿步伐》，第二篇开了五点立法清单，包括「完全递归自我改进初期设 60 到 90 天等待期」；Anthropic 自称已自愿试行 14 天。奥尔特曼 12 月 23 日发帖说「模型在某些重要方面已经比人类更聪明，这是一种质变，需要联邦政府的关注」，同时主张窄边界监管加全美统一框架。扎克伯格 8 月发长文反对权力集中。马斯克 9 月 12 日声援阿莫代伊，几天后又说监管是「单向棘轮」。
+
+离 2 月 9 日还有五周。值得看的不是他们说什么，是五个人在同一场听证里，会不会给出彼此矛盾的答案。</p>
+                    <p class="column-item-source">第一财经 <a href="https://cj.sina.com.cn/articles/view/1926909715/72da4f1302702mnqs" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/nKnkCRthKeo/" alt="服务器机架里的定制 AI 加速芯片" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">甲骨文借 157 亿美元买芯片，放贷的是卖芯片的博通</h4>
+                    <p class="column-item-summary">12 月 29 日，The Information 报道了一笔不寻常的融资：甲骨文已安排借入近 160 亿美元，用来买 OpenAI 定制的数据中心芯片 Jalapeño，而放贷方是博通——这颗芯片的联合开发方。
+
+两家都在监管文件里披露了条款，但都没说钱用来买哪颗芯片。甲骨文的季报说对方是「一家供应商」，博通的年报说对方是「一个客户」。把两份文件对起来看，金额、期限、担保、用途全部吻合：最高额度 157 亿美元；签署时间在 2026 年 9 月到 11 月之间；可以分批提取到 2029 年 3 月 29 日；每一笔分 5 年、20 个季度偿还；用途是「指定设备」和「用于获批数据中心的 AI 机架」；担保是对设备的第一顺位留置权；利率 5.5% 固定；截至 11 月 30 日，一分钱都没提。
+
+利率这件事值得单独说。甲骨文 11 月发了 100 亿美元债券，其中 5 年期那部分的票面利率是 7.45%。供应商给的贷款低了 1.95 个百分点。按全额提取算，20 期利息大约 24 亿美元；如果按 7.45% 算，是 32 亿美元。两个数字不完全可比——贷款有设备担保、分期还本，债券无担保、到期一次还——但差将近两个百分点，说明卖方为了把货卖出去，愿意自己承担资金成本。
+
+博通替客户垫资的口子不止这一个。年报同一节里还列了两笔担保：2026 年 6 月起为 AI 机架租赁做担保，上限 290 亿美元；10 月起为一家特殊目的公司采购的机架做担保，上限 430 亿美元，合计 720 亿。这不是预期损失，是上限——博通只在租赁公司违约、且机架残值不够覆盖时才赔。11 月 1 日，两项的实际敞口分别是 15 亿和零。
+
+甲骨文这边，12 月 14 日告诉投资者，到 2030 财年的投资「资金充足」，同一份材料里列了 250 亿美元的供应商融资，把大约 1100 亿美元的前期付款推迟了。还有个技术细节：甲骨文在算资本支出的「净现金支出」时，会把长期供应商融资减掉——也就是说，用供应商贷款买的芯片，买入当期不进这个数。
+
+Jalapeño 是 2026 年 6 月 24 日 OpenAI 和博通联合发布的，OpenAI 设计、面向推理，博通制造。按报道的方案，甲骨文可能直接持有芯片所有权，再租回给 OpenAI 使用；甲骨文的实际采购总额可能高于贷款金额。
+
+风险就这样串成一条链：OpenAI 付甲骨文，甲骨文还博通，而博通的抵押品，是自己卖出去的那批芯片。对投资者来说，这笔交易是 OpenAI 庞大芯片计划的一条融资路径，也关系到它降低对英伟达依赖的努力。OpenAI 正在筹备 IPO，算力成本是投资人盯得最紧的一项。</p>
+                    <p class="column-item-source">The Information / 路透社 <a href="https://casrai.org/news/broadcom-loan-oracle-openai-chips-filings-2026" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/y9u4gV073xQ/" alt="云存储机房的磁盘阵列指示灯" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">Opus 5.6 一上线，零数据保留就不再是默认</h4>
+                    <p class="column-item-summary">12 月 21 日，Claude Opus 5.6 发布。同一天，Anthropic 把它列进了「受管模型」名单——这个类别原本只给 Fable 和 Mythos 系列，理由是这些模型在网络和生物能力上有明显提升。进了这个名单，规则就变了：API 的提示和回答默认保留 30 天，供自动化系统扫描滥用。
+
+问题出在例外上。已经签了零数据保留协议的企业客户，不能自动沿用原来的条款。如果没获批，API 请求会直接返回 400 错误，提示必须先开启数据保留。不是悄悄降级，是硬失败。12 月 29 日，The Information 报道，一些企业客户因此提出异议。
+
+受影响的范围比标题看起来窄。Free、Pro、Max、Ultra 订阅用户没有变化，这些服务本来就保留输入输出；按标准条款调用 API 的组织也没有变化，它们本来就符合 30 天。真正被卡住的，是那些合同里写明 Anthropic 不存储其提示和回答的机构。
+
+它们有四条路。一是申请豁免：有客户团队的找客户团队确认，没有的走验证门户，文档里写着「不是每个申请都能批」；豁免只覆盖内部使用，以及终端用户无法直接给 Claude 发提示的产品。二是接受 30 天：管理员可以为单个工作区开启，但一旦开启，这个工作区里所有 Claude 模型都适用。三是用 Enterprise Frontier Safeguards：数据加密后留在客户自己的云存储里 30 天，由自动化系统扫描，客户自己复核告警。四是留在旧模型：Opus 5.5 及更早的版本，原有条款继续有效。
+
+医疗机构还有第二个坑。Anthropic 的文档直说：不要把受保护健康信息发到使用这套新保障机制的工作区，它不在业务伙伴协议覆盖范围内。接受 30 天也不一定行——有些客户的协议只在零保留状态下才覆盖患者记录。唯一走得通的，是单独的 HIPAA 就绪配置。
+
+规则还会跟着模型走到别人的平台上。Bedrock 和 Google Cloud 上，存储的数据留在云厂商那边；GitHub Copilot 里，未纳入零保留的组织默认关闭 Opus 5.6。
+
+Anthropic 的理由是：有些攻击只有在跨很多请求看的时候才显形，「每一个请求单独看可能都无害」。公司称不会在未经许可的情况下用商业客户数据训练模型。被标记的内容是 30 天上限的例外——最长可保留两年，零保留和医疗数据安排下也一样。
+
+还有个细节：这份公告一天内改过。12 月 22 日的第一个版本标题是「Claude Opus 5.6 默认要求数据保留」，只有两句话；同一天晚些时候改成「Claude Opus 5.6 与数据保留」，开头先讲谁不受影响，并把更新描述为「澄清影响范围」。有资格这个词从公告里消失了，但技术文档仍写着：不是每个有协议的组织都符合条件。
+
+横向比一下：OpenAI 的 API 默认最多保留 30 天，零保留需要事先批准，且 OpenAI 保留在书面通知后让某个模型对特定客户不适用的权利；Google Gemini API 默认 55 天。Anthropic 不是唯一一家把零保留当成有条件承诺的，但它把这条线划在了最主力的一条产品线上。</p>
+                    <p class="column-item-source">The Information / Anthropic 文档 <a href="https://casrai.org/news/claude-opus-5-6-zero-data-retention-30-days-health-records-2026" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Lg6zV5x-eDc/" alt="药房货架上排列的药品包装" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">第 13 批集采报了 28 个品种，三个带星号</h4>
+                    <p class="column-item-summary">12 月 30 日，国家组织药品联合采购办公室发布第 13 批国家集采的公告（第 1 号），一共 28 个品种。
+
+名单里有腺苷注射剂、呋塞米口服常释剂型、丁溴东莨菪碱注射剂、曲美布汀口服常释剂型等，剂型从注射剂到软膏剂都有。报名时间是 2026 年 12 月 30 日 9 点到 2027 年 1 月 10 日 16 点，补材料可以到 1 月 11 日 16 点。申报药品必须在 2026 年 12 月 29 日（含）之前拿到国内有效注册批件——这条卡得很死，等于把刚刚获批、还没来得及铺市场的产品挡在门外。
+
+更有信息量的是没进去的那部分。11 月底预填报了 54 个品种，最后 26 个没纳入，原因分六类：依匹斯汀——参比制剂退市；氟伐他汀缓释等 18 个品种——2025 年在省级平台的采购金额不足 1 亿元；芦可替尼——存在专利争议，且承诺不侵权的企业数量不够；赖氨匹林——采纳了部门意见；黄体酮口服——属于辅助生殖用药，专家论证后未纳入；硫代硫酸钠、氢化可的松——属于国家短缺药品。
+
+28 个品种里有三个标了星号，意思是存在专利争议：伊布替尼口服常释剂型、阿帕他胺口服常释剂型、克立硼罗软膏剂。带星不代表不能投，但意味着申报企业要过专利承诺这一关。
+
+把两份名单放在一起看，能看出集采的筛选逻辑在变。1 亿元这条采购金额线，把大量小品种挡在外面；专利争议单独列出，而不是直接排除；短缺药品和辅助生殖用药直接划走。规则越来越细，也越来越像一份有明确准入条件的目录，而不是一份简单的降价清单。</p>
+                    <p class="column-item-source">国家医保局 <a href="https://www.nhsa.gov.cn/art/2026/12/30/art_187_23804.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/y17G-sSBMso/" alt="制药车间里的颗粒剂小袋包装线" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">流感季里，玛巴洛沙韦多了一个国产批文</h4>
+                    <p class="column-item-summary">12 月 30 日，上海医药发公告：下属常州制药厂的玛巴洛沙韦片收到国家药监局颁发的药品注册证书。
+
+按化药 4 类申报，两个规格 20mg 和 40mg。证书编号 2026S04603、2026S04602，批准文号国药准字 H20266989、H20266988。适应症写的是：既往健康的成人和 5 岁及以上儿童单纯性甲型和乙型流感患者，或存在流感相关并发症高风险的成人和 12 岁及以上儿童流感患者。
+
+玛巴洛沙韦的原研是盐野义和罗氏，2018 年 2 月在日本上市，同年 10 月在美国上市。机制和奥司他韦不同：奥司他韦抑制神经氨酸酶，阻止病毒释放；玛巴洛沙韦抑制的是聚合酶酸性蛋白的核酸内切酶，直接卡住病毒复制。整个疗程只吃一次，这是它最大的卖点，也是它在流感季被抢的原因。
+
+上海医药 2025 年 5 月提交注册申请，到拿证约一年半。公告披露的研发投入约 1133 万元。国内已经拿到生产批文的不止一家：石药欧意、郑州泰丰、浙江普利此前都已有玛巴洛沙韦片，上海医药是又一个进入者。市场规模的参考数字来自 IQVIA：2025 年中国大陆医院采购玛巴洛沙韦片的金额是 79,010 万元，约 7.9 亿元。
+
+时间点很关键。现在是流感季，抗流感药的需求高峰就在这几周。一个新品规赶在这个节点拿到批文，接下来要看的是挂网和进院的速度——处方药在医院的准入通常要几个月，能不能赶上这一季的高峰，不好说。对患者来说，国产化最直接的影响是价格：原研单片价格不低，多家仿制进入之后，谈判空间才真正打开。</p>
+                    <p class="column-item-source">上海医药公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833304853_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/vFFenFK1-iE/" alt="阅片灯上的心脏冠脉 CT 影像" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">一张不注射造影剂的 CT，AI 也能看出冠脉炎症</h4>
+                    <p class="column-item-summary">牛津大学牵头的一项研究，把冠脉炎症的测量从「需要注射造影剂」挪到了「普通钙化扫描」上。研究 11 月发表在美国医学会杂志《JAMA Cardiology》，团队在牛津 Headington 的 John Radcliffe 医院，合作机构 27 家，覆盖英国、美国、欧洲和澳大利亚。
+
+原理不复杂：冠状动脉发炎时，周围脂肪组织的生物学特性会发生细微变化，肉眼看不到。AI 读的就是这些变化，算出一个叫脂肪衰减指数的指标。以前要拿到这个指标，得做冠脉 CT 血管造影；新方法直接从无造影剂的钙化扫描里提取，不增加扫描时间，也不增加辐射剂量。
+
+数据来自 ORFAN 研究。训练用了 6818 人，测试用完整的 19110 人，中位随访 6.7 年。结果里有一组数字很说明问题：随访期间 536 人死于心血管原因，1727 人发生重大心血管事件；其中 42% 的死亡和 51% 的重大事件，发生在钙化程度轻微或完全没有钙化的人身上。钙化积分 300 以上的 2416 人里，272 人（11.3%）在随访期发生心梗；钙化积分是 0 的 8651 人里，也有 186 人（2.2%）发生心梗。536 名心血管死亡者中有 89 人当初钙化积分是 0——把他们的 CT 用 AI 重新分析，44.9% 被判为高或极高风险。
+
+把 AI 的炎症指标加进传统钙化积分模型，预测心血管死亡的 AUC 从 0.76 升到 0.80。研究中心的说法是，这个炎症评分独立于钙化积分，表现和用造影剂测出来的既有指标差不多。
+
+共同第一作者、牛津大学英国心脏基金会临床研究员 Kenneth Chan 说：「钙化积分是 0 让人放心，但不等于一个人未来没有心梗风险。」资深作者、牛津大学英国心脏基金会心血管医学讲席 Charalambos Antoniades 说：「钙告诉我们已经发生的疾病，炎症揭示的是原本可能一直隐藏的疾病活动。」
+
+同一个项目还产出了 CaRi-Heart——走造影版路线的产品，由牛津 spin-out 公司 Caristo Diagnostics 销售，英国 NICE 12 月 2 日已推荐纳入英格兰 NHS。这次的研究是另一步：把测量挪到更简单的扫描上。
+
+边界要说清楚。研究对象是有症状、去做了检查的人，无症状人群是否适用，需要进一步研究；这是研究结果，不是 NHS 服务；研究也没有说任何人应该因此改变治疗。</p>
+                    <p class="column-item-source">NIHR 牛津生物医学研究中心 / JAMA Cardiology <a href="https://www.theoxfordpost.co.uk/oxford-ai-calcium-scan-hidden-heart-risk/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/Ayu7UF_gU_U/" alt="实验室工作台上的分子结构模型" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">一年批了 69 个 1 类创新药，其中 15 个是首创</h4>
+                    <p class="column-item-summary">12 月 30 日，时代周报做了一篇 2026 年创新药盘点。
+
+官方口径来自国家药监局药品注册管理司司长杨霆。他 11 月 14 日在 2026 创新药高质量发展大会上说，今年已批准 1 类创新药 69 个，其中 15 个是首创新药，另有 2 个是全球同步申报、中国首批上市。2026 年国家医保目录新增 1 类新药 51 个，创历史新高。
+
+几个「全球首个」值得单独列。百利天恒的伦康依隆妥单抗（宜泽康），全球首个且唯一获批的 EGFR×HER3 双抗 ADC，6 月 17 日获批，适应症是鼻咽癌和食管鳞癌；2023 年 12 月这款药与百时美施贵宝达成 84 亿美元交易，11 月 14 日纳入医保——从获批到进医保不到半年。科济药业的舒瑞基奥仑赛，全球首个实体瘤 CAR-T，6 月获批，用于 Claudin18.2 阳性、至少二线治疗失败的晚期胃和食管胃结合部腺癌。恒瑞的瑞拉芙普α（艾泽利），全球首款抗 PD-L1/TGF-βRII 双抗融合蛋白，1 月获批，用于胃癌一线。
+
+还有几个。葛兰素史克与中国生物制药合作的贝普若韦生钠（贺舒可），全球首个乙肝功能性治愈的反义寡核苷酸药物，10 月 26 日获批——B-Well III 期里，表面抗原小于等于 3000 的人群功能性治愈率 19%，小于等于 1000 的达到 26%，标准治疗一年不到 1%。拜耳的阿舒克森（舒华博），全球首个 FXIa 抑制剂，10 月 26 日在中国首批上市。礼来的奥氟格列隆（穆优达）11 月 10 日获批，是国内首个减重口服 GLP-1。百济神州的索托克拉（百悦达）1 月获批套细胞淋巴瘤和慢性淋巴细胞白血病两项适应症。
+
+也有反复。康方的依沃西单抗 11 月 15 日收到 FDA 的完整回复函，股价当天跌 22.11%；11 月 30 日公布一线鳞状非小细胞肺癌无进展生存期阳性，风险降低 30%、中位无进展生存期延长 4.0 个月，12 月 1 日股价涨 30.98%。科伦博泰的芦康沙妥珠单抗 12 月 10 日把一线三阴乳腺癌 III 期结果发在新英格兰医学杂志全体大会——这是国产 ADC 首次在一线三阴乳腺癌拿到阳性 III 期。
+
+上海市卫生和健康发展研究中心主任金春林的判断是：中国正从快速跟随向全球首创过渡，首创新药占比在提升；差距在风险承担和源头创新，「当前更像在从 1 到 n 的工程化创新上做到全球最优，从 0 到 1 的原始科学积累仍需时间」。</p>
+                    <p class="column-item-source">时代周报 <a href="https://finance.sina.com.cn/jjxw/2026-12-30/doc-inkfxfae5209926.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">安全</span>
+            <span class="breaking-news-text">路透社报道，攻入 Google 的黑客也尝试突破 Anthropic 的防线，未得逞，Anthropic 未发现源代码或客户数据外泄。</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">发布</span>
+            <span class="breaking-news-text">阿里巴巴发布图像模型 Qwen-Image-3.5，称连续 100 次以上编辑仍保持细节，并原生支持透明图。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">模型</span>
+            <span class="breaking-news-text">字节跳动发布 SeedWorld 1.0 预览版，可生成带物理规则、长期记忆和声音的交互式 4D 世界，先面向企业伙伴。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">临床</span>
+            <span class="breaking-news-text">博瑞医药 BGM1962 注射液获临床批准，长效选择性胰岛淀粉样肽受体激动剂，拟用于超重或肥胖。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">国家药监局批准内窥镜单孔手术系统、三维电子内窥镜及配套手术器械，同日胰岛素泵也获批上市。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">开源</span>
+            <span class="breaking-news-text">蚂蚁集团开源 GroovaMusic，输入歌词和风格描述直接生成完整歌曲，免费下载但仅限非商业学术研究。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">监管</span>
+            <span class="breaking-news-text">国家药监局通报 48 批次化妆品不符合规定，涉河北、上海、江苏、广东、云南、陕西六省市。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">经营</span>
+            <span class="breaking-news-text">鸿茅药酒 2025 年全终端销售额 2.92 亿元，同比降 32.09%，2026 年前三季度 1.35 亿元。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：蒸馏这条线，条款管不住，算力关系更管不住</strong></p>
+        <div class="insights-highlight">
+            纽约时报那篇调查里最值得琢磨的不是「偷」，是时间线。
+
+今年 1 月被切断访问，2 月马斯克骂 Anthropic「misanthropic and evil」，4 月就签了算力租约。到 10 月，Claude 成了 Grok Bot 背后的主力之一。11 月 Anthropic 再提异议，理由变了——不是「你们违反条款」，而是「让 Grok Bot 把任务外包给 Claude，等于把 Claude 一步步怎么做的记录交出去」。
+
+这个理由比条款本身更本质。蒸馏不需要偷代码，只需要大量正常调用。每一次调用都合规，合起来就是训练数据。这种违规在技术上很难界定，在商业上更难拒绝——因为付钱的是同一个客户。
+
+更微妙的是 SpaceX 自己的条款。Grok 的企业版 3.2 节禁止客户「用任何输出训练任何基础模型、大语言模型或其他人工智能系统」，比 Anthropic 和 Google 都宽，后两家只禁「竞争性」模型。同一家公司，一边要求别人别拿自己的输出，一边拿别人的输出。
+
+而 Anthropic 的招股书写得很坦白：违规客户贡献了截至 9 月底九个月收入的 5% 到 7%。也就是说，这条线在商业上被默许到了相当程度。真要靠条款堵，堵不住；真正起作用的是断供——而断供的代价，是每月 30 亿美元的算力合同。
+        </div>
+
+        <p><strong>趋势二：集采进到生物药，先保的是供应</strong></p>
+        <div class="insights-highlight">
+            单抗集采和化药集采最大的不同，不在价格，在能不能供上。
+
+化药一条产线切换品种以周计，单抗的产能是几年前就建好的，一条两千升的线一年就那么多。所以这次 8 个品种的竞争格局差得很远：英夫利西单抗只有 2 家中选，托珠单抗 4 家，曲妥珠 6 家，阿达木 7 家，贝伐珠 10 家。不是不想进，是够资格的本就不多。
+
+采购周期给到 2030 年 6 月 30 日，比化药集采常见的两三年长得多。生物药换供应商要重新做一致性、重新铺渠道，周期太短没人敢投。规则里还有一层：80% 的品牌量直接中选，另 10% 靠第二轮补位。这解释了为什么罗氏的曲妥珠、齐鲁的贝伐珠、安进的地舒单抗 60mg 都是第二轮才进去——第一轮没进不等于出局，但顺位会往后排。
+
+原研这次很积极，8 个品种里 6 个参照药中选。罗氏中国助理副总裁丁侠的原话是「我们也拿出了罗氏的所有诚意」。这句话放在五年前不太可能听到。
+
+对做类似药的企业，红利期在收窄。博安生物代表说「能开发的类似药已经相对有限，未来创新药的空间更加广阔」——这话从一家靠生物类似药上市的公司嘴里说出来，分量不太一样。
+        </div>
+
+        <p><strong>趋势三：AI 进医院，先干的是读片</strong></p>
+        <div class="insights-highlight">
+            牛津这项研究的意义，不在 AUC 从 0.76 到 0.80。
+
+在于它把一项原本需要造影剂的测量，挪到了一张很多人已经拍过的普通 CT 上。钙化扫描便宜、辐射低、基层医院基本都有，它原本只回答一个问题：钙化了多少。现在同一个影像里能多读出一样东西：冠脉周围脂肪的炎症。
+
+这是 AI 在医疗里最现实的一条路——不是替代诊断，是从已有影像里多榨出一层信息。不增加扫描时间、不增加辐射、不需要新设备。医院要换的不是机器，是读片流程。
+
+边界也很清楚：研究对象是有症状去检查的人，无症状人群是否适用没有验证；这是研究结果，不是 NHS 服务；研究没说任何人该改变治疗。同项目产出的 CaRi-Heart 走的是造影版路线，NICE 12 月 2 日才推荐进英格兰 NHS。
+
+一个已经走通了审批，一个还在研究阶段。这个顺序值得记住：先做加法，在已有检查上多读一层；再谈替代，让 AI 直接给结论。中间隔着的不只是技术，是责任怎么分。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第255期 · 2026年12月31日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2026-12-31.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
