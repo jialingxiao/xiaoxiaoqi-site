@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2027年1月1日</span>
+        <span>|</span>
+        <span>第256期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/jX6NeGQLsY8/" alt="清晨的医院血液科病房，输液架旁窗台上放着一小盆绿植" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">医保目录元旦落地，第一张 CAR-T 处方开在瑞金医院</h2>
+    <p class="headline-summary">
+        2027 年 1 月 1 日，新版国家医保药品目录正式实施。同一天，上海交通大学医学院附属瑞金医院血液科开出了全国第一张 CAR-T 医保处方——药明巨诺的瑞基奥仑赛注射液（倍诺达）。用药的是一位 56 岁的复发难治性滤泡性淋巴瘤患者。据上观新闻，这位姓王的患者 2025 年确诊为滤泡性淋巴瘤 3A 级，确诊时已出现全身多发淋巴结及骨髓侵犯，一线治疗后未获得完全缓解、很快进展，二线治疗后仍在进展。进医保前，这款药定价 129 万元。
+    </p>
+    <p class="headline-summary">
+        钱是怎么降下来的。2026 年 11 月目录公布时，瑞基奥仑赛成为首个纳入国家医保的 CAR-T 药物，谈判后医保支付标准降到 28.86 万元。新民晚报算了一笔账：居民医保患者在三甲医院按 60% 比例报销，药品部分可报 17.32 万元，个人承担 11.54 万元；再叠加其他统筹保障，整体自付有望控制在 10 万元以内。但医保不是全额报销，实际自付要看参保地政策、报销比例和个人保障情况，而且整套治疗里除了药品，还有评估、桥接治疗、监护、对症处理等费用。
+    </p>
+    <p class="headline-summary">
+        这一版目录的整体盘子。2026 年版目录是 11 月 14 日发布的，医保局成立以来第 9 次调整，300 多名专家参与。基本医保新增 107 种，其中 103 个是 5 年内上市的新通用名药、51 个是 1 类创新药，覆盖肿瘤、罕见病、慢性病、精神疾病。同时调出 34 种临床价值有限、已有更好替代或长期未生产供应的药品。调入调出加剂型合并后，目录总数 3331 种，其中西药 1935 种、中成药 1396 种。商保创新药目录新增 12 个，总数到 28 个。国家医保局医药服务管理司司长黄心宇在吹风会上说，既往价格曾高达百万元以上的细胞治疗药物首次进入医保目录，全球首个双抗 ADC 肿瘤药也在这一批里。
+    </p>
+    <p class="headline-summary">
+        边界在哪儿。瑞基奥仑赛是目前唯一进入基本医保目录的 CAR-T，适应症限复发或难治性大 B 细胞淋巴瘤、滤泡性淋巴瘤、套细胞淋巴瘤三类。医保限定范围写得很细：成人、至少接受过两线系统性治疗、属于难治或 24 个月内复发、组织学 1 至 3 级。还有一个时间口径——2026 年底前已完成单采、符合支付条件、在 2027 年 1 月 1 日后回输并按谈判标准结算的，医保基金可以支付。瑞金医院副院长赵维莅提醒，CAR-T 不是“打一针”：要完成治疗前评估、细胞采集、个体化桥接方案、回输后全程管理，还要监测细胞因子释放综合征、免疫效应细胞相关神经毒性综合征、血细胞减少和感染。“医保降的是经济门槛，不是放宽治疗标准。”
+    </p>
+    <p class="headline-source">
+        上观新闻
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/lJeT7InYau0/" alt="昏暗机房过道里，屏幕前站着几个背影" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">四个人、六十天，训出一个 2.66 万亿参数的开源模型</h4>
+                    <p class="column-item-summary">12 月 31 日，River AI 在官网挂出 River-1-Base：2.66 万亿总参数、528 亿激活参数的开源权重模型，原生上下文 488 万 token。比模型本身更让人注意的是它给的训练账本——4 个人，约 60 天，2304 块 GB300，模型浮点利用率 57.3%，有效吞吐率 97.7%。
+
+这家公司 2026 年 4 月成立，创始人是 Igor Babuschkin，xAI 的联合创始人之一。8 月完成 11 亿美元融资，英伟达在投资方名单里。公司对外说过，目标是“前沿效率”——不比谁烧的卡多，比谁把每块卡用得更满。
+
+结构上是 62 层 MoE，hidden 8192，1536 个专家每次激活 16 个，稀疏比 96:1，另有 2 个共享专家。46 层用 2048 的局部窗口，16 层用全局注意力。训练数据 15.42 万亿 token，分三档长度：14.05 万亿在 16K 以内，1.19 万亿到 262K，1780 亿拉到 1M。总计算量 4.88×10^24 FLOPs，公司自称大约相当于 DeepSeek V4 Pro 的一半。
+
+成本按 138 万芯片小时、每小时 5.45 美元算，约 750 万美元。这个数字要打折看——它只算了 GPU 租用，没算数据、人力、试错和失败重跑。但即使翻几倍，和动辄数亿美元的前沿训练比，还是另一个量级。
+
+成绩单。232 个真实代码仓库的 bug 修复任务，River 报 60%，DeepSeek V4 Pro base 是 44%；5000 道数学题 82% 对 71%；六种语言的编码测试 50% 对 48%。短板也清楚：SimpleQA 事实性问答、TriviaQA、100 语言测试、非英语网页理解都落后。这符合一个“效率优先、数据以英文代码和数学为主”的模型画像。
+
+许可那块值得单独说。公告里写的是“宽松许可，只要求下游模型名字里保留 River”。但许可证文件的措辞比这句摘要细：用这个模型或它的任何输出、结果去创建、训练、微调、改进 AI 模型，模型名要以“River-1”开头。有分析者指出，这一条把不对外分发的内部使用也框了进去——Llama 3.1 的命名条款只约束“分发或提供”的模型。两家都是命名要求，River 这条写得更宽。
+
+为什么这么写。权重放出来，用的人多了，模型就成了事实标准；命名条款让每个衍生模型都变成 River 的广告位，同时把“内部悄悄用”这条路堵上。这不是自由软件式的开源，更像“带商标授权的可用”。
+
+现实门槛。5.32 TB 的权重，跑起来要 1.88 TB 显存加 469 GB 内存，Engrams 查表放在第 1 层和第 30 层。Perplexity 的 Aravind Srinivas 在 X 上说打算采用。同一天在同一个身位上的还有：DeepSeek V4.1 Flash 是 749B 总参数、16B 激活，Kimi K3.1 Pro 是 2.78T、104B，Qwen3.8-Max 是 2.4T、95B。2.66T 这个位置，正好卡在开源模型第一梯队中间。</p>
+                    <p class="column-item-source">River AI <a href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/dBHAiBE0hfE/" alt="夜色中的超大规模数据中心厂房，屋顶成排冷却设备" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">马斯克说投运的 Blackwell 超过 120 万块，比第二名多出 45%</h4>
+                    <p class="column-item-summary">12 月 30 日，马斯克在 X 上回了一条帖子，说 SpaceX 现在有超过 120 万块英伟达 Blackwell 芯片投入运行，其中 100 万块是 GB300。他回的那条帖子，引的是 Epoch AI 的最新统计。
+
+Epoch AI 的口径是这样：截至 12 月 30 日，SpaceX 位于田纳西孟菲斯的 Colossus 2 在全球 102 个 AI 数据中心里算力排第一，折合 147.5 万块 H100 等效。第二名是 OpenAI 在得州阿比林的星际之门，约 101.9 万块 H100 等效，Colossus 2 比它高约 45%。
+
+两个数字不能直接比。Epoch AI 是把不同型号芯片折算成 H100 等效值，马斯克报的是实际运行的物理芯片数；他也没说这 120 万块是不是全在孟菲斯。9 月他说过 Colossus 2 有 11 万块 GB200 加 44 万块 GB300，计划年底再加 66 万块；10 月底他把年底目标定在约 120 万块。
+
+规模对照。按 Epoch AI 估算，Colossus 2 的 IT 功率约 1246 兆瓦，资本开支约 472 亿美元。星际之门阿比林是 824 兆瓦、312 亿美元。后面依次是 Meta 的 Prometheus（96 万块 H100 等效、833 兆瓦、316 亿美元）、Anthropic 与亚马逊合作的新卡莱尔（82 万、1037 兆瓦、393 亿美元）、微软亚特兰大的 Fairwater（77 万、636 兆瓦、241 亿美元）。
+
+欧洲的参照。Epoch AI 目录里欧洲最大的站点是谷歌在英国 Waltham Cross，12 万块 H100 等效，全球排第 51，大约只有 Colossus 2 的十二分之一。欧洲 8 个站点加起来约 29.6 万块 H100 等效，约等于 Colossus 2 的五分之一。德国、奥地利、瑞士在目录里一个站点都没有。
+
+硬件之外还有一半是软件。马斯克同时提到，团队用 C 和 C++ 重写了负责芯片协同调度的底层软件。旧的通用框架 JAX 在芯片数超过约 4.5 万块时就难以有效扩展，沿用旧方案同等规模训练要六个月以上，新框架把时间压到 20 天左右。Grok 4.8 是 1.8 万亿参数的循环模型，已进入强化学习阶段；3.6 万亿参数的循环模型已经开训，2 次循环、约 130 万亿 token、单次任务动用 22 万块 GB300、预计 20 天完成。
+
+不只是自用。Epoch AI 的数据显示，Colossus 2 还给 Anthropic、Cursor、Reflection 等客户提供算力。SpaceX 第三季度“超级智能”板块营收约 75.6 亿美元，占公司总营收 146 亿美元的一半以上，去年同期这个数字只有 8.13 亿美元。第三季度资本开支约 196 亿美元，管理层预计第四季度升到 350 亿至 400 亿美元。12 月，公司在亚利桑那的 Colossus 3 拿到早期批准，计划投资 500 亿美元。
+
+一个尺度感。Colossus 2 一家占了 Epoch AI 目录里全部记录算力的 8.3%。作为参照，Epoch AI 上周的另一份估算说，英伟达 Rubin 芯片上市第一个季度卖出约 20 万块，折合约 180 万块 H100 等效——比 Colossus 2 整个园区还多一点。芯片总量在涨，但也在往更少的地方集中。</p>
+                    <p class="column-item-source">财联社 <a href="https://www.cls.cn/detail/2578015" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/BKgdB4z6ll4/" alt="一排黑屏的显示器和空工作台" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">大厂关掉通用智能体平台，钱跑去了私有化交付</h4>
+                    <p class="column-item-summary">12 月 31 日是几件事叠在一起的日子。字节扣子的火山引擎旧版企业套餐在这一天下线，现行套餐的服务期限最晚到 2027 年 12 月 31 日——此前扣子已经改名成 TRAE 轻量版。同一天零点，百度文心智能体平台正式停运，原有智能体能力整合到数字人平台“百度一镜”。更早一点，腾讯元器 11 月 9 日停服，OpenAI 的 Agent Builder 和 Evals 11 月底停服。
+
+文心那条线最能看出落差。这个平台的前身叫灵境矩阵，2023 年 9 月上线内测，是国内大厂里最早做智能体搭建的一批。2024 年 4 月更名，李彦宏在 Create 大会上讲《人人都是开发者》，现场演示用自然语言几分钟搭出一个智能体。2024 年 11 月平台有 15 万家企业、80 万开发者；到 2025 年 7 月，开发者超过 100 万、企业 30 万家、带商业组件的智能体 38 万个。今年 8 月 10 日通知关闭创建入口，8 月 31 日入口如期关掉；11 月 18 日挂出停服公告；12 月 16 日再更新，公司回应说是“业务整合与发展策略升级”。
+
+不止这三家。有统计说，2026 年腾讯、百度、阿里、字节四家大厂一共有 14 款代表性 AI 产品经历了关停、下线或业务整合。腾讯关掉元器和本地智能体 QClaw，能力迁到 WorkBuddy；百度涉及 5 款，梯子 AI 并进文心，dodo、文心快码、秒哒并进百度搭子；阿里把 QoderWork CN、悟空、MuleRun 整合进千问办公，云端智能体 JVS Claw 也宣布关停——明年 1 月 8 日停止新购、2 月 8 日停止续订、3 月 8 日全面停止服务，用户迁到 QoderWake。
+
+但同一批公司还在别处加码。腾讯在元器的停服公告里，把需要复杂工作流、插件和多渠道发布的用户推荐去腾讯云智能体开发平台 ADP，还配了专属代金券。阿里云 10 月 23 日推出企业级智能体平台 AgentCore，覆盖构建、运行和治理，企业已经开发好的智能体也能接进来统一管理；海尔盈康一生基于它做的平台，支撑 1.3 万名员工日常使用，孵化了 465 个 AI 应用。华为云 11 月 24 日联合 30 多家伙伴发布智能体伙伴开放计划，智果 AgentArts 支持基于 LangChain、LangGraph 开发，另外提供运行、监控和安全治理。
+
+钱在哪一边。IDC 今年 6 月的报告说，2025 年中国智能体开发平台软件收入约 20 亿元，其中私有化市场 17.5 亿元，占近九成；公有云市场还在商业化试点和起步阶段，收入约 2.5 亿元。前三名是火山引擎、腾讯云、阿里云，另外超过一半的份额分散在“其他厂商”手里。
+
+创企那一侧的动作对得上。Dify 今年 3 月完成 3000 万美元 Pre-A 轮融资；深圳的非与智能今年连拿两轮，10 月披露累计超过 1000 万美元，并称成立首个季度就拿到企业付费订单，有客户用了一个月后多次追加采购。马士基用 Dify 替掉自研方案，从 4 个人做 4 个月变成 1 个人两周，2025 年底部署约 90 个 AI 应用、2.5 万活跃用户。中望软件在私有化部署一个月后追加采购，11 月下到第三单，用户从数十名工程师扩到数百名。
+
+差别的实质。智东西采访里有个说法：私有化讲的是部署和拥有方式，定制化讲的是研发和交付方式。同样适配一次新模型，有的厂商做一次研发、上百家客户都受益，有的得派工程师把上百套系统挨个改一遍。企业买平台图的是少做重复开发，平台厂商自己能省下多少重复开发，决定这门生意的含金量。
+
+结论。退的是“人人搭 Bot”这个入口，不是企业要用智能体的需求。需求从“给我一个能拖拽的搭建器”，变成“给我一套能私有化部署、能审计、能接进现有系统的交付”。四路玩家都在往对方腹地走：模型厂商握着智能供给，云厂商握着算力和运行环境，企服老兵守着业务系统，开源创企攥着开发者生态。接下来争的是——一家企业内部同时跑着几十上百个不同厂商的智能体时，谁来做统一调度、权限管理和 token 开销控制。</p>
+                    <p class="column-item-source">虎嗅 <a href="https://www.huxiu.com/article/4918903.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/pqcJxqf0xX4/" alt="雨夜城市道路，挡风玻璃上密布水珠" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">11 月，地平线的高阶智驾域控芯片装机量第一次超过英伟达</h4>
+                    <p class="column-item-summary">12 月 30 日，NE 时代发布 2026 年 11 月新能源 ADAS 域控芯片榜单。地平线高阶智驾域控芯片单月装机 282002 颗，市场份额 29.65%，当月第一。这是它连续 10 个月增长之后，第一次在这个榜单上超过英伟达。
+
+具体数字。英伟达当月 17.9 万颗，份额 18.8%；华为 12.9 万颗，13.6%。再往后是特斯拉 12.0%、小鹏 5.6%、理想 5.1%、蔚来 2.7%。10 月的情况正好相反：英伟达 248715 颗、30.5%，地平线 214850 颗、26.3%。一个月里，地平线环比涨约 31.3%，英伟达环比跌约 28%，份额差距拉开到 10.8 个百分点。
+
+地平线今年从 3 月约 7.2 万颗起步，一路走高，11 月是年内单月最高。征程系列累计出货已经到 1700 万套，覆盖 40 多个品牌、近 500 款车型、1000 多万车主。国内前十车企都建立了合作，出口前六大车企也都在名单里，60 多款出口车型完成定点。
+
+装到哪些车上。一类是车企基于芯片做自研：长安用征程 6M、6P 做天枢领航 Pro 和 Ultra，比亚迪天神之眼 C、吉利千里浩瀚 H5 都全系标配征程 6M。另一类是联合共创：大众通过合资公司酷睿程做联合研发，旗下超过 7 款量产车型搭载。12 月，地平线和比亚迪签了五年期战略合作，范围从车载智驾扩到智能座舱、车规级半导体、具身智能和海外供应链——比亚迪已有 30 多款车型和地平线量产合作。
+
+但单月第一不等于格局定了。10 月英伟达的装机量还高于地平线，11 月的反转里有车型周期因素：新车上市、老款迭代、排产节奏都会扰动月度数据，排名再翻回去也有可能。
+
+市场本身是分层的。追求单芯片绝对算力的旗舰高端车型，英伟达仍有积累，但高端客户正在流向华为方案和车企自研。榜单上，车企自研阵营合计份额已经超过四分之一，也超过了英伟达。地平线的增长更多来自 10 万到 20 万的主流价位，靠普惠城区 NOA 大规模上车放量。
+
+余凯今年 9 月在亚布力论坛上说过，地平线在大算力芯片领域排行业第二，仅次于英伟达，2027 年的目标是在中国高阶自动驾驶芯片市场超过英伟达。11 月这张榜单算是提前摸到了这句话。真正的大考在下一段：出海，以及软件算法能力。</p>
+                    <p class="column-item-source">南方+ <a href="https://www.nfnews.com/content/16VLw47pyr.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/mLRrQ-Sb73Q/" alt="清晨窗边木桌上，一支白色胰岛素注射笔和一杯水" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">一周打一次的胰岛素在国内获批，一年少打三百多针</h4>
+                    <p class="column-item-summary">12 月 31 日，国家药监局批准礼来申报的依胰岛素α注射液（商品名优易周，英文名 Onswik，通用名 efsitora alfa）上市，用于治疗成人 2 型糖尿病。这是继诺和诺德的依柯胰岛素之后全球第二款获批上市的胰岛素周制剂，也是这款药第一次在中国获批——此前它已在美国、欧盟、日本上市。
+
+机制上的区别很直白。现在主流的基础胰岛素是一天一次，依胰岛素α 把给药间隔拉长到一周，一周内峰谷比更低、血糖波动更平。礼来的说法是，和每日一次的基础胰岛素比，一年能减少 300 多次注射。
+
+证据来自 QWINT 项目。这个 III 期全球开发项目 2022 年启动，包含 4 项注册研究，累计纳入 3400 多名 2 型糖尿病成年患者，覆盖首次启动胰岛素、既往用基础胰岛素、基础联合餐时胰岛素三类人群。四项研究都达到主要终点——每周一次的依胰岛素α 在降糖化血红蛋白上非劣效于每日一次基础胰岛素。
+
+分项看：QWINT-1（52 周，从未用过胰岛素）达到非劣效，但没做出优效；QWINT-2（52 周，同人群）降幅 1.26%，德谷胰岛素 1.17%；QWINT-3（78 周研究、取第 26 周数据，既往用过基础胰岛素）0.81% 对德谷 0.72%；QWINT-4（26 周，基础加餐时）1.01% 对甘精 1.00%。四项的安全性都和每日一次基础胰岛素相似。
+
+一句话概括：便利性上了一个台阶，疗效上没有更好。对每天要打针、又常常忘记或者不愿意打的患者，减少注射频次本身就有价值；但如果期待“一周一次降糖更强”，数据不支持。
+
+国内这条线上不止礼来一家。甘李药业的路达胰岛素（GZR4）上市申请已被受理并纳入优先审评；恒瑞的 SHR3167 在 2026 年 11 月启动 III 期临床；派金生物和通化东宝则选了另一条路，先做依柯胰岛素的生物类似药。诺和诺德在这个位置上的先手是依柯胰岛素，2024 年 6 月在国内获批；今年 3 月，依柯胰岛素加司美格鲁肽的复方 IcoSema 也获批了。周制剂这个细分市场，接下来两年会挤。</p>
+                    <p class="column-item-source">国家药监局 <a href="https://www.nmpa.gov.cn/directory/web/nmpa/zhuanti/zt2023/ypgzhlfzh/shypqxgg/ggjzcx/20261231151650114.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/bkf2_s9q2aI/" alt="深色木桌上摊开的厚书、铜色印章和一支钢笔" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">医保有了第一部专门法律，七章五十六条今天生效</h4>
+                    <p class="column-item-summary">2027 年 1 月 1 日，《中华人民共和国医疗保障法》施行。这是我国医保领域第一部基础性、综合性、统领性的法律，共 7 章 56 条，各章分别是总则、医疗保障体系、医疗保障基金、医疗保障服务、监督管理、法律责任、附则。
+
+立法过程不算快。2025 年 5 月，国务院向全国人大常委会提请审议草案；2025 年 6 月、2026 年 4 月、2026 年 8 月三次审议；2026 年 8 月 28 日，十四届全国人大常委会第二十四次会议表决通过。
+
+为什么需要一部专门的法。此前不是没有规定——2010 年的社会保险法、2019 年的基本医疗卫生与健康促进法、2026 年的社会救助法，分别对基本医疗保险、生育保险、医疗救助作了规定。但始终缺一部专门管医保的统领性法律。现在基本医保覆盖人数稳定在 13.3 亿，解决了全球约 20% 人口的基本医疗保障问题，这样一张网需要一部自己的法。
+
+法律里写了什么。明确国家建立健全以基本医疗保险为主体的多层次全民医疗保障体系，加强职工基本医疗保险和城乡居民基本医疗保险的统筹协调。鼓励灵活就业人员参加职工基本医疗保险，具体办法授权国务院医疗保障行政部门制定。特困人员、最低生活保障家庭成员、符合条件的防止返贫致贫对象参加城乡居民基本医保，个人缴费部分按规定给予资助。在便民上，要求建立健全医药费用直接结算机制、推行联网结算、优化异地就医直接结算服务。
+
+同一天生效的不止这一部。《中医药传统知识保护条例》也在 1 月 1 日施行，这是首部专门保护中医药传统知识的行政法规，共 32 条。新上市药品的首发价格机制同日起试行：企业自评、一省办理全国通行，北京、河北、上海、江苏、浙江、江西、广东、重庆、四川、新疆十个地区受理，并设首发价格稳定期制度。
+
+还有一批。第三类医疗器械临床试验方案前置咨询、《市场监督管理行政处罚裁量规定》、《化妆品产品标准通则》、化妆品安全技术规范里的 6 项标准和 4 项方法，都是 1 月 1 日起执行；海南离岛免税进口化妆品的注册备案试点也同日启动，期限两年。</p>
+                    <p class="column-item-source">澎湃新闻 <a href="https://m.thepaper.cn/newsDetail_forward_34812735" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/0l4BZUCOGoM/" alt="深色背景中半透明的血管分叉与金属网状支架" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">药监局同一天批了两款器械，一款进脑血管，一款不用开刀</h4>
+                    <p class="column-item-summary">12 月 31 日，国家药监局同一天公布两款创新医疗器械获批，都来自上海企业，都指向同一件事——在不动大刀的前提下，把结构问题解决掉。
+
+第一款是微创神通医疗科技（上海）的颅内动脉支架。它由支架、输送导丝和导入鞘组成：支架用含铂芯的镍钛合金丝编织，两端都有显影点，靠自扩张方式释放；输送导丝连同支架预装在导入鞘里。设计上有两个关键点——支架两端全封闭、全编织丝都能显影，输送系统可回收。前者让医生看得清位置，后者让放得不合适时还能收回来重放。
+
+用途写得很具体：和栓塞弹簧圈配合，治疗颅内前循环的囊状宽颈动脉瘤。限定条件是瘤颈不小于 4 毫米，或瘤体与瘤颈比小于 2，载瘤血管直径在 2.0 到 5.0 毫米之间。宽颈动脉瘤一直是介入治疗的难点——弹簧圈容易从宽颈口脱出，支架的作用是先在瘤颈处架一道网，把弹簧圈兜住。
+
+第二款是益佳达医疗科技（上海）的经尿道植入前列腺束钉。它由输送系统、锚固组件和手动拨杆组成：输送系统分插入部组件和手柄组件，锚固组件由包膜挂钩、PET 线和夹片构成。和传统方式比，它在直线滑台、短行程重复扳机回撤、PET 线自动预紧、夹片和切线联动、手动排障结构上都做了改动。
+
+它治的是前列腺增生引起的尿路梗阻。适用范围限定在 50 岁以上男性、侧叶增生、增生后前列腺体积在 30 到 80 毫升之间。逻辑是不切除组织，而是用束钉把增生的侧叶拉开、固定，把被压住的尿道让出来——对不想做电切、吃药效果又不好的患者，这是第三条路。
+
+同一天还有一条和器械审批有关的人事消息。国家药监局局长黄果在 12 月 27 日开会，研究优化中药审评审批、建立药品市场独占期制度、推动脑机接口医疗器械创新。器械这条线明年的看点，大概就在这几个方向上。</p>
+                    <p class="column-item-source">国家药监局 <a href="https://www.nmpa.gov.cn/directory/web/nmpa/zhuanti/cxylqx/cxylqxlm/20261231154203196.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/MGIWCLWmNfI/" alt="白色雾气中的透明容器与半透明瓣膜组织" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">用心脏移植后被废弃的心脏，做一片能撑三十年的瓣膜</h4>
+                    <p class="column-item-summary">12 月 30 日，佰仁医疗（688198.SH）公告，公司自主研发的同种异体心脏瓣膜（Homograft valve）获国家药监局器审中心同意，进入创新医疗器械特别审查程序，受理号 CQTS2600367，管理类别第三类。国内目前没有同类产品获批上市。
+
+原料从哪来。公告写得很直接：来源于人体心脏器官捐献，或心脏移植患者取下来的受体心脏——也就是废弃心脏。即使是终末期心衰的心脏组织，大多数肺动脉瓣是完好的。取出来后经消毒、脱细胞与去免疫原性处理、灭菌，用蛋白组学表达判断组织活性，再在零下 196 摄氏度深低温保存。
+
+处理效果公告给了三个数：细胞去除率 99% 以上，DNA 残留量低于 50 纳克每毫克，HLA 抗原表达等指标显著低于国外文献报道。公司还引入定量蛋白组学做组织质量评价，发现处理后与细胞外基质重建、脂质代谢相关的蛋白表达上调。
+
+为什么这件事在中国特别有意义。中国心血管外科注册登记研究的数据显示，单纯主动脉瓣手术换瓣的患者里，55 岁以下的占 54.7%，其中绝大多数选机械瓣。机械瓣要终身抗凝，抗凝就有出血和血栓两头风险。按 2030 年国人平均寿命 85 岁算，55 岁以下患者术后要撑 30 年以上——机械瓣和现有异种生物瓣都难以满足这个时间尺度。
+
+同种瓣的数据支撑在哪。按美国胸外科医师协会成人心脏外科数据库 2026 年公布的数据，过去 9 年植用同种瓣行 ROSS 手术（针对 55 岁以下年轻瓣膜病患者）增长了 7 倍。英国 Magdi Yacoub 团队一组术后 25 年随访显示，全组超过 85% 的患者 25 年瓣膜仍然完好，文章结论是 ROSS 手术与同种瓣术后免除再干预将迈入第 30 年。
+
+进展到哪一步。临床前研究用实验猪做肺动脉位原位植入，观察周期不低于 20 周；在此基础上与合作中心开展人体首次临床（FIM）研究，截至公告披露日已完成 27 例植入，患者康复出院。公告同时提示风险：进入创新通道只是审评程序，产品仍需提交注册申请、取得注册证才能生产上市，能否通过存在不确定性，上市时间也无法预测。</p>
+                    <p class="column-item-source">佰仁医疗公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612301833402064_1.pdf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">抗菌</span>
+            <span class="breaking-news-text">恒瑞医药注射用 HRS-8427 的上市申请获国家药监局受理，适应症是成人敏感革兰阴性菌引起的复杂性尿路感染（含肾盂肾炎）。III 期达到主要终点，累计研发投入约 1.32 亿元。</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">授权</span>
+            <span class="breaking-news-text">复星医药子公司复星万邦与君实生物签约，获 JS203（CD20×CD3 双抗）在中国境内及港澳台的独占开发、注册和商业化权利。首付款 2.18 亿元，开发与技转里程碑至多 5.406 亿元。</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">减重</span>
+            <span class="breaking-news-text">众生药业倍尔泊肽注射液用于肥胖或超重适应症的上市申请获受理。这是一款 GLP-1/GIP 双激动剂，每两周注射一次。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">呼吸</span>
+            <span class="breaking-news-text">石药集团茚达特罗格隆溴铵吸入粉雾剂获临床试验批准，拟用于慢性阻塞性肺疾病。</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">准入</span>
+            <span class="breaking-news-text">工信部把智能眼镜、智能手表手环列入电信设备目录，接入公用电信网的智能穿戴设备须取得进网许可。2027 年 12 月 31 日起，无证产品不得继续生产销售。</span>
+            <span class="breaking-news-time">12-30</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">算力</span>
+            <span class="breaking-news-text">亿田智能公告终止子公司 10 亿元算力中心建设合同。签约近五个月未进入实质履行，公告称受国际政策等因素影响设备供需变化较大，已付的 2500 万元将退回。</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">开源</span>
+            <span class="breaking-news-text">面壁智能开源 MiniCPM-o 5.5，35B 总参数、3B 激活，Apache 2.0 许可，能边看边听边说边调工具。官方称 M4 iPad 上内存占用 7.58 GiB，但 32GB Mac 部署时要关闭工具调用。</span>
+            <span class="breaking-news-time">12-29</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">申报</span>
+            <span class="breaking-news-text">国家药监局通告，2027 年 3 月 1 日起药品注册申请全面改为以网络传输方式提交。</span>
+            <span class="breaking-news-time">12-28</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：从 129 万到自付不到 10 万，中间的钱是谁出的</strong></p>
+        <div class="insights-highlight">
+            瑞基奥仑赛的价格变化分两步：129 万元到 28.86 万元，是医保谈判砍下来的；28.86 万元到自付 10 万元以内，是报销接住的。这两步之外还有第三层——商保创新药目录。2026 年版商保目录新增 12 个高价值肿瘤和罕见病药品，总数到 28 个，实体瘤 CAR-T、血友病基因治疗都在里面。
+
+三层结构各管一段：基本医保保“用得上”，商保目录接“价格更高、但确有价值”的那一段，同日试行的首发价格机制给创新药留出定价空间——企业自评、一省办理全国通行、设价格稳定期。这套组合的意思是，创新药不再只有“进医保”和“不进医保”两条路。
+
+但边界同样清楚。瑞基奥仑赛是目前唯一进入基本医保目录的 CAR-T；“自付不到 10 万”是算出来的区间，实际取决于参保地政策；CAR-T 的完整费用还包括评估、桥接治疗、监护和对症处理，这些不进药品账。真正要看的是一年后：28.86 万元的支付标准下，企业能不能覆盖单采、制备、冷链和回输的全流程成本。能覆盖，这条路才算跑通。
+        </div>
+
+        <p><strong>趋势二：开源模型的许可，正在变成另一种门槛</strong></p>
+        <div class="insights-highlight">
+            River-1-Base 的公告说许可“宽松，只要求下游模型名字里保留 River”。但许可证文件写的是：用这个模型或它的任何输出、结果去创建、训练、微调、改进 AI 模型，模型名要以“River-1”开头。有分析者指出，这一条把不对外分发的内部使用也框了进去——Llama 3.1 的命名条款只约束“分发或提供”的模型。
+
+三种开源放在一起看更清楚。DeepSeek V4 系列用的是 MIT，没有命名要求，改完可以叫任何名字；Llama 系列要保留 Llama 前缀，但只管对外分发；River 这条连内部微调都要改名。权重都放出来了，约束的松紧差了三档。
+
+为什么这么写也不难理解。权重放出去，用的人越多，模型越接近事实标准；命名条款让每个衍生模型都变成原厂的广告位，同时把“悄悄用”这条路堵上。对企业的实际影响是法务层面的：内部拿它微调一个客服模型，按字面也要改名，走合规流程时会被卡住。
+
+所以判断一个开源模型能不能用，现在得看三件事：权重能不能下、许可怎么约束下游、商用有没有额外条件。“开源”这个词本身，已经说明不了太多。
+        </div>
+
+        <p><strong>趋势三：退潮的是入口，不是需求</strong></p>
+        <div class="insights-highlight">
+            四家平台在同一年关停或收缩：腾讯元器 11 月 9 日停服，OpenAI 的 Agent Builder 和 Evals 11 月底停服，百度文心智能体平台 12 月 31 日零点停运，字节扣子的旧版企业套餐同日下线。有统计说，2026 年腾讯、百度、阿里、字节四家一共有 14 款代表性 AI 产品经历了关停、下线或业务整合。
+
+但需求没消失，只是换了形状。IDC 的数据是：2025 年中国智能体开发平台软件收入约 20 亿元，私有化 17.5 亿元占近九成，公有云只有 2.5 亿元。同一时间，Dify、非与智能这类创企在拿融资、拿付费单——马士基用 Dify 把自研方案替掉，从 4 个人做 4 个月变成 1 个人两周。
+
+大厂也没有真的退出。腾讯把元器的用户导向腾讯云 ADP，阿里云 10 月推 AgentCore，华为云 11 月发智能体伙伴开放计划。做的是同一件事，只是把能力从“人人可用的搭建器”收回到了“企业级平台的构建、运行和治理”。
+
+退掉的是入口，留下的是交付。企业要的东西从“给我一个能拖拽的工具”，变成了“能私有化、能审计、能接进现有系统”。下一个争夺点也已经出现：当一家企业内部同时跑着几十上百个不同厂商的智能体，谁来做统一调度、权限管理和 token 开销控制。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第256期 · 2027年1月1日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2027-01-01.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
