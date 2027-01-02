@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吐司日报 DAILY · BRIEFING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+        
+        .header-meta {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .header-categories {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .header-categories span::before {
+            content: "·";
+            margin-right: 6px;
+            color: #ff6b35;
+        }
+        
+        .header-categories span:first-child::before {
+            content: "";
+        }
+        
+        .headline {
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        
+        .headline-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .headline-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .headline-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .headline-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .headline-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .headline-summary {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .headline-source {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .headline-source a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .column {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .column-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .column-title::before {
+            content: "◆";
+            color: #ff6b35;
+            font-size: 9px;
+        }
+        
+        .column-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .column-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .column-item-inner {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .column-item-image {
+            width: 70px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .column-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .column-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-title a {
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .column-item-title a:hover {
+            color: #ff6b35;
+        }
+        
+        .column-item-summary {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .column-item-source {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .breaking-news {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .breaking-news-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .breaking-news-title::before {
+            content: "⚡";
+        }
+        
+        .breaking-news-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 16px;
+        }
+        
+        .breaking-news-item {
+            font-size: 11px;
+            color: #333;
+            padding: 5px 0;
+            border-bottom: 1px dotted #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.6;
+        }
+        
+        .breaking-news-item:nth-child(odd) {
+            border-right: 1px dotted #e0e0e0;
+            padding-right: 16px;
+        }
+        
+        .breaking-news-num {
+            color: #ff6b35;
+            font-weight: bold;
+            min-width: 18px;
+        }
+        
+        .breaking-news-cat {
+            color: #1a1a2e;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .breaking-news-text {
+            flex: 1;
+            color: #444;
+        }
+        
+        .breaking-news-text a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .breaking-news-text a:hover {
+            color: #ff6b35;
+        }
+        
+        .breaking-news-time {
+            color: #999;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: #fff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .insights-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .insights-title::before {
+            content: "🔗";
+        }
+        
+        .insights-content {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .insights-content strong {
+            color: #fff;
+        }
+        
+        .insights-content p {
+            margin-bottom: 8px;
+        }
+        
+        .insights-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insights-highlight {
+            background: rgba(255,107,53,0.15);
+            border-left: 3px solid #ff6b35;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .breaking-news-item:nth-child(odd) {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            
+            .headline-title {
+                font-size: 18px;
+            }
+        }
+    .column-item-source a{color:#ff6b35;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+
+<!-- 报纸头部 -->
+<header class="header">
+    <h1 class="header-title">吐 司 日 报</h1>
+    <div class="header-meta">
+        <span>DAILY · BRIEFING</span>
+        <span>|</span>
+        <span>2027年1月2日</span>
+        <span>|</span>
+        <span>第257期</span>
+        <span>|</span>
+        <span>阅读约13分钟</span>
+    </div>
+    <div class="header-categories">
+        <span>AI科技</span>
+        <span>医疗健康</span>
+        <span>商业财经</span>
+    </div>
+</header>
+
+<!-- 头条区域 -->
+<section class="headline">
+    <span class="headline-badge">★ 今日头条</span>
+    <img src="https://s.coze.cn/image/dS452pUneaA/" alt="夜晚的数据中心机房，远处浮现数字化的曼哈顿天际线" class="headline-image" style="aspect-ratio: 16/9;">
+    <h2 class="headline-title">22 万张卡，11 天，1.8 万亿参数：马斯克把训练栈重写了一遍</h2>
+    <p class="headline-summary">
+        北京时间 2026 年 12 月 31 日上午，马斯克在 X 上宣布，原定以 Grok 4.8 名义发布的新模型直接改名 Grok 5，理由是它在特斯拉和 SpaceX 的多项真实工程基准上已经超过所有已公开发布的前沿模型。12 月 25 日他还在说选定了一个 1.8 万亿参数的循环模型作为 Grok 4.8、圣诞节后推测试版；六天后改了主意。Artificial Analysis 智能指数上，Grok 5 从前代 Grok 4.7 的 34 分跃升到 60 分，与 Gemini 4 Neon 持平，距 GPT-6.3 Astra 只差 1 分，前面只剩 Anthropic 的 Claude Fable 5.2（62 分）和 Claude Opus 5.6（65 分）。
+    </p>
+    <p class="headline-summary">
+        参数反而变少了。Grok 4.7 是 2.1 万亿参数，Grok 5 只有 1.8 万亿。关键在架构换成了循环式 Transformer——同一组网络层反复参与计算，共用一套权重，在不增加参数量的前提下拿到更大的有效计算深度。代价是每生成一个 token 要跑过更多层，微秒级的额外开销被一轮轮放大。为了让这 22 万张 GPU 少摸鱼，马斯克找来了此前负责星链和星舰软件的工程师，牵头从头重写整套 AI 技术栈：放弃 JAX 和 SGLang，用 C/C++ 重写训练、强化学习和推理基础设施，推理关键路径上彻底弃用外部算子库和通信库，直接用 CUDA 和内联 PTX 写底层。马斯克还特意澄清过一次，说他们的 C/C++ 训练栈是人写的。星链团队把解决卫星间通信问题的经验搬进数据中心，处理网络链路反复中断、数据包开销过大这类问题。训练期间机柜功耗中位数达到额定功率的 86%，下一款模型已经跑到 91%。
+    </p>
+    <p class="headline-summary">
+        成绩单分两半。自家出的题上，Grok 5 在 TeslaBench 拿 85.3%，Claude Opus 5.6 是 82.7%；在 SpaceX 制导导航控制工程师的题目上拿 94.8%，Grok 4.7 只有 33.1%。AA-Briefcase 长程智能体知识工作榜第一，1822 Elo；幻觉率 6%，是 Artificial Analysis 记录里最低的一档。长程软件工程测试 SWE-Marathon v1.2 上 85%，超过 GPT-6.3 Astra 的 81.7%。但翻回 SpaceXSI 自己那张表，Claude Opus 5.6 的 HLE-Diamond 推理 75.9% 对 Grok 5 的 60.2%，Terminal-Bench 4.1 也是 73.7% 对 67.7%，两项都还领先。价格是另一张牌：CodeBench 4.1 上跑一个任务，Grok 5 花 4.27 美元，Claude Opus 5.6 要 15.62 美元。
+    </p>
+    <p class="headline-summary">
+        最吸睛的是 Demo。一次会话里 Grok 5 调度 2.9 万个智能体、写下 450 万行代码，重建了一座曼哈顿：4.5 万多栋建筑，街上的汽车会等红绿灯，地下的地铁可以坐进去。另一个旧金山飙车游戏用上了 NOAA 的海底地形和潮汐数据。发布 40 分钟后，马斯克又预告 3.6 万亿参数的循环模型在训练中，各方面优于 1.8 万亿版本，预训练只需 18 天，进度已到 35%。上下文窗口 576K，API 名 grok-5-beta，只对选定企业团队开放，可通过 grok.com 申请，200 美元/月的 Ultra 订阅者已有权限。安全测试覆盖生物风险、网络安全、儿童安全和自伤，部分高风险领域交给独立外部评估者，完整结果会写进 model card。
+    </p>
+    <p class="headline-source">
+        InfoQ
+    </p>
+</section>
+
+<!-- 分栏内容 -->
+<div class="columns">
+
+    <section class="column">
+        <h3 class="column-title">🚀 AI大模型前沿</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/JE4swKQLkRw/" alt="一枚 AI 芯片立在半开的金属闸门之间" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">出口管制写进法律，三星和 SK 海力士的年度许可到期了</h4>
+                    <p class="column-item-summary">《2026 年出口管制现代化法案》走到最后一步。12 月 27 日特朗普表态既不签署也不行使否决权，参议院此前一致同意通过，众议院 331 票赞成、无人投反对票，12 月 21 日送交白宫。按宪法第一条第七款，10 日内（周日除外）既不签署也不退回、国会又未休会，法案即自动成法，市场主流测算指向美东 2027 年 1 月 1 日，也有测算指向 1 月 2 日。这部法整合了 MATCH 法案、人工智能监管法案和芯片安全法案三块内容，把对华出口领先 AI 芯片和先进制造设备的禁令从行政令层面抬到了成文法层面。
+
+写进法律意味着什么，业内看得比较清楚。中关村物联网产业联盟副秘书长袁帅的判断是，行政部门在细化审批程序上仍有空间，但自行调整技术门槛和许可标准的空间明显收窄。法案拟增设第 1758A 条，要求商务部在批准许可前至少 15 天向国会有关委员会提交许可申请副本和拟签发的许可证——提前报送给国会质询留出了时间。技术门槛也写死了：面向受管制地区实体出口数据中心芯片，总处理性能达到 21000 或 DRAM 总带宽达到 6500GB/s，原则上应拒绝签发许可，法定例外除外；最早可在成法满 18 个月后调整参数，调整生效前至少 30 天与国会磋商。
+
+对三星和 SK 海力士来说，麻烦不在法案本身，而在许可。MATCH 法案对总部不在受关注国家的企业所拥有和运营的设施设有豁免，三星西安 NAND、SK 海力士无锡 DRAM 和大连 NAND 都符合这一条。但两家 2026 年度的设备许可 12 月 31 日到期未获续签，都提交了 2027 年的申请，美国商务部工业与安全局没在年底前批下来。未获批之前，每一批受控设备和零件都要单独申请许可。据报道，美方允许维持当前运营所需的设备，扩产和工艺升级的设备则被拒绝。
+
+影响还会外溢。韩国设备供应商也难脱身——不只是新设备销售，连已经交付中国的设备的维护和修理都需要美国政府批准。分阶段安排上，盟国获 150 天建立自己的设备控制规则，转运检查义务有 1 年宽限期。TrendForce 提醒，MATCH 法案明确把热压键合机和混合键合机这两类 HBM 生产关键工具列为受控物项，而中国关键 HBM 设备的国产化率去年还低于 5%。欧洲和日本的反对集中在长臂管辖上，诺贝尔经济学奖得主克鲁格曼对界面新闻说，它看起来极其强硬，并且越出了通常的界限，把出口政策条款强加给美国盟友。中国商务部 12 月 22 日、25 日两次宣布反制措施但未披露内容，外交部 12 月 28 日称法案一旦落地将严重冲击全球半导体产供链稳定。</p>
+                    <p class="column-item-source">财联社 <a href="https://www.163.com/dy/article/LFG6GG940550B1DU.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/k8SWSwUK7u8/" alt="两枚不同规格的 AI 加速芯片并排，中间有光束连接" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">博通出钱、甲骨文买、OpenAI 租，157 亿美元买一颗自研芯片</h4>
+                    <p class="column-item-summary">一条不寻常的资金链浮出水面。据 The Information 报道，甲骨文已安排向博通借款至多 157 亿美元，用于采购 OpenAI 首款自研芯片 Jalapeño，再把芯片租给 OpenAI 使用，最终采购金额可能超过这一额度。两个数字可以互相印证：甲骨文 12 月季报披露，与一家未具名供应商签了最高 157 亿美元的贷款协议，固定年利率 5.5%，2029 年 3 月 29 日前分批提款，每笔期限 5 年；博通年报则显示，2026 年 10 月与一家未具名客户签了贷款协议，用于支持采购 AI 机柜，额度、提款截止日和期限与甲骨文披露的一致。借钱的一方和出钱的一方，就这样对上了。
+
+Jalapeño 是 OpenAI 与博通 2026 年 6 月 24 日联合发布的芯片，针对推理场景，从设计到流片只用了 9 个月。博通 CEO 陈福阳 12 月 9 日给过一条演进线：2024 财年 1 家客户 1 款 XPU，2026 财年 3 家客户 3 款芯片，2028 财年至少 5 款下一代 XPU 量产。2026 财年第四季度，博通 XPU 收入同比增长 270%，占 AI 业务收入约 75%；2027 财年 AI 半导体收入预期从 1150 亿美元上调到 1250 亿美元。
+
+另一头是谷歌。路透社 12 月 29 日援引两位知情人士称，谷歌预计到 2027 年其在台积电等代工厂的 AI 芯片产量与英伟达大致持平。需求侧已经在动：Meta 同意租下谷歌与黑石合资的 Crux AI 在 2027 年的大部分 TPU 算力；Anthropic 2026 年 4 月与谷歌、博通扩大合作，从 2027 年起通过博通获得约 3.5 吉瓦的下一代 TPU 算力。谷歌 2026 年 4 月发布的第八代 TPU 首次拆成训练用的 TPU 8t 和推理用的 TPU 8i；2026 年 5 月黑石与谷歌成立合资企业，首期 50 亿美元股权，计划 2027 年上线 500 兆瓦。
+
+把几件事并排看，逻辑有点绕但很清楚：卖芯片的想做模型，做模型的在造芯片，造芯片的要靠借钱才买得起。英伟达这边，11 月黄仁勋突然辞去 CEO，不到两周又重掌；12 月 22 日在 No Priors 播客上说英伟达将成为前沿 AI 模型公司，研究员 George Grigorev 透露明年会推一个约 2 万亿参数的旗舰模型。同一个月，甲骨文在为 OpenAI 的芯片借钱，博通在为客户的机柜放贷。算力的钱从哪来、算谁的资产、最后谁付租金，这套结构比芯片本身更值得盯。</p>
+                    <p class="column-item-source">麻省理工科技评论 <a href="http://news.qq.com/rain/a/20261231A0AQU900" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/WfZkuZohXNE/" alt="一束光在环形玻璃通道里绕行三圈" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">426B 的模型，中间那 24 层跑三遍</h4>
+                    <p class="column-item-summary">元旦这天，Arcee 放出了两个开源权重的 base model：Neo Flash 426B 和 Neo Lite 206B，许可为 OpenMDW-1.1。Neo Flash 的做法是把循环落到了具体层数上：48 层存储，前 12 层跑 1 次，中间 24 层跑 3 次，后 12 层跑 1 次，等于做了 96 层的计算量。三次 pass 共用同一套权重，下载体积不变，代价是时间。训练上也不是从头就循环——18 万亿 token 训到最后 7.5 万亿才开启 looping。
+
+参数表值得逐项看。Neo Flash：总参数 426B，单次 pass 每 token 激活 7.04B，把循环算进去是 13.19B；每层 576 个专家选 4 个；18 万亿 token，其中 40% 是代码；512K 上下文；全精度 852 GB，压缩后 340 GB。Neo Lite：206B 总参数，激活 4.07B，40 层，每层 512 专家选 4 个，65 万亿 token——Arcee 说这是公开开源模型里最大的训练预算；512K 上下文，全精度 413 GB，压缩后 215 GB。对照 Trinity-Large-Base 的约 398B 总参数、约 13B 激活、17T token、512K，Neo Flash 总参数多约 7%，把循环算进去的激活量大致相当。
+
+实测数据比宣传诚实。有人在 4 张 RTX PRO 6000（每张 96 GB）、32 核、256 GB 内存的机器上跑了两个模型：压缩后 Neo Flash 每卡约 79 GB，Neo Lite 约 50 GB。速度上 Neo Flash 73.1 tok/s，Neo Lite 171.5 tok/s——循环三次的代价直接体现在这里。编码测试 132/164 对 127/164，数学 877/1319（66%）对 929/1319（70%），Neo Flash 的数学反而更低。code loss 0.2303 对 0.2466；28,000 token 内找植入代码，两个都是 15/15；Snake 游戏可玩性 6/8 对 4/8；鹈鹕 SVG 8/8 对 7/8。
+
+最有意思的是循环次数实验。1 到 5 次都试了：低于 3 次主要写出坏文件，高于 3 次画得差不多只是更慢，而 2 次循环的数学成绩最好，957/1319，3 次反而是 877。Arcee 压缩文件是为 GB300 构建的，官方软件拒绝在其他卡上加载，测评者自己改了 loader；vLLM 启动参数里改一个 loop_eval_passes 的值就能调整循环数。Arcee 自己的说法是：2,016 块 GB300 不到 19 天训练完成，内部编码测试比 Trinity Large 高 5.16 分、少约 24% 训练算力，looping 在五个试验规模上加 2.0 到 4.7 分。那个流传的少 156 倍算力要小心读——它来自小模型实验的拟合曲线，只关于 Uncheatable Eval 上代码压缩得多好。另外，训练平均每天崩 7 次，修复 agent Astromech 无人干预修好了 274 个失败里的 252 个。</p>
+                    <p class="column-item-source">Sulat AI & Tech News <a href="https://news.sulat.com/2027/01/02/arcee-neo/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/HbcySonkSI0/" alt="首尔夜景上空悬浮着发光的计算阵列" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">4.645 万亿韩元，韩国要招标一家能对标前沿的国家队</h4>
+                    <p class="column-item-summary">12 月 30 日，韩国科学技术信息通信部在第 17 次科技部长会议上批准《前沿 AI 项目实施计划》，第二天就开始征集。政府 2027 年出资 4.645 万亿韩元（前沿 AI 4.625 万亿加 AGI 相关 200 亿），申请期到 2027 年 3 月 30 日，目标是 7 月成立一家公私合营公司。副总理兼科技部长官裴庆勋把话说得很直：参数不到 1 万亿的 AI，没法在 10 万亿参数这个量级上和前沿 AI 平起平坐。
+
+股权结构是设计过的。公共股东持股上限 30%，民间必须超过 70%，而且最大民间股东的持股要多于公共部门。出资规模按联合体类型分档：一般联合体 2027 年至少投 4.645 万亿韩元、2030 年前 6.968 万亿；由中小企业或初创企业牵头的联合体，2027 年至少 2.323 万亿、2030 年前 4.645 万亿。现金之外，算力基础设施、知识产权、数据都可以折算，也允许通过拆分或转让现有公司的方式出资。为了不让民间在短期内压太多资产，政府还允许部分政府资金以可转债形式进入。
+
+门槛写得非常具体：申请方必须证明能拿到至少 1 万张英伟达下一代 Vera Rubin GPU 的算力。按该部的算力换算标准，1 万张 Vera Rubin（FP4 训练）约等于 3.89 万张 B200，相当于此前独立基础模型项目第三阶段给一个精英团队支持算力的约 39 倍。模型目标分两步：2027 年先启动 2 万亿参数以上的模型，之后再挑战 10 万亿参数。裴庆勋说 2 万亿是最低标准，具体目标要等公司成立、投资规模定下来再定。评审按技术、政策、财务三项打分，满分 1000，800 分以上才有资格，最高分成为优先谈判对象，财务能力是及格制。2027 年 1 月 7 日还有一场说明会。
+
+钱的去向也能看出优先级。据韩国国会预算政策处的 2027 年预算案分析，前沿 AI 预算里 GPU 服务器扩容和统一运营环境占了 3.85 万亿韩元，达 83.2%；数据竞争力 7500 亿，人才引进 250 亿。GPU 获取方式也松了口子——政府除了用出资预算直接买，也允许民间用自有算力，或者与国内外云服务商合作。这和过去把 GPU 采购和运营交给 Naver Cloud、三星 SDS、Elice 等国内企业的做法不太一样。原来的独立基础模型项目（Dokpamo）继续走完第三、第四轮评估，但重心从提升模型性能转向产业和公共部门落地——它第二轮四家联合体交出的模型，参数量在 2500 亿到 7500 亿之间。</p>
+                    <p class="column-item-source">Digital Today <a href="https://www.digitaltoday.co.kr/en/view/145269/korea-shifts-kai-development-strategy-to-focus-investment-on-frontier-ai" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="column">
+        <h3 class="column-title">💊 医疗健康与政策</h3>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/vG7ON8bMJI8/" alt="患者头部轮廓上的电极阵列与手部气动外骨骼手套" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">从首证到首方再到 20 例，脑机接口走完了第一段路</h4>
+                    <p class="column-item-summary">新华社 12 月 30 日的报道给出了一个阶段性的数字：博睿康的 NEO（植入式脑机接口手部运动功能代偿系统）上市后已完成 20 余例商业化植入，覆盖约 20 家三级甲等医院。加上此前 36 例临床试验，全部受试者的全植入时长累计超过 22000 天，最长的一例超过 1100 天。时间线拉出来看更清楚：2026 年 3 月 13 日拿到三类证，是全球首款获批上市的侵入式脑机接口器械，获批上市后两天就拿到国家医保局的医保编码；7 月 13 日华山医院开出首张处方，完成全球首例商业化植入。
+
+技术路径值得说清楚。NEO 把处理器嵌入颅骨、电极置于硬脑膜外，识别抓握意图后驱动气动手套辅助完成动作——按技术路线算，这是半侵入式。报道里那位十年前因车祸脊髓损伤、右手手指长期蜷缩的患者小徐，植入 4 个月后能徒手捏起小金桔，也能倒水，右手臂力量大了许多，也能抬得更高了。12 月初浦江创新论坛的脑机接口大会上，他和另两位受试者徒手写下了脑机接口临床应用元年。这里有个容易混的概念：监管口径里的侵入式、植入式脑机接口医疗器械一律按第三类管理，和技术路线的半侵入式、全侵入式不是同一套分类。
+
+第二张证在谁手里，是接下来的看点。芯智达的北脑一号是 128 通道硬脑膜外柔性电极，已完成 40 余例植入，最长超过 20 个月，累计人体安全工作时间接近 20 万小时；全部注册临床患者已入组完毕，计划 2027 年初申报三类证，12 月 15 日进入创新医疗器械特别审查拟入选公示，12 月还启动了智能脑机系统生产线建设，预计 2027 年 6 月建成。全侵入式这条线上，阶梯医疗的 WRS 01 用皮层内电极面向高位截瘫运动功能重建，截至 2026 年 10 月完成 42 例长期植入、累计在体超 5000 天、脑控使用超 10000 小时，2026 年 8 月多中心注册临床完成全部入组，2025 年 11 月进入创新器械特别审查，是国内首个进入该程序的侵入式产品。
+
+还有几条线同时在跑。智冉医疗的 LEAP 用皮层内柔性电极加全植入无线信号采集器，2026 年 5 月在天坛医院启动多中心注册临床，11 家机构参与，计划 2027 年完成临床并提交注册，其 CEO 宋麒称全国已有 20 多家三甲医院参与、完成 30 余例植入。脑虎科技的三全方案 2026 年 7 月在华山医院启动手部运动功能代偿系统的 GCP 多中心，12 月又启动了言语脑机接口的 GCP。天坛医院神经外科副主任医师周文剑龙提到，有患者已经能够用脑信号单独控制外部装置上的一根手指。临港实验室首席科学家洪波的总结是：从全球首证到全球首方，从单中心探索到全国多中心验证，再到临床病房建设全面铺开，脑机接口正在以中国速度完成临床应用从 0 到 1 的历史性跨越。支付端也在跟进——上海等地在产品获批后快速纳入地方医保医用耗材目录，商业健康保险同步适配。</p>
+                    <p class="column-item-source">中国证券报 <a href="https://www.cs.com.cn/xwzx/01/2026/12/31/detail_2026123110063291.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/0Idx_hyL0Lc/" alt="诊室桌面上平放的处方笺、注射笔和药瓶" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">新版医保目录第一天，辉瑞两款新药同时开出首批处方</h4>
+                    <p class="column-item-summary">2027 年 1 月 1 日，新版国家医保药品目录正式实施。同一天，辉瑞两款创新药在多地开出纳入医保后的首批处方。埃诺格鲁肽（先维盈）在上海由复旦大学附属中山医院开出上海地区首批处方，北京由北京大学人民医院、广州由南方医科大学南方医院同日开出；马塔西单抗（友瑞宁）则在中国医学科学院血液病医院（血液学研究所）、瑞金医院、北京儿童医院等开出全国首批处方。两款药都在 2026 年 11 月进入国家医保目录。
+
+埃诺格鲁肽是新一代偏向型 GLP-1 受体激动剂，支付范围限成人 2 型糖尿病，覆盖两类患者：仅靠饮食运动控制不佳的可以单药，二甲双胍治疗后仍不佳的可以联合。临床数据上，EECOH-1 在国内 32 个医学中心、211 名成人 2 型糖尿病患者中做 24 周，0.6mg 组糖化血红蛋白降 1.96%、1.2mg 组降 2.43%，1.2mg 组 80.3% 达标。EECOH-2 针对二甲双胍后仍不佳的人群做 32 周，0.6mg 降 1.91%、1.2mg 降 1.89%，优于度拉糖肽 1.5mg 的 1.65%。SLIMMER 研究则是在未合并糖尿病的超重或肥胖成人中做 48 周，2.4mg 组平均体重降 15.4%、腰围减 12.8 厘米、92.8% 的人实现至少 5% 的减重。
+
+马塔西单抗是另一条机制。它靶向组织因子途径抑制物（TFPI），属于非因子类创新疗法，可以同时用于符合条件的 A 型和 B 型血友病患者，固定剂量皮下注射。对成年血友病患者来说，预防治疗的保障范围因此拓宽了一档。
+
+背景数字放在这里更有意义。国际糖尿病联盟第 11 版《全球糖尿病地图》显示，2024 年我国 20 至 79 岁糖尿病患者约 1.48 亿；2 型糖尿病占 90% 以上；成人糖尿病患者中约 67.7% 合并超重或肥胖；而接受药物治疗的人里，糖化血红蛋白低于 7% 的达标率只有 50.1%。北京大学人民医院内分泌科主任纪立农的说法是，治疗不仅要有效，还要能够长期坚持。安全性上，常见不良事件包括胃肠道反应，多为轻中度，主要发生在剂量递增期并随时间减少；0.6mg 和 1.2mg 组均无患者因胃肠系统疾病不良反应终止治疗，未报告严重低血糖。</p>
+                    <p class="column-item-source">澎湃新闻 <a href="https://finance.sina.com.cn/jjxw/2027-01-01/doc-inkhcnye4252471.shtml" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/8_X6bS3DeeM/" alt="蛇形多关节手术器械穿过单个小孔" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">12 月 18 个创新器械获批，直观医疗的单孔机器人也进来了</h4>
+                    <p class="column-item-summary">12 月 30 日一天，国家药监局批了 4 个创新医疗器械。整个 12 月累计 18 个创新器械获批，年末这一波集中放量。其中最受关注的是直观医疗（Intuitive Surgical）的三个产品同时获批：内窥镜单孔手术系统、三维电子内窥镜、以及配套的内窥镜单孔手术系统用手术器械和附件。系统本身由医生控制台、影像处理平台和患者手术平台组成；三维电子内窥镜由头端部、插入部、线缆和连接部构成；器械和附件则包含高频手术器械、非能量手术器械和附件三类。
+
+适用范围写得比较细：乳腺外科保留乳头乳晕的乳房切除术、经口腔自然腔道口咽部手术、泌尿外科、普通外科下消化道、胸外科肺部腔镜手术。技术特点上，单机械臂配合单通道入路套件可以到达多个象限；蛇形双关节器械加内窥镜的设计，扩大了在狭小空间里的运动范围和视野。对单孔这条路来说，器械能不能在有限的通道里够得着、看得清，一直是核心难点。
+
+国产那边，苏州和淳医疗的胰岛素泵也在 12 月获批。产品由主机、充电仓、一次性储药器和输注管路、控制程序组成；驱动上用双级反向螺纹步进结构，摆臂往复运动转成螺杆直线推进；液路系统集成在设备内部，实现无管路设计，整体更简单、更小、更轻。和淳专做慢性病管理领域的三类器械和可穿戴智能设备，走的是半抛式贴敷式胰岛素泵降成本的路子，同时在研人工胰腺的自动化控制方案。
+
+12 月其他创新器械还包括：元心科技（深圳）的可吸收药物洗脱冠脉支架系统，适用血管直径 2.5 至 4.0 毫米、长度不超过 33 毫米；北京信立泰的药物洗脱外周动脉支架系统，直径 4.0 至 6.0 毫米、长度不超过 140 毫米；上海申淇的抗栓塞脑保护装置，用于 TAVR 术中捕获碎片；瑞石心禾（河北）的 SPECT/CT；北京迈迪顶峰的经导管肺动脉瓣膜及输送系统，面向法洛四联症术后肺动脉瓣反流；中山光禾的光固化创面敷料；北京华通集智的血管内超声治疗设备和一次性外周血管内超声导管；嘉兴匠鑫的一次性冠脉旋磨装置；江苏海莱新创的肿瘤电场治疗仪和一次性电极；微创神通的一次性血肿抽吸用电子脑室内窥镜；苏州信迈的支气管射频消融仪和一次性导管。</p>
+                    <p class="column-item-source">制药网 <a href="https://www.zyzhan.com/news/detail/101293.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+
+        <article class="column-item">
+            <div class="column-item-inner">
+                <img src="https://s.coze.cn/image/nhyclvOTEQo/" alt="护理员在窗边扶着坐在藤椅上的老人" class="column-item-image">
+                <div class="column-item-content">
+                    <h4 class="column-item-title">元旦这天，好几个城市同时开始收长期护理保险</h4>
+                    <p class="column-item-summary">长期护理保险不是一地的事。2027 年 1 月 1 日，湖北、内蒙古鄂尔多斯（乌审旗公告）、湖南岳阳、广东肇庆等多地同步启动长护险的参保缴费或实施细则。费率口径高度一致：统一的 0.3%。湖北的方案是单位职工由单位和个人各承担 0.15%；退休人员按本人上年度 12 月基本养老金为基数缴 0.15%；灵活就业人员 0.3%，基数不低于社平工资的 60%；未就业城乡居民从 0.15% 起步，用 5 年左右过渡到 0.3%，个人和政府按 1:1 分担。
+
+钱从哪来，各地办法不太一样。内蒙古乌审旗的做法是直接从职工医保费率里平移：企业单位职工基本医疗保险单位部分费率（含生育保险）从 7% 调整为 6.85%，行政事业单位从 6.4% 调整为 6.25%；灵活就业人员职工医保费率（不含生育）从 8% 调到 7.85%，含生育从 9% 调到 8.85%。湖北留了个口子：职工医保统筹基金结余充足的市州，可以从单位费率中调整 0.15% 用作长护险。缴费渠道也在打通，湖北明确职工医保个人账户可以代缴本人及近亲属——配偶、父母、子女、兄弟姐妹、祖父母、外祖父母、孙子女、外孙子女都在范围内。
+
+待遇设计上，湖北不设起付标准，居民参保基金支付 50% 左右、职工参保支付 70% 左右，年度最高支付限额不超过各市州上年度城乡居民人均可支配收入的 50%；支付方式按床日和按服务时长（服务包）两种。评估环节的费用分担写得很清楚：首次申请评估通过由基金全额支付，未通过由个人全额承担；定期复评由基金全额支付；对复评结论有异议、再次评估后结论一致的，由个人承担。等待期原则上 6 个月，并随断保年限延长。
+
+时间表分三步。湖北的目标是 3 年左右基本建立：2026 年具备条件的市州在单位职工、退休人员和灵活就业人员中启动，2027 年逐步纳入未就业城乡居民，2028 年底统筹城乡的制度基本确立。湖南的节奏类似：2026 年具备条件的市州先启动就业人员，2027 年所有市州启动就业人员，2028 年逐步启动未就业城乡居民；岳阳的细则共十章四十八条，背景是常住人口 493.27 万、60 岁以上占比超过 20%、65 岁以上超过 15%，已进入中度老龄化。肇庆的实施办法则明确，失能状态持续 6 个月以上、经评估认定重度失能的，自评估认定次月起享受待遇；18 周岁以下未就业人员跟随父母参保，不单独筹资。</p>
+                    <p class="column-item-source">肇庆市人民政府 <a href="https://www.zhaoqing.gov.cn/xxgk/zcfg/gfxwj/bmgfxwj/content/post_3316819.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></p>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>
+
+<!-- 快讯区域 -->
+<section class="breaking-news">
+    <h3 class="breaking-news-title">商业雷达 · 快讯</h3>
+    <div class="breaking-news-list">
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">1</span>
+            <span class="breaking-news-cat">器械</span>
+            <span class="breaking-news-text">第三类医疗器械临床试验方案前置咨询 1 月 1 日起全国开展，北京、上海、江苏同日发布本地通告落实，同一申请人同一产品最多咨询两次</span>
+            <span class="breaking-news-time">01-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">2</span>
+            <span class="breaking-news-cat">具身</span>
+            <span class="breaking-news-text">特斯拉 Optimus Gen 3 首秀，两台机器人一对一踢足球、穿裆过人，还能协同搬三人沙发，全部靠机载摄像头和本地算力，无遥操作</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">3</span>
+            <span class="breaking-news-cat">消费</span>
+            <span class="breaking-news-text">京东 JoyAI 完成 2027 年电商首单，商品是周大生长命锁和海澜之家红毛衣，用户提前完成选品与支付授权，AI 到点自动下单</span>
+            <span class="breaking-news-time">01-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">4</span>
+            <span class="breaking-news-cat">电力</span>
+            <span class="breaking-news-text">Xcel Energy 签 20 年数据中心供电协议，配套新增约 4400 兆瓦发电和 80 亿美元投资，客户承担全期新增供电成本</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">5</span>
+            <span class="breaking-news-cat">获批</span>
+            <span class="breaking-news-text">九州通旗下海南汇禹远和盐酸异丙肾上腺素注射液获批，规格 1ml:0.2mg，按化学药品 3 类申报，视同通过一致性评价</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">6</span>
+            <span class="breaking-news-cat">出口</span>
+            <span class="breaking-news-text">韩国 12 月半导体出口 744.5 亿美元、同比增 258.5%，单一品类单月首次突破 700 亿美元，占当月出口总额约 53%</span>
+            <span class="breaking-news-time">01-01</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">7</span>
+            <span class="breaking-news-cat">投资</span>
+            <span class="breaking-news-text">英伟达 2026 年对外投资至少 700 亿美元、共 148 笔，据 CNBC 引用 Dealroom 统计，含尚未实际投出的金额</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+        <div class="breaking-news-item">
+            <span class="breaking-news-num">8</span>
+            <span class="breaking-news-cat">增持</span>
+            <span class="breaking-news-text">盟科药业股东海鲸药业 12 月 24 日至 31 日集中竞价增持 507.40 万股，占总股本 0.77%，合计持股升至 8.00%</span>
+            <span class="breaking-news-time">12-31</span>
+        </div>
+    </div>
+</section>
+
+<!-- 洞察 -->
+<section class="insights">
+    <h3 class="insights-title">关联洞察</h3>
+    <div class="insights-content">
+        <p><strong>趋势一：管制写进法律之后，规则更难改，但也更不清楚</strong></p>
+        <div class="insights-highlight">
+            出口管制现代化法把技术门槛、许可流程、国会告知都写成了条文，行政部门的裁量空间确实收窄了——想调整参数得等成法满 18 个月，还得提前 30 天跟国会磋商。但更难改不等于更清楚。三星和 SK 海力士的年度设备许可到期没续，MATCH 法案给它们的豁免还在，可每一批零件都要单独申请，实际影响取决于审批速度而不是法条文字。对国内产业链来说，短期阵痛是确定的，长期变量在两个地方：一是设备验证的节奏，二是盟友执行的分寸。CIC 灼识咨询柴代旋那句话值得记住——一旦国产设备和材料在量产线通过验证，出于成本、本地服务和供货安全，晶圆厂很难再换回海外供应商。规则变硬之后，真正决定格局的是这条不可逆的路径。另一个容易被跳过的细节是分阶段安排——盟国获 150 天建立自己的设备控制规则，转运检查义务有 1 年宽限期。这两段时间窗口，恰好也是国产设备从验证走向量产的窗口。谁跑得更快，比法条怎么写更关键。
+        </div>
+
+        <p><strong>趋势二：循环层和稀疏专家，开年这几个模型都在省算力</strong></p>
+        <div class="insights-highlight">
+            元旦前后放出来的几个模型有个共同点：不比谁参数多，比谁把每一份算力用得更狠。Arcee 的 Neo Flash 426B 把中间 24 层跑三遍，下载体积不变、算力开销换成时间；Neo Lite 用 65 万亿 token 的训练预算堆出一个 206B 的模型，激活只有 4.07B。Grok 5 走的是同一个方向——参数量从上一代 2.1 万亿缩到 1.8 万亿，靠循环式 Transformer 换有效计算深度，代价是每 token 要多跑几层。有意思的是实测数据打了折扣：Neo Flash 的数学成绩反而不如更小的 Neo Lite，2 次循环比 3 次还好。这说明循环不是免费的午餐，层数跑几遍本身是个要调的超参。参数竞赛之后，比的可能是谁能把深度换宽度这笔账算准。顺带说一句，这轮开源的透明度本身也是个信号：Arcee 愿意公开训练平均每天崩 7 次、修复 agent 修好了其中 252 个；Grok 5 愿意公开训练期间机柜功耗跑到额定值的 86%。闭源和开源都在把训练账本往外摊，这在两年前还不太常见。
+        </div>
+
+        <p><strong>趋势三：长护险的 0.3%，从谁的账户里出</strong></p>
+        <div class="insights-highlight">
+            元旦这波长护险落地，费率清一色 0.3%，但钱从哪来，各地答案不一样。乌审旗直接动了职工医保的单位费率——企业从 7% 降到 6.85%，行政事业单位从 6.4% 降到 6.25%，灵活就业从 8% 降到 7.85%，等于在总负担不变的前提下挪了一块出来。湖北把选择权留给市州：统筹基金结余充足的地方，可以从单位费率里调 0.15%。这两种做法都在回避同一个问题——长护险的筹资如果完全靠新增缴费，企业和个人的接受度会很有限。未就业城乡居民那条线更微妙：从 0.15% 起步、5 年过渡到 0.3%，湖南是每年提高 0.03 个百分点，个人和政府 1:1。待遇端职工报 70%、居民报 50%，差距不小。等 2028 年统筹城乡基本确立，这个差距怎么收，才是真考题。还有一个容易被忽略的设计：湖北明确首次评估没通过由个人全额承担、复评后结论一致也要个人承担。这条规则的用意是压住无效申请，但对失能家庭来说，一次评估不通过就是一笔额外支出。待遇门槛设在重度失能，中度失能人群目前还不在保障范围内——这部分人的照护成本，实际上仍由家庭自己扛。
+        </div>
+
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <p>吐司日报 · DAILY BRIEFING · 第257期 · 2027年1月2日</p>
+    <p>官网：<a href="https://xiaoxiaoqi-site.vercel.app/daily/2027-01-02.html">xiaoxiaoqi-site.vercel.app</a> · 信息仅供参考，不构成投资建议</p>
+</footer>
+
+</body>
+</html>
